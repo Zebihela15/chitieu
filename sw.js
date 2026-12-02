@@ -1,6 +1,6 @@
 // Lưu sẵn giao diện để mở được khi mất mạng. Không đụng tới request gửi lên Google Sheets.
-const CACHE = 'chitieu-v2.1.1';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'chitieu-v3.0';
+const CORE = ['./', './index.html', './app.css?v=3.0', './app.js?v=3.0', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
