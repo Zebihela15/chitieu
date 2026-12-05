@@ -1,4 +1,4 @@
-/* Sổ chi tiêu v3.0. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
+/* Sổ chi tiêu v3.1. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
 {
 /* ===== 00-core.js ===== */
 /* ---------- tiện ích ---------- */
@@ -7,8 +7,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 /* ---------- phiên bản ---------- */
-const APPV={v:'3.0',name:'Pháo Hoa',date:'03/12/2026'};
+const APPV={v:'3.1',name:'Tuyết Rơi',date:'06/12/2026'};
 const CHANGES=[
+ ['3.1','Tuyết Rơi','06/12/2026',['Màn đồng bộ mới: Bông mang thư lên mây khi đang đồng bộ, che ô khi lỗi, ngủ gật khi mất mạng; chấm trạng thái thành Bông nhỏ nhảy nhảy','Giao diện theo mùa nhiều chi tiết hơn: phong cảnh riêng cuối mỗi trang (Giáng sinh có cây thông, người tuyết, hộp quà, nhà gỗ, gậy kẹo, xe trượt), thẻ tổng chi treo tất và chuông, máy tính có thêm đồ trang trí hai góc','Đủ 10 mùa: Tết, Trung thu, Halloween, Valentine, 8/3 & 20/10, xuân, hạ, thu, đông, Giáng sinh','Gọn chữ ở màn đồng bộ và tài khoản Google']],
  ['3.0','Pháo Hoa','03/12/2026',['Đăng nhập bằng Google: app tự tạo bảng tính “Sổ chi tiêu” trong Drive của cậu, không cần cài Apps Script', 'Màn Tình trạng đồng bộ: lần đồng bộ gần nhất, các thay đổi đang chờ, cách xử lý lỗi, báo khi máy khác vừa sửa cùng khoản', 'Wrapped làm lại: hiệu ứng mới, biểu đồ tự vẽ, bục 3 khoản lớn nhất, lịch tháng; xem lại Wrapped của bất kỳ tháng nào', 'Chuỗi lửa đổi màu theo mốc 30, 100, 200, 300, 365, 500 ngày', 'Lịch sử tìm xuyên tháng: 3 tháng, năm nay, tất cả hoặc tự chọn khoảng ngày', 'Giao dịch tự ghi từ ngân hàng được thêm dấu tiếng Việt (Tra sua → Trà sữa)', 'Thêm Hướng dẫn sử dụng trong Trợ giúp', 'Bỏ chế độ xem thử và thẻ Bông soi', 'Sửa lỗi tiếng Anh khi mở lại app, màu số thu nhập ở chế độ sáng, khoá PIN vẫn đồng bộ ngầm, tên hũ hiện sai trong thẻ Bông soạn sẵn']],
  ['2.1.1','Ting Ting','02/12/2026',['Sửa: đọc đúng thông báo kiểu “số dư vừa tăng/giảm” (Cake và các ngân hàng tương tự), nội dung không còn dính câu “Số dư hiện tại…”']],
  ['2.1','Ting Ting','02/12/2026',['Tự ghi giao dịch từ thông báo ngân hàng (Android: MacroDroid/Tasker · iPhone iOS 27+: Phím tắt · hoặc tin nhắn SMS)','Ô gõ nhanh hiện ngay app hiểu câu thế nào trước khi lưu','Dự báo cuối tháng không còn “hoảng” mấy ngày đầu tháng: tính thêm mức chi các tháng trước, khoản lớn một lần chỉ tính một lần','Màn thêm giao dịch gọn hơn: số tiền luôn ghim trên cùng, kèm danh mục và ví đang chọn']],
@@ -520,7 +521,7 @@ async function gApi(b){const id=cfg.sheetId;
   return{ok:false,error:'needgas'}}
 /* Lần đầu đăng nhập: tìm bảng tính cũ của app hoặc tạo mới, gộp dữ liệu đang có trên máy */
 async function gSetup(){const g=$('#gate');document.body.classList.add('gated');
-  if(g)g.innerHTML=`<div class="gw"><div class="glogo">${bunnySVG('happy',season())}</div><h1>Đang chuẩn bị…</h1><p id="gProg">Đang kết nối tài khoản Google</p></div>`;
+  if(g)g.innerHTML=`<div class="gw" style="max-width:420px">${syncScene('busy',true)}<h1>Đang chuẩn bị…</h1><p id="gProg">Đang kết nối tài khoản Google</p></div>`;
   const prog=t=>{const e=$('#gProg');if(e)e.textContent=t};
   try{const who=await gWho();prog('Đang tìm bảng tính “Sổ chi tiêu” trong Drive');
     let f=await gFind(),id=f&&f.id,srv=blank();
@@ -556,7 +557,7 @@ function errText(m){m=String(m||'');
   if(m==='needgas')return 'Tính năng này cần kết nối nâng cao qua Apps Script.';
   if(m.startsWith('gapi:'))return 'Google báo lỗi: '+m.slice(5);
   return m}
-function setStatus(s,msg){const was=statusMsg;status=s;statusMsg=msg||'';if((statusMsg==='glogin')!==(was==='glogin')&&ui.tab==='home'&&cfg)setTimeout(render,0);const d=$('#sdot'),t=$('#stxt');if(d){d.className='dot '+s;t.textContent=stLabel()}const u=document.querySelector('.u08-dot');if(u)u.className='u08-dot '+s}
+function setStatus(s,msg){const was=statusMsg;status=s;statusMsg=msg||'';setTimeout(()=>{if($('#sheet #sysc')){const sc=$('#sheetBody');const y=sc?sc.scrollTop:0;refreshSheet();const sc2=$('#sheetBody');if(sc2)sc2.scrollTop=y}else syncSceneUpdate()},0);if((statusMsg==='glogin')!==(was==='glogin')&&ui.tab==='home'&&cfg)setTimeout(render,0);const d=$('#sdot'),t=$('#stxt');if(d){d.className='dot '+s;t.textContent=stLabel()}const u=document.querySelector('.u08-dot');if(u)u.className='u08-dot '+s}
 const stLabel=()=>({local:'Trên máy',demo:'Xem thử',ok:'Đã lưu',pending:'Chờ đồng bộ',busy:'Đang đồng bộ',err:'Lỗi',off:'Ngoại tuyến'})[status]||'';
 function queueSync(){if(!cloud())return;if(Q.length)setStatus('pending');clearTimeout(syncTimer);syncTimer=setTimeout(sync,700)}
 /* dấu vân tay của từng dòng để biết máy khác có sửa cùng khoản hay không */
@@ -597,16 +598,15 @@ async function sync(full){
     else setStatus('err',errText(m))}
   finally{syncing=false;if(Q.length&&(status==='ok'||status==='pending'))queueSync()}
 }
-function syncSheet(){openSheet({title:'Tình trạng đồng bộ',html:()=>{const where=cfg.mode==='google'?`Google Sheets “Sổ chi tiêu”${cfg.email?'<br><small>'+esc(cfg.email)+'</small>':''}`:cfg.mode==='sheet'?'Google Sheets (Apps Script)':'Chỉ trên máy này';
-  const big={ok:['✅','Đã đồng bộ'],pending:['⏳','Đang chờ gửi'],busy:['🔄','Đang đồng bộ'],err:['⚠️','Chưa đồng bộ được'],off:['📴','Đang mất mạng'],local:['📱','Chỉ lưu trên máy']}[status]||['☁️',stLabel()],cf=LS.get('ct_conflicts',[]),lt=LS.get('ct_lastsync',0);
-  return `<div class="syb ${status}"><span>${big[0]}</span><b>${big[1]}</b></div>
-  <div class="kvl"><div><span>Nơi lưu</span><b>${where}</b></div><div><span>Đồng bộ gần nhất</span><b>${lt?ago(lt):'Chưa có'}</b></div><div><span>Thay đổi chờ gửi</span><b>${Q.length}</b></div></div>
-  ${Q.length?`<ul class="qlist">${Q.slice(-6).reverse().map(o=>`<li>${esc(opDesc(o))}</li>`).join('')}${Q.length>6?`<li>và ${Q.length-6} thay đổi khác</li>`:''}</ul><p class="note">Những thay đổi này đã lưu trên máy, có mạng là tự gửi lên.</p>`:''}
-  ${status==='err'||status==='off'?`<div class="help"><b>Cách xử lý</b><p>${esc(statusMsg==='glogin'?errText('glogin'):statusMsg||'Thử đồng bộ lại.')}</p></div>`:''}
+function syncSheet(){openSheet({title:'Đồng bộ',html:()=>{const cf=LS.get('ct_conflicts',[]),lt=LS.get('ct_lastsync',0),where=cfg.mode==='google'?'Google Sheets':cfg.mode==='sheet'?'Apps Script':'Trên máy';
+  return `${syncScene(status)}
+  <div class="sytiles"><div><i>☁️</i><small>Nơi lưu</small><b>${where}</b></div><div><i>🕒</i><small>Gần nhất</small><b>${lt?ago(lt):'Chưa có'}</b></div><div><i>📮</i><small>Đang chờ</small><b>${Q.length}</b></div></div>
+  ${Q.length?`<div class="qchips">${Q.slice(-4).reverse().map(o=>`<span>${esc(opDesc(o))}</span>`).join('')}${Q.length>4?`<span>+${Q.length-4}</span>`:''}</div>`:''}
+  ${(status==='err'||status==='off')&&statusMsg&&statusMsg!=='glogin'?`<div class="help"><p>${esc(statusMsg)}</p></div>`:''}
   ${statusMsg==='glogin'?`<button class="btn gbtn" data-act="gRelogin">${GLOGO}Đăng nhập lại Google</button>`:''}
-  ${cloud()&&statusMsg!=='glogin'?'<button class="btn" data-act="syncNow">Đồng bộ ngay</button>':''}
-  ${cf.length?`<div class="help warn"><b>Trùng với thay đổi ở máy khác</b>${cf.slice(-5).reverse().map(c=>`<p>${esc(c.d)} · ${ago(c.at)}</p>`).join('')}<p class="note">Khoản này vừa được sửa ở máy khác trước khi máy này kịp gửi. App giữ bản của máy này. Nếu thấy chưa đúng thì sửa lại là xong.</p><button class="btn ghost" data-act="cfClear">Đã xem</button></div>`:''}
-  ${cloud()?`<p class="note">Dùng nhiều máy: mỗi máy tự tải dữ liệu mới khi mở app và sau mỗi lần lưu. Nếu hai máy cùng sửa một khoản lúc một máy mất mạng, bản gửi lên sau được giữ và app sẽ báo ở đây.</p>`:`<p class="note">Dữ liệu chỉ nằm trên máy này. Đăng nhập Google để có bản sao trên Drive và dùng được trên máy khác.</p>`}`}})}
+  ${cloud()&&statusMsg!=='glogin'?`<button class="btn" data-act="syncNow" ${status==='busy'?'disabled':''}>Đồng bộ ngay</button>`:''}
+  ${cf.length?`<div class="help warn"><b>Sửa trùng với máy khác</b>${cf.slice(-3).reverse().map(c=>`<p>${esc(c.d)} · ${ago(c.at)}</p>`).join('')}<p class="note" style="margin:4px 0 8px">App đã giữ bản của máy này.</p><button class="btn ghost" data-act="cfClear">Đã xem</button></div>`:''}
+  ${!cloud()?`<button class="btn" data-act="setConn">Đăng nhập để lưu lên Google</button>`:''}`}})}
 addEventListener('online',()=>sync());
 
 /* ===== 06-pin.js ===== */
@@ -723,7 +723,7 @@ function render(){
   if(!cfg)return;
   const titles={home:'',stats:'',hist:'',set:'Cài đặt'};
   const head=ui.tab==='set'?`<div class="hi">Cài đặt</div>`:ui.tab==='debt'?`<div class="hi">Tiện ích</div>`:`<div class="mon"><button class="ib" data-act="mon" data-d="-1" aria-label="Tháng trước">‹</button><b>${monLabel(ui.month)}</b><button class="ib" data-act="mon" data-d="1" aria-label="Tháng sau">›</button></div>`;
-  $('#app').innerHTML=`<header>${head}<div style="display:flex;gap:8px;align-items:center"><button class="sync" data-act="stat"><i class="dot ${status}" id="sdot"></i><span id="stxt">${stLabel()}</span></button>${acctHtml()}</div></header><main class="view">${{home:vHome,stats:vStats,hist:vHist,set:vSet,debt:vDebt}[ui.tab]()}</main>`;
+  $('#app').innerHTML=`<header>${head}<div style="display:flex;gap:8px;align-items:center"><button class="sync" data-act="stat"><i class="dot ${status}" id="sdot"></i><span id="stxt">${stLabel()}</span></button>${acctHtml()}</div></header><main class="view">${{home:vHome,stats:vStats,hist:vHist,set:vSet,debt:vDebt}[ui.tab]()}${seasonFoot(season())}</main>`;
   $$('#nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===ui.tab));
   if(ui.tab==='stats'){mountBar();mountDonut();drawWorth()}
   clearTimeout(window.__bt);window.__bt=setTimeout(checkBadges,400);
@@ -841,9 +841,7 @@ function csvSheet(){openSheet({title:'Xuất CSV',html:()=>`<p class="note">${S.
 
 /* --- kết nối --- */
 function connSheet(){if(cfg.mode==='google')return openSheet({title:'Tài khoản Google',html:()=>`<div class="card" style="display:flex;gap:12px;align-items:center;margin-bottom:12px">${GLOGO}<div><b>${esc(cfg.name||'Tài khoản Google')}</b><p class="note" style="margin:2px 0 0">${esc(cfg.email||'')}</p></div></div>
-  <p class="note">Dữ liệu lưu trong bảng tính <b>“Sổ chi tiêu”</b> trên Google Drive của cậu. Mở trên máy khác, đăng nhập cùng tài khoản là thấy dữ liệu.</p>
-  <button class="btn" data-act="gOpen">Mở bảng tính</button><button class="btn ghost" data-act="stat">Tình trạng đồng bộ</button><button class="btn red" data-act="gOut">Đăng xuất (giữ dữ liệu)</button>
-  <p class="note">Tự ghi từ ngân hàng, Bông dùng Gemini, ảnh hoá đơn và nhắc qua email cần thêm Apps Script. Xem Trợ giúp › Hướng dẫn.</p>`});
+  <button class="btn" data-act="gOpen">Mở bảng tính “Sổ chi tiêu”</button><button class="btn ghost" data-act="stat">Tình trạng đồng bộ</button><button class="btn red" data-act="gOut">Đăng xuất</button>`});
   openSheet({title:'Google Sheets',html:()=>`${gOn()&&cfg.mode!=='sheet'?`<button class="btn gbtn" data-act="gGoogle">${GLOGO}Đăng nhập bằng Google (dễ nhất)</button><p class="note" style="margin:-2px 0 14px">Hoặc kết nối qua Apps Script bên dưới nếu cậu đã tự cài Code.gs.</p>`:''}${cfg.mode==='sheet'?`<p class="note">Trạng thái: <b>${esc(stLabel())}</b>${statusMsg?'<br>'+esc(statusMsg):''}</p>`:'<p class="note">Hiện dữ liệu chỉ lưu trên máy này. Kết nối Google Sheets để không sợ mất và xem được trên máy tính. Dữ liệu đang có sẽ được đẩy lên Sheets.</p>'}
   ${GAS?'':`<label class="f">URL Web App</label><input class="inp" id="cUrl" value="${esc(cfg.url||'')}" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off" autocorrect="off">`}
   <label class="f">Mã bí mật</label><input class="inp" id="cKey" value="${esc(cfg.key||'')}" autocapitalize="off" autocorrect="off" placeholder="SECRET_KEY trong Code.gs">
@@ -1014,11 +1012,11 @@ function decor(s){let h='';const W='100%';
     const pump=(x,s2)=>`<g transform="translate(${x} 80) scale(${s2})"><ellipse rx="16" ry="13" fill="#ff8a3d"/><ellipse rx="6" ry="13" fill="#ff9d55"/><path d="M0 -13Q2 -20 6 -21" stroke="#4f7a3a" stroke-width="3" fill="none"/><path d="M-8 -3L-4 -6L-2 -2ZM8 -3L4 -6L2 -2ZM-7 4Q0 9 7 4" fill="#5b3214"/></g>`;
     h+=`<div class="dscene"><svg viewBox="0 0 400 100" preserveAspectRatio="xMidYMax meet" style="height:100px">${pump(34,1.2)}${pump(70,.8)}${pump(364,1.1)}</svg></div>`}
   return h}
-function applySeason(){const s=season();document.documentElement.dataset.season=s;const d=$('#decor'),f=$('#decor2');if(!d||d.dataset.s===s)return;d.dataset.s=s;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;d.innerHTML=rm?decorStatic(s):decor(s);
+function applySeason(){const s=season();document.documentElement.dataset.season=s;const d=$('#decor'),f=$('#decor2');if(!d||d.dataset.s===s)return;d.dataset.s=s;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;d.innerHTML=(rm?decorStatic(s):decor(s))+seasonProps(s);if(cfg&&$('#app main'))setTimeout(render,0);
   if(f){FXK=.32;f.innerHTML=rm||!s?'':decor(s).replace(/<div class="d(scene|top|corner|glow)"[\s\S]*?<\/div>/g,'').replace(/<span class="lan"[\s\S]*?<\/svg><\/span>/g,'');FXK=1}lastMood=''}
 function decorStatic(s){return decor(s).replace(/<span class="fx[\s\S]*?<\/span><\/span>/g,'')}
 function heroDeco(){const s=season();if(!s)return '';const fl=(c,m,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${[0,72,144,216,288].map(a=>`<ellipse rx="5" ry="7.5" transform="rotate(${a}) translate(0 -6.5)" fill="${c}"/>`).join('')}<circle r="3.2" fill="${m}"/></g>`;
-  const D={noel:`<svg viewBox="0 0 90 60" width="86"><path d="M30 34l10-8 6 10z M44 36l12-6 2 12z" fill="#3fa36b"/><circle cx="46" cy="36" r="4" fill="#e94b5f"/><circle cx="52" cy="40" r="3.4" fill="#e94b5f"/>${[[12,14],[70,10],[80,40],[20,48]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.45)">${SH.flake('#fff').replace(/<\/?svg[^>]*>/g,'')}</g>`).join('')}</svg>`,
+  const D={noel:`<svg viewBox="0 0 120 70" width="118"><path d="M0 6Q60 20 120 4" stroke="#c9a46a" stroke-width="1.4" fill="none"/>${SA.stocking(26,12,.9,'#ff6b8a')}${SA.bell(60,15,.9)}${SA.stocking(92,11,.8,'#6fd3a8')}${SA.holly(112,8,.8)}${[[10,40],[76,52],[108,40]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.4)">${SH.flake('#fff').replace(/<\/?svg[^>]*>/g,'')}</g>`).join('')}</svg>`,
     tet:`<svg viewBox="0 0 90 70" width="88"><path d="M90 4Q60 10 44 30T6 56M62 14Q54 2 40 2" stroke="#8a5a3c" stroke-width="3" fill="none" stroke-linecap="round"/>${fl('#ffd24a','#ff8a3d',44,30,.7)}${fl('#ffd24a','#ff8a3d',14,52,.6)}${fl('#ffb3c7','#ff7aa2',40,4,.55)}${fl('#ffd24a','#ff8a3d',72,10,.55)}</svg>`,
     valentine:`<svg viewBox="0 0 80 60" width="78">${[[50,24,1.8,'#ff5d8f'],[22,36,1.2,'#ff8fb6'],[66,46,1,'#ffb3c7']].map(([x,y,k,c])=>`<g transform="translate(${x} ${y}) scale(${k})">${SH.heart(c).replace(/<\/?svg[^>]*>/g,'')}</g>`).join('')}</svg>`,
     phunu:`<svg viewBox="0 0 80 64" width="76"><path d="M40 62L34 30M40 62L46 28M40 62L40 26" stroke="#4f9a5a" stroke-width="2.5"/>${fl('#ff6f91','#ffd24a',32,26,.8)}${fl('#ff9fb8','#ffd24a',48,22,.8)}${fl('#e94b6a','#ffd24a',40,14,.7)}</svg>`,
@@ -1972,7 +1970,7 @@ const A={
   mon(el){ui.month=addMonth(ui.month,+el.dataset.d);ui.bsel=null;render()},
   stat(){syncSheet()},
   cfClear(){LS.del('ct_conflicts');refreshSheet()},
-  syncNow(){sync().then(()=>{toast(status==='ok'?'Đồng bộ xong ✓':statusMsg);render()})},
+  syncNow(){const inSheet=!!$('#sheet #sysc');sync().then(()=>{if(!inSheet)toast(status==='ok'?'Đồng bộ xong ✓':statusMsg==='glogin'?errText('glogin'):statusMsg);render()})},
   close:closeSheet,back:popSheet,
   period(el){ui.period=el.dataset.p;ui.bsel=null;render()},
   catTx(el){const id=el.dataset.id,m=ui.month;listSheet(catEmo(cat(id))+' '+cat(id).name+' · '+monLabel(m),()=>S.transactions.filter(t=>t.categoryId===id&&t.date.startsWith(m)))},
@@ -2266,6 +2264,117 @@ Object.assign(A,{
 
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(f)f(el,e)});
 document.addEventListener('keydown',e=>{if(document.body.classList.contains('gated')&&['unlock','new','confirm','old'].includes(G.step)){if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('del');else if(e.key==='Enter')pinOk()}if(e.key==='Escape'&&stack.length)popSheet()});
+
+/* ===== 21-sync-scene.js ===== */
+/* ---------- v3.1: cảnh Bông khi đồng bộ (thay cho icon xoay) ---------- */
+const SKCLOUD='<svg viewBox="0 0 120 60"><path d="M28 54h66a22 22 0 0 0 1-44 28 28 0 0 0-52-4 20 20 0 0 0-15 48z" fill="#fff"/></svg>';
+const SKSHEET='<svg viewBox="0 0 40 46"><rect x="3" y="3" width="34" height="40" rx="6" fill="#fff" stroke="#9fc0ff" stroke-width="3"/><rect x="3" y="3" width="34" height="11" rx="6" fill="#b5cdff"/><path d="M9 21h22M9 28h22M9 35h22M18 16v24" stroke="#c9dbff" stroke-width="2.4"/></svg>';
+const SKMAIL='<svg viewBox="0 0 30 22"><rect x="1.5" y="1.5" width="27" height="19" rx="4" fill="#fff" stroke="#ff9db8" stroke-width="2.4"/><path d="M3 4l12 9 12-9" stroke="#ff9db8" stroke-width="2.4" fill="none" stroke-linejoin="round"/><circle cx="15" cy="14" r="3" fill="#ffc94d"/></svg>';
+const SKHEART='<svg viewBox="-10 -10 20 20"><path d="M0 7C-9 1 -8 -7 -2.6 -7C-1 -7 0 -6 0 -4.5C0 -6 1 -7 2.6 -7C8 -7 9 1 0 7Z" fill="#ff8fb1"/></svg>';
+const SKUMB='<svg viewBox="0 0 100 70"><path d="M8 40a42 34 0 0 1 84 0q-7-6-14 0q-7-6-14 0q-7-6-14 0q-7-6-14 0q-7-6-14 0q-7-6-14 0z" fill="#ffb3c7" stroke="#ff8fb1" stroke-width="2"/><path d="M50 6v4" stroke="#ff8fb1" stroke-width="3" stroke-linecap="round"/><path d="M50 40v22q0 6-6 6" stroke="#8a6a7a" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>';
+const SKRAIN='<svg viewBox="0 0 120 60"><path d="M28 50h66a20 20 0 0 0 1-40 26 26 0 0 0-49-4 18 18 0 0 0-18 44z" fill="#c3c9e6"/></svg>';
+const SKPHONE='<svg viewBox="0 0 30 46"><rect x="2" y="2" width="26" height="42" rx="7" fill="#c9b5ff" stroke="#9f86e8" stroke-width="2.4"/><rect x="6" y="8" width="18" height="26" rx="3" fill="#fff"/><path d="M11 21l3 3 6-7" stroke="#4fcf95" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SKCLOCK='<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12.5" fill="#fff" stroke="#ffc94d" stroke-width="3"/><path class="sk-hand" d="M15 15V7" stroke="#5a3b30" stroke-width="2.6" stroke-linecap="round"/><path d="M15 15l5 3" stroke="#5a3b30" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const SKCHECK='<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#4fcf95"/><path d="M9 15.5l4 4 8-9" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function syncText(st){const n=Q.length;return({busy:['Đang đồng bộ','Bông đang mang dữ liệu lên mây'],ok:['Đã đồng bộ','Mọi thứ đã nằm gọn trên Google Sheets'],pending:['Đang chờ gửi',n+' thay đổi sẽ được gửi ngay'],err:['Chưa đồng bộ được','Bông gặp chút trục trặc, xem cách xử lý bên dưới'],off:['Đang mất mạng','Cứ ghi bình thường, có mạng Bông gửi lên sau'],local:['Chỉ lưu trên máy','Dữ liệu nằm trên máy này']}[st]||['Đồng bộ',''])}
+function syncScene(st,compact){const ss=season(),mood={busy:'happy',ok:'happy',pending:'normal',err:'worried',off:'happy',local:'normal'}[st]||'normal',t=syncText(st);
+  const papers=st==='busy'?[0,1,2].map(i=>`<i class="sk-fly" style="animation-delay:${i*.55}s">${SKMAIL}</i>`).join(''):'';
+  const hearts=st==='ok'?[0,1,2].map(i=>`<i class="sk-heart" style="left:${30+i*9}%;animation-delay:${i*.8}s">${SKHEART}</i>`).join(''):'';
+  const drops=st==='err'?Array.from({length:9},(_,i)=>`<i class="sk-drop" style="left:${16+i*3.6}%;animation-delay:${(i*.17).toFixed(2)}s"></i>`).join(''):'';
+  const stars=st==='off'?Array.from({length:8},(_,i)=>`<i class="sk-star" style="left:${8+i*11}%;top:${10+(i*37)%40}%;animation-delay:${(i*.3).toFixed(1)}s"></i>`).join('')+'<i class="sk-moon"></i>':'';
+  const prop={busy:`<i class="sk-p sk-mail">${SKMAIL}</i>`,pending:`<i class="sk-p sk-stack">${SKMAIL}${SKMAIL}${SKMAIL}</i><i class="sk-clock">${SKCLOCK}</i>`,err:`<i class="sk-umb">${SKUMB}</i>`,off:'<i class="sk-z">z</i><i class="sk-z">z</i><i class="sk-z">Z</i>',local:`<i class="sk-p sk-phone">${SKPHONE}</i>`}[st]||'';
+  const target=st==='busy'||st==='ok'||st==='pending'?`<div class="sk-tg">${SKCLOUD}<i class="sk-sheet">${SKSHEET}</i>${st==='ok'?`<i class="sk-ok">${SKCHECK}</i>`:''}</div>`:'';
+  return `<div class="sysc s-${st} ${compact?'sm':''}" id="sysc" role="img" aria-label="${esc(t[0]+'. '+t[1])}"><div class="sk-sky">
+    <i class="sk-cl c1">${SKCLOUD}</i><i class="sk-cl c2">${SKCLOUD}</i><i class="sk-cl c3">${SKCLOUD}</i>${stars}${target}${papers}${hearts}
+    ${st==='err'?`<i class="sk-rain">${SKRAIN}</i>${drops}`:''}
+    <div class="sk-bun">${bunnySVG(mood,ss)}${prop}</div><i class="sk-ground"></i></div>
+    ${compact?'':`<div class="sk-txt"><b>${t[0]}</b><span>${esc(t[1])}</span></div>`}</div>`}
+function syncSceneUpdate(){const e=$('#sysc');if(!e)return;const st=e.classList.contains('s-'+status);if(st)return;const tmp=document.createElement('div');tmp.innerHTML=syncScene(status,e.classList.contains('sm'));e.replaceWith(tmp.firstElementChild)}
+
+/* ===== 22-season-art.js ===== */
+/* ---------- v3.1: phong cảnh theo mùa (cuối trang, hai góc, thẻ tổng chi) ----------
+ * Mọi hình vẽ đều là SVG, gốc toạ độ (x,y) là chân đồ vật, k là tỉ lệ.
+ * Đặt ở chỗ không che nội dung: dải cuối mỗi trang và hai góc dưới (nằm sau các thẻ).
+ */
+const G_=(x,y,k,body,cls='')=>`<g transform="translate(${x} ${y}) scale(${k})"${cls?` class="${cls}"`:''}>${body}</g>`;
+const SA={
+  pine:(x,y,k,o={})=>{const g=o.dark?'#2f7d58':'#3e9d6f',g2=o.dark?'#276b4b':'#348a61',snow=o.snow!==false;
+    const tier=(w,ty,h)=>`<path d="M${-w} ${ty}L0 ${ty-h}L${w} ${ty}Z" fill="${g}"/><path d="M0 ${ty-h}L${w} ${ty}H${w*.2}Z" fill="${g2}"/>${snow?`<path d="M${-w*.62} ${ty-h*.38}Q${-w*.3} ${ty-h*.28} 0 ${ty-h*.42}Q${w*.3} ${ty-h*.28} ${w*.62} ${ty-h*.38}L${w*.35} ${ty-h*.62}L0 ${ty-h*.98}L${-w*.35} ${ty-h*.62}Z" fill="#fff" opacity=".92"/>`:''}`;
+    const orn=o.orn?[[-9,-20,'#ff6b8a'],[8,-27,'#ffd24a'],[-5,-36,'#7fb0ff'],[11,-14,'#ffd24a'],[-13,-11,'#7fb0ff'],[3,-46,'#ff6b8a']].map(([a,b,c],i)=>`<circle cx="${a}" cy="${b}" r="2.6" fill="${c}" class="sa-tw" style="animation-delay:-${i*.4}s"/>`).join(''):'';
+    const star=o.star?`<path class="sa-tw" d="M0 -66l2.4 5 5.4.6-4 3.7 1.1 5.3L0 -54l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#ffd24a"/>`:'';
+    return G_(x,y,k,`<rect x="-3.5" y="-8" width="7" height="9" rx="1.5" fill="#8a5a3c"/>${tier(20,-6,22)}${tier(16,-20,22)}${tier(11,-34,22)}${orn}${star}`)},
+  snowman:(x,y,k)=>G_(x,y,k,`<ellipse cx="0" cy="-1" rx="20" ry="3" fill="rgba(90,110,170,.15)"/><circle cy="-17" r="17" fill="#fff" stroke="#dbe5ff" stroke-width="1.6"/><circle cy="-42" r="12.5" fill="#fff" stroke="#dbe5ff" stroke-width="1.6"/><circle cy="-62" r="10" fill="#fff" stroke="#dbe5ff" stroke-width="1.6"/>
+    <path d="M-12 -51q12 6 24 0v4q-12 6-24 0z" fill="#ff6b8a"/><path d="M6 -48l4 12 5-2-3-11z" fill="#ff6b8a"/>
+    <g class="sa-arm"><path d="M11 -44l15-12M22 -53l4-5M22 -53l6-1" stroke="#8a5a3c" stroke-width="2.4" stroke-linecap="round" fill="none"/></g><path d="M-11 -44l-14-6M-20 -48l-3-5" stroke="#8a5a3c" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <circle cx="-3.5" cy="-64" r="1.6" fill="#3a3f6b"/><circle cx="3.5" cy="-64" r="1.6" fill="#3a3f6b"/><path d="M0 -61l9 2-9 1.6z" fill="#ff9a3d"/><path d="M-3 -57q3 2 6 0" stroke="#3a3f6b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <circle cy="-40" r="1.5" fill="#3a3f6b"/><circle cy="-33" r="1.5" fill="#3a3f6b"/>
+    <path d="M-11 -70h22l-2-3h-18z" fill="#3a3f6b"/><rect x="-7" y="-84" width="14" height="13" rx="2" fill="#3a3f6b"/><rect x="-7" y="-75" width="14" height="3" fill="#ff6b8a"/>`),
+  gift:(x,y,w,h,c,r)=>`<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" rx="2" fill="${c}"/><rect x="${-w/2-1.5}" y="${-h-4}" width="${w+3}" height="6" rx="1.5" fill="${c}" opacity=".85"/><rect x="-2.2" y="${-h-4}" width="4.4" height="${h+4}" fill="${r}"/><path d="M0 ${-h-4}c-5-7-12-5-9 0zM0 ${-h-4}c5-7 12-5 9 0z" fill="${r}"/></g>`,
+  cabin:(x,y,k)=>G_(x,y,k,`<rect x="13" y="-62" width="8" height="18" fill="#a0675a"/><g class="sa-smoke"><circle cx="17" cy="-68" r="4" fill="#fff" opacity=".8"/><circle cx="20" cy="-76" r="5" fill="#fff" opacity=".6"/><circle cx="16" cy="-86" r="6" fill="#fff" opacity=".4"/></g>
+    <rect x="-26" y="-34" width="52" height="34" rx="2" fill="#c98b5e"/><path d="M-26 -27h52M-26 -20h52M-26 -13h52M-26 -6h52" stroke="#b07548" stroke-width="1.2"/>
+    <path d="M-33 -32L0 -56L33 -32Z" fill="#9b5f4b"/><path d="M-35 -31Q-20 -37 0 -57Q20 -37 35 -31Q30 -26 24 -30Q16 -25 8 -30Q0 -25 -8 -30Q-16 -25 -24 -30Q-30 -26 -35 -31Z" fill="#fff"/>
+    <rect x="-18" y="-25" width="12" height="11" rx="1.5" fill="#ffe08a" class="sa-glow"/><path d="M-12 -25v11M-18 -19.5h12" stroke="#c98b5e" stroke-width="1.4"/>
+    <rect x="5" y="-22" width="12" height="22" rx="1.5" fill="#8a5a3c"/><circle cx="14" cy="-11" r="1.2" fill="#ffd24a"/><circle cx="11" cy="-30" r="4" fill="none" stroke="#3e9d6f" stroke-width="2.6"/><circle cx="11" cy="-26" r="1.4" fill="#ff6b8a"/>`),
+  cane:(x,y,k)=>G_(x,y,k,`<path d="M0 0V-30a7 7 0 0 1 14 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 0V-30a7 7 0 0 1 14 0" stroke="#ff5d7a" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="4 5"/>`),
+  sled:(x,y,k)=>G_(x,y,k,`<path d="M-24 -2h40q8 0 8-8" stroke="#8a5a3c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-16 -2v-6M8 -2v-6" stroke="#8a5a3c" stroke-width="2.4"/><rect x="-22" y="-14" width="34" height="6" rx="2" fill="#ff6b8a"/>`),
+  stocking:(x,y,k,c)=>G_(x,y,k,`<path d="M0 0v6" stroke="#c9a46a" stroke-width="1.4"/><path d="M-6 6h12v16q0 4 4 6l6 3q4 3 0 8q-3 3-8 1l-12-6q-4-2-4-7z" fill="${c}"/><rect x="-7" y="5" width="14" height="6" rx="2.5" fill="#fff"/><path d="M-3 18l2 2M2 24l2 2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,'sa-sway'),
+  bell:(x,y,k)=>G_(x,y,k,`<path d="M0 0v4" stroke="#c9a46a" stroke-width="1.4"/><path d="M-8 18q0-12 8-14q8 2 8 14l2 3h-20z" fill="#ffd24a" stroke="#e0a72e" stroke-width="1.2"/><circle cy="22.5" r="2.4" fill="#e0a72e"/><path d="M-5 4q-5-4-1-6q3 0 6 4q3-4 6-4q4 2-1 6z" fill="#e94b5f"/>`,'sa-sway'),
+  holly:(x,y,k)=>G_(x,y,k,`<path d="M0 0q-10-2-14-9q6 1 8-3q2 6 6 12z" fill="#3e9d6f"/><path d="M0 0q10-2 14-9q-6 1-8-3q-2 6-6 12z" fill="#348a61"/><circle cx="-2" cy="-1" r="2.6" fill="#e94b5f"/><circle cx="2.5" cy="0" r="2.6" fill="#ff6b8a"/>`),
+  lantern:(x,y,k,len=18)=>G_(x,y,k,`<path d="M0 0v${len}" stroke="#c9a46a" stroke-width="1.4"/><rect x="-5" y="${len-2}" width="10" height="4" rx="1.5" fill="#ffd24a"/><ellipse cy="${len+13}" rx="12" ry="12" fill="#ef4a5f"/><path d="M0 ${len+1}v24M-6 ${len+4}q6 9 0 18M6 ${len+4}q-6 9 0 18" stroke="#ff8a8a" stroke-width="1.2" fill="none"/><rect x="-5" y="${len+24}" width="10" height="4" rx="1.5" fill="#ffd24a"/><path d="M0 ${len+28}v9M-2 ${len+28}l-2 8M2 ${len+28}l2 8" stroke="#ffd24a" stroke-width="1.4"/>`,'sa-sway'),
+  potTree:(x,y,k,c,m)=>G_(x,y,k,`<path d="M-14 0h28l3-16h-34z" fill="#c9683f"/><rect x="-18" y="-19" width="36" height="5" rx="2" fill="#e07a4a"/><path d="M0 -18V-46M0 -32Q-12 -40 -22 -50M0 -38Q10 -46 20 -58M0 -46Q-4 -56 -2 -66M-12 -42q-4-8 0-14M10 -50q6-6 4-12" stroke="#7a4a33" stroke-width="2.6" fill="none" stroke-linecap="round"/>${[[-22,-50],[20,-58],[-2,-66],[-12,-56],[14,-62],[8,-44],[-8,-38],[-16,-46],[4,-56],[16,-48],[-24,-40],[0,-50]].map(([a,b],i)=>`<g transform="translate(${a} ${b}) scale(.42)">${[0,72,144,216,288].map(r=>`<ellipse rx="5" ry="7.5" transform="rotate(${r}) translate(0 -6.5)" fill="${c}"/>`).join('')}<circle r="3" fill="${m}"/></g>`).join('')}<path d="M-6 -10h12" stroke="#ffd24a" stroke-width="2"/>`),
+  firecracker:(x,y,k)=>G_(x,y,k,`<path d="M0 0v6" stroke="#c9a46a" stroke-width="1.2"/>${[0,1,2,3,4].map(i=>`<rect x="${i%2?-1:-7}" y="${8+i*8}" width="8" height="7" rx="1.5" fill="#ef4a5f"/><rect x="${i%2?-1:-7}" y="${8+i*8}" width="8" height="2" fill="#ffd24a"/>`).join('')}`,'sa-sway'),
+  banhchung:(x,y,k)=>G_(x,y,k,`<rect x="-14" y="-22" width="28" height="22" rx="3" fill="#5f9e4f"/><path d="M-14 -11h28M0 -22v22" stroke="#ef4a5f" stroke-width="2.4"/><path d="M-14 -22l28 22M14 -22l-28 22" stroke="#4d8a3f" stroke-width=".8" opacity=".6"/>`),
+  lixi:(x,y,k,r=0)=>G_(x,y,k,`<g transform="rotate(${r})"><rect x="-7" y="-20" width="14" height="20" rx="2" fill="#ef4a5f"/><path d="M-7 -16l7 4 7-4" stroke="#c9283e" stroke-width="1.2" fill="none"/><circle cy="-9" r="3" fill="#ffd24a"/></g>`),
+  moon:(x,y,r)=>`<g transform="translate(${x} ${y})" class="sa-glowmoon"><circle r="${r+10}" fill="#fff6c9" opacity=".25"/><circle r="${r}" fill="#fff3b8"/><circle cx="${-r*.3}" cy="${-r*.2}" r="${r*.16}" fill="#f2e08f" opacity=".7"/><circle cx="${r*.35}" cy="${r*.3}" r="${r*.12}" fill="#f2e08f" opacity=".7"/><path d="M${-r*.15} ${r*.5}q${r*.1}-${r*.35} ${r*.3}-${r*.3}q-${r*.05}-${r*.35} ${r*.08}-${r*.5}q${r*.05} ${r*.2}-${r*.02} ${r*.48}q${r*.18}-${r*.08} ${r*.22} ${r*.12}q${r*.08} ${r*.3}-${r*.2} ${r*.3}z" fill="#e6cf7a" opacity=".8"/></g>`,
+  starLantern:(x,y,k,c='#ffd24a')=>G_(x,y,k,`<path d="M0 0V-34" stroke="#8a5a3c" stroke-width="2"/><g class="sa-sway2" transform="translate(0 -46)"><circle r="16" fill="${c}" opacity=".25"/><path d="M0 -14l4 8.6 9.4 1-7 6.4 2 9.4L0 6.6l-8.4 4.8 2-9.4-7-6.4 9.4-1z" fill="${c}" stroke="#ef4a5f" stroke-width="1.4"/><path d="M0 12v8M-2 12l-2 8M2 12l2 8" stroke="#ef4a5f" stroke-width="1.2"/></g>`),
+  mooncake:(x,y,k)=>G_(x,y,k,`<ellipse cy="-1" rx="16" ry="3" fill="rgba(120,80,30,.15)"/><path d="M-15 -4v-10a15 6 0 0 1 30 0v10a15 6 0 0 1-30 0z" fill="#d9954a"/><ellipse cy="-14" rx="15" ry="6" fill="#efb565"/><path d="M-6 -14l6-3 6 3-6 3z" fill="none" stroke="#c97f36" stroke-width="1.2"/><circle cy="-14" r="1.6" fill="#c97f36"/>`),
+  rabbit:(x,y,k)=>G_(x,y,k,`<ellipse cx="0" cy="-8" rx="10" ry="8" fill="#fff"/><circle cx="6" cy="-17" r="6" fill="#fff"/><ellipse cx="4" cy="-28" rx="2" ry="7" fill="#fff"/><ellipse cx="8" cy="-27" rx="2" ry="6.5" fill="#fff"/><circle cx="8" cy="-18" r="1" fill="#3a3f6b"/><circle cx="-9" cy="-7" r="3" fill="#fff"/>`),
+  pumpkin:(x,y,k,face=1)=>G_(x,y,k,`<ellipse cy="-13" rx="17" ry="13" fill="#ff8a3d"/><ellipse cy="-13" rx="7" ry="13" fill="#ff9d55"/><path d="M0 -26q2-7 6-8" stroke="#4f7a3a" stroke-width="3" fill="none" stroke-linecap="round"/>${face?`<path d="M-9 -16l4-4 2 4zM9 -16l-4-4-2 4zM-8 -8q8 6 16 0l-3 1-2-2-3 2-3-2-2 2z" fill="#ffe08a" class="sa-glow"/>`:''}`),
+  ghost:(x,y,k)=>G_(x,y,k,`<path d="M-12 0v-20a12 12 0 0 1 24 0v20l-4-3-4 3-4-3-4 3-4-3z" fill="#fff" opacity=".95"/><circle cx="-4" cy="-19" r="2" fill="#4a3b6b"/><circle cx="4" cy="-19" r="2" fill="#4a3b6b"/><ellipse cy="-13" rx="2.2" ry="2.8" fill="#4a3b6b"/>`,'sa-float'),
+  haunted:(x,y,k)=>G_(x,y,k,`<path d="M-30 0v-34l-6 0 16-18v-12h6v6l14-14 26 28h-6v44z" fill="#5a4a7e"/><path d="M8 -46l6-14 6 14z" fill="#4a3b6b"/><rect x="-20" y="-30" width="9" height="9" fill="#ffd36e" class="sa-glow"/><rect x="2" y="-30" width="9" height="9" fill="#ffd36e" class="sa-glow" style="animation-delay:-1s"/><rect x="-6" y="-16" width="11" height="16" rx="5" fill="#3a2d58"/>`),
+  candy:(x,y,k,c)=>G_(x,y,k,`<path d="M-10 -4l-5-4v8zM10 -4l5-4v8z" fill="${c}"/><ellipse cy="-4" rx="9" ry="6" fill="${c}"/><path d="M-4 -9q4 5 0 10M2 -9q4 5 0 10" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/>`),
+  balloon:(x,y,k,c)=>G_(x,y,k,`<path d="M0 0q-4-14 0-30" stroke="#b9a7c9" stroke-width="1" fill="none"/><g transform="translate(0 -42)"><path d="M0 12C-15 3 -14 -10 -6 -11C-3 -11 0 -9 0 -6C0 -9 3 -11 6 -11C14 -10 15 3 0 12Z" fill="${c}"/><ellipse cx="-5" cy="-6" rx="2.6" ry="1.6" fill="#fff" opacity=".6"/></g>`,'sa-float'),
+  rose:(x,y,k,c)=>G_(x,y,k,`<path d="M0 0v-26" stroke="#4f9a5a" stroke-width="2"/><path d="M0 -12q-7-4-10 0q5 3 10 0z" fill="#5fb06a"/><circle cy="-30" r="6.5" fill="${c}"/><path d="M-4 -31q4-5 8 0q-4 3-8 0z" fill="rgba(255,255,255,.35)"/>`,'sa-sway'),
+  tulip:(x,y,k,c)=>G_(x,y,k,`<path d="M0 0v-22" stroke="#4f9a5a" stroke-width="2"/><path d="M0 -10q8-6 10-2q-6 4-10 2z" fill="#5fb06a"/><path d="M-6 -30q0-8 3-10l3 5 3-5q3 2 3 10q0 6-6 6t-6-6z" fill="${c}"/>`,'sa-sway'),
+  bouquet:(x,y,k)=>G_(x,y,k,`${[[-8,-40,'#ff6f91'],[0,-46,'#ffb3c7'],[8,-40,'#ff8fb6'],[-3,-34,'#ffd24a'],[5,-33,'#ff6f91']].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="6" fill="${c}"/>`).join('')}<path d="M-14 -34l14 34 14-34z" fill="#fff4f8" stroke="#ffc2d6" stroke-width="1.4"/><path d="M-6 -14q6 4 12 0l-2 6h-8z" fill="#ff8fb6"/>`),
+  butterfly:(x,y,k,c)=>G_(x,y,k,`<g class="sa-flap"><ellipse cx="-5" cy="-3" rx="5" ry="6" fill="${c}"/><ellipse cx="5" cy="-3" rx="5" ry="6" fill="${c}"/><ellipse cx="-4" cy="5" rx="3.5" ry="4" fill="${c}" opacity=".8"/><ellipse cx="4" cy="5" rx="3.5" ry="4" fill="${c}" opacity=".8"/></g><rect x="-1" y="-6" width="2" height="14" rx="1" fill="#5a3b30"/>`,'sa-float'),
+  sakuraTree:(x,y,k)=>G_(x,y,k,`<path d="M-3 0h6l-1-26q10-6 18-16M2 -26q-8-8-20-12M0 -30v-16" stroke="#7b5a63" stroke-width="4" fill="none" stroke-linecap="round"/>${[[-20,-44,13],[0,-52,15],[18,-46,13],[-8,-36,10],[10,-34,10]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#ffc1d6"/><circle cx="${a-3}" cy="${b-3}" r="${r*.5}" fill="#ffd6e4"/>`).join('')}`),
+  sun:(x,y,r)=>`<g transform="translate(${x} ${y})"><g class="sa-spin">${Array.from({length:12},(_,i)=>`<path d="M0 ${-r-4}v-7" stroke="#ffc94d" stroke-width="3" stroke-linecap="round" transform="rotate(${i*30})"/>`).join('')}</g><circle r="${r}" fill="#ffd86b"/><circle cx="-4" cy="-2" r="1.6" fill="#5a3b30"/><circle cx="4" cy="-2" r="1.6" fill="#5a3b30"/><path d="M-3 3q3 3 6 0" stroke="#5a3b30" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>`,
+  palm:(x,y,k)=>G_(x,y,k,`<path d="M0 0q-4-30 4-56" stroke="#a07040" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 -10q-2 0-2 0M-1 -20h3M0 -30h3M1 -40h3" stroke="#8a5a30" stroke-width="1"/><g class="sa-sway2" transform="translate(4 -56)">${[-160,-120,-60,-20,20].map(a=>`<path d="M0 0q18 -8 30 6q-16 -2 -30 -6z" fill="#3e9d6f" transform="rotate(${a})"/>`).join('')}<circle cx="-3" cy="4" r="3.4" fill="#8a5a30"/><circle cx="3" cy="5" r="3.4" fill="#8a5a30"/></g>`),
+  umbrella:(x,y,k)=>G_(x,y,k,`<path d="M0 0V-40" stroke="#8a6a7a" stroke-width="2.4"/><path d="M-26 -36a26 16 0 0 1 52 0z" fill="#ff8fb1"/><path d="M-26 -36a26 16 0 0 1 52 0" fill="none" stroke="#fff" stroke-width="0" /><path d="M-9 -36q0-14 9-16q9 2 9 16z" fill="#fff"/>`),
+  castle:(x,y,k)=>G_(x,y,k,`<path d="M-16 0v-16h-4v-6h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v6h-4v16z" fill="#f2d39a"/><rect x="-4" y="-10" width="8" height="10" rx="4" fill="#d9b06a"/><path d="M0 -22v-10l7 3-7 3" stroke="#a07040" stroke-width="1.2" fill="#ff6b8a"/>`),
+  ball:(x,y,k)=>G_(x,y,k,`<circle cy="-9" r="9" fill="#fff"/><path d="M0 -18a9 9 0 0 1 9 9h-9z" fill="#ff6b8a"/><path d="M0 0a9 9 0 0 1-9-9h9z" fill="#7fb0ff"/><path d="M-9 -9a9 9 0 0 1 9-9v9z" fill="#ffd24a"/>`,'sa-float'),
+  icecream:(x,y,k)=>G_(x,y,k,`<path d="M-7 -14l7 14 7-14z" fill="#e8b46a"/><circle cy="-18" r="7" fill="#ffb3c7"/><circle cx="-4" cy="-24" r="6" fill="#bfe8d4"/><circle cx="4" cy="-24" r="6" fill="#fff3b0"/>`),
+  maple:(x,y,k)=>G_(x,y,k,`<path d="M-3 0h6l-1-24q8-8 14-10M1 -24q-6-6-14-8" stroke="#8a5a3c" stroke-width="4" fill="none" stroke-linecap="round"/>${[[-16,-34,13,'#ff8a3d'],[2,-44,16,'#e8573a'],[18,-34,12,'#ffb347'],[-4,-30,10,'#f2a541'],[10,-26,9,'#d9472b']].map(([a,b,r,c])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}"/>`).join('')}`),
+  mushroom:(x,y,k)=>G_(x,y,k,`<rect x="-4" y="-12" width="8" height="12" rx="3" fill="#fff6ea"/><path d="M-13 -11a13 11 0 0 1 26 0z" fill="#e94b5f"/><circle cx="-5" cy="-16" r="2" fill="#fff"/><circle cx="4" cy="-18" r="2.4" fill="#fff"/>`),
+  leafPile:(x,y,k)=>G_(x,y,k,`<path d="M-26 0q4-12 14-10q4-8 14-4q10-6 16 4q8 0 8 10z" fill="#f2a541"/><path d="M-18 -4q6-6 10-2M2 -8q6-4 10 0" stroke="#d9572b" stroke-width="2" fill="none"/>${[[-14,-8,'#e8573a'],[8,-12,'#ff8a3d'],[18,-4,'#d9472b']].map(([a,b,c])=>`<path d="M${a} ${b}l3-4 3 4-3 3z" fill="${c}"/>`).join('')}`),
+  acorn:(x,y,k)=>G_(x,y,k,`<ellipse cy="-5" rx="4.5" ry="5.5" fill="#c98b5e"/><path d="M-5.5 -9a5.5 3.5 0 0 1 11 0z" fill="#8a5a3c"/><path d="M0 -12v-3" stroke="#8a5a3c" stroke-width="1.4"/>`),
+  bunny:(x,y,k)=>`<g transform="translate(${x-30*k} ${y-60*k}) scale(${k/2})" class="sa-hop">${bunnySVG('happy',season()).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`,
+  flakes:(n,c='#fff')=>Array.from({length:n},(_,i)=>`<circle cx="${(i*53)%400}" cy="${(i*29)%80}" r="${1.4+(i%3)*.6}" fill="${c}" class="sa-snow" style="animation-delay:-${(i*.7%6).toFixed(1)}s;animation-duration:${(5+i%4).toFixed(0)}s"/>`).join('')};
+const SGROUND={snow:`<path d="M0 104Q60 90 130 100T260 96T400 92V130H0Z" fill="#fff"/><path d="M0 114Q90 104 190 112T400 106V130H0Z" fill="#e8f0ff"/>`,
+  grass:c=>`<path d="M0 106Q70 94 150 104T300 100T400 98V130H0Z" fill="${c||'#bfe8b0'}"/><path d="M0 116Q100 108 210 116T400 112V130H0Z" fill="#a8dc98"/>`,
+  sand:`<path d="M0 108Q80 98 170 106T400 102V130H0Z" fill="#f6dfa8"/>`,
+  dusk:`<path d="M0 104Q70 92 150 102T300 98T400 96V130H0Z" fill="#7a63a8"/><path d="M0 116Q100 108 210 116T400 112V130H0Z" fill="#5f4a8e"/>`,
+  autumn:`<path d="M0 106Q70 94 150 104T300 100T400 98V130H0Z" fill="#f2c27a"/><path d="M0 116Q100 108 210 116T400 112V130H0Z" fill="#e8a65a"/>`,
+  pink:`<path d="M0 106Q70 94 150 104T300 100T400 98V130H0Z" fill="#ffd6e4"/><path d="M0 116Q100 108 210 116T400 112V130H0Z" fill="#ffc2d6"/>`,
+  red:`<path d="M0 106Q70 96 150 104T300 100T400 98V130H0Z" fill="#ffd9a8"/><path d="M0 116Q100 108 210 116T400 112V130H0Z" fill="#ffc98a"/>`};
+function seasonFoot(s){if(!s)return '';const A=SA;let b='';
+  if(s==='noel')b=`${A.flakes(14)}${SGROUND.snow}${A.pine(30,108,1.25,{orn:1,star:1})}${A.pine(66,104,.8,{orn:1})}${A.snowman(112,110,.92)}${A.gift(150,108,16,14,'#ff6b8a','#ffd24a')}${A.gift(166,110,12,10,'#7fb0ff','#fff')}${A.gift(158,96,10,9,'#6fd3a8','#ff6b8a')}${A.bunny(205,110,.62)}${A.cabin(270,104,1)}${A.cane(318,110,.9)}${A.sled(344,112,.8)}${A.pine(380,106,1.05,{orn:1,star:1})}`;
+  else if(s==='dong')b=`${A.flakes(16)}${SGROUND.snow}${A.pine(26,108,1.1,{dark:1})}${A.pine(58,102,.75,{dark:1})}${A.snowman(110,110,.92)}${A.bunny(190,110,.6)}${A.sled(240,112,.9)}${A.pine(300,104,.9,{dark:1})}${A.pine(334,108,1.2,{dark:1})}${A.pine(372,104,.8,{dark:1})}`;
+  else if(s==='tet')b=`${SGROUND.red}${A.lantern(40,0,.9,10)}${A.lantern(110,0,.75,24)}${A.lantern(290,0,.75,24)}${A.lantern(360,0,.9,10)}${A.firecracker(200,0,.9)}${A.potTree(48,112,1,'#ffd24a','#ff8a3d')}${A.banhchung(110,112,.9)}${A.lixi(140,112,.9,-12)}${A.lixi(154,113,.9,10)}${A.bunny(205,112,.62)}${A.banhchung(272,112,.8)}${A.potTree(350,112,1,'#ffb3c7','#ff7aa2')}`;
+  else if(s==='trungthu')b=`<rect width="400" height="130" fill="rgba(60,50,120,.12)"/>${A.moon(330,34,22)}${A.flakes(10,'#fff6c9')}${SGROUND.dusk}${A.starLantern(34,110,1,'#ffd24a')}${A.starLantern(80,112,.8,'#ff8fb1')}${A.rabbit(128,112,1)}${A.mooncake(170,112,1)}${A.bunny(220,112,.6)}${A.lantern(270,40,.7,0)}${A.mooncake(300,114,.8)}${A.starLantern(370,110,1,'#9fe7ff')}`;
+  else if(s==='halloween')b=`${A.moon(60,30,16)}${SGROUND.dusk}${A.haunted(330,104,1.05)}${A.pumpkin(36,112,1.1)}${A.pumpkin(72,112,.7,0)}${A.candy(110,112,1,'#ff8fb1')}${A.ghost(150,70,1)}${A.bunny(205,112,.6)}${A.pumpkin(260,112,.9)}${A.candy(286,114,.9,'#9fe7ff')}${A.ghost(380,60,.8)}`;
+  else if(s==='valentine')b=`${SGROUND.pink}${A.balloon(30,108,1,'#ff5d8f')}${A.balloon(48,108,.8,'#ffb3c7')}${A.rose(84,110,1,'#ff5d8f')}${A.rose(98,112,.8,'#ff8fb6')}${A.gift(140,110,18,15,'#ff8fb6','#fff')}${A.bunny(205,110,.62)}${A.bouquet(272,112,1)}${A.rose(320,110,.9,'#ff6f91')}${A.balloon(356,108,.9,'#ff8fb6')}${A.balloon(376,108,1.05,'#ff5d8f')}`;
+  else if(s==='phunu')b=`${SGROUND.grass('#c9efc0')}${['#ff6f91','#ffb3c7','#ffd24a','#c9b5ff','#ff8fb6'].map((c,i)=>A.tulip(14+i*16,112-(i%2)*3,.9,c)).join('')}${A.bouquet(130,112,1)}${A.bunny(205,110,.62)}${A.bouquet(270,112,.9)}${['#ff8fb6','#ffd24a','#ff6f91','#c9b5ff','#ffb3c7'].map((c,i)=>A.rose(310+i*18,112-(i%2)*3,.85,c)).join('')}`;
+  else if(s==='xuan')b=`${SGROUND.grass()}${A.sakuraTree(44,108,1.2)}${A.butterfly(100,60,1,'#ffb3c7')}${A.butterfly(300,48,.8,'#bfe0ff')}${['#ff8fb6','#ffd24a','#c9b5ff'].map((c,i)=>A.tulip(110+i*14,112,.85,c)).join('')}${A.bunny(205,110,.62)}${['#ffd24a','#ff8fb6','#9fd3ff'].map((c,i)=>A.tulip(250+i*14,112,.85,c)).join('')}${A.sakuraTree(352,108,1.1)}`;
+  else if(s==='he')b=`${A.sun(350,30,13)}<g class="sa-sea"><path d="M0 92Q25 86 50 92T100 92T150 92T200 92T250 92T300 92T350 92T400 92T450 92T500 92V104H0Z" fill="#9fdcff"/></g>${SGROUND.sand}${A.palm(30,110,1.1)}${A.umbrella(96,112,1)}${A.castle(140,114,1)}${A.bunny(205,112,.6)}${A.ball(262,114,1)}${A.icecream(300,114,1)}${A.palm(372,110,.95)}`;
+  else if(s==='thu')b=`${SGROUND.autumn}${A.maple(40,108,1.25)}${A.leafPile(100,112,1)}${A.mushroom(140,112,1)}${A.mushroom(154,113,.7)}${A.bunny(205,110,.62)}${A.pumpkin(262,112,.85,0)}${A.acorn(290,112,1.2)}${A.acorn(302,113,1)}${A.leafPile(330,112,.8)}${A.maple(372,108,1)}`;
+  if(!b)return '';
+  return `<div class="sfoot" aria-hidden="true"><svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMax meet">${b}</svg></div>`}
+function seasonProps(s){const A=SA,P={noel:[A.pine(40,96,1.3,{orn:1,star:1}),A.snowman(40,98,1.05)],dong:[A.pine(40,96,1.3,{dark:1}),A.snowman(40,98,1.05)],tet:[A.potTree(40,98,1.2,'#ffd24a','#ff8a3d'),A.potTree(40,98,1.2,'#ffb3c7','#ff7aa2')],
+  trungthu:[A.starLantern(40,98,1.2),A.mooncake(40,98,1.6)],halloween:[A.pumpkin(40,98,1.6),A.ghost(40,80,1.6)],valentine:[A.balloon(40,98,1.4,'#ff5d8f'),A.bouquet(40,98,1.3)],phunu:[A.bouquet(40,98,1.3),A.tulip(40,98,1.8,'#ff6f91')],
+  xuan:[A.sakuraTree(40,98,1.1),A.tulip(40,98,1.8,'#ffb3c7')],he:[A.palm(40,98,1.3),A.ball(40,98,1.8)],thu:[A.maple(40,98,1.2),A.mushroom(40,98,1.8)]}[s];
+  if(!P)return '';return `<div class="sprop l"><svg viewBox="0 0 80 100">${P[0]}</svg></div><div class="sprop r"><svg viewBox="0 0 80 100">${P[1]}</svg></div>`}
 
 /* ===== 99-start.js ===== */
 /* ---------- khởi động ---------- */

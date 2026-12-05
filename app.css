@@ -1,4 +1,4 @@
-/* Sổ chi tiêu v3.0. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
+/* Sổ chi tiêu v3.1. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
 /* ===== 00-base.css ===== */
 /*
 VOICE: dễ thương nhưng gọn gàng, như một cuốn sổ chi tiêu pastel
@@ -915,3 +915,108 @@ textarea.inp{resize:vertical;min-height:72px;font:inherit;font-size:14px}
 .hsum{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 6px}.hsum span{background:var(--field);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:800}.hsum .e{color:var(--pinkInk)}.hsum .i{color:#2f9e63}
 .guide details{background:var(--field);border-radius:16px;padding:11px 14px;margin:8px 0}.guide summary{font-weight:900;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}.guide summary::after{content:'＋';color:var(--mute)}.guide details[open] summary::after{content:'－'}
 .guide p,.guide li{font-size:14px;line-height:1.6;margin:6px 0}.guide ol,.guide ul{padding-left:20px;margin:6px 0}
+
+/* ===== 06-scenes.css ===== */
+/* ---------- v3.1: cảnh đồng bộ ---------- */
+.sysc{border-radius:26px;overflow:hidden;background:var(--card);box-shadow:0 10px 30px -18px rgba(80,70,160,.45);margin-bottom:12px}
+.sk-sky{position:relative;height:178px;overflow:hidden;background:linear-gradient(165deg,var(--p1,#dae8ff) 0%,#eef4ff 45%,var(--p4,#ffd4e1) 100%)}
+.sysc.sm .sk-sky{height:150px}
+.s-off .sk-sky{background:linear-gradient(170deg,#3b3f78 0%,#6a5aa8 60%,#b98cc8 100%)}
+.s-err .sk-sky{background:linear-gradient(170deg,#dfe3f3 0%,#eef0f8 60%,#f6e4ec 100%)}
+:root[data-theme=dark] .sk-sky{filter:brightness(.82) saturate(.9)}
+.sysc i{position:absolute;font-style:normal;display:block;line-height:0}
+.sysc svg{width:100%;height:auto;display:block}
+.sk-cl{opacity:.9;animation:skDrift linear infinite}.sk-cl.c1{width:78px;top:14px;left:-10%;animation-duration:26s}.sk-cl.c2{width:54px;top:52px;left:-20%;animation-duration:34s;animation-delay:-14s;opacity:.7}.sk-cl.c3{width:64px;top:8px;left:-30%;animation-duration:40s;animation-delay:-27s;opacity:.6}
+.s-off .sk-cl{opacity:.25}
+@keyframes skDrift{from{transform:translateX(0)}to{transform:translateX(520px)}}
+.sk-ground{left:-10%;right:-10%;bottom:-38px;height:70px;border-radius:50%;background:rgba(255,255,255,.75)}
+.s-off .sk-ground{background:rgba(255,255,255,.18)}
+.sk-bun{position:absolute;left:12%;bottom:6px;width:104px;height:104px;z-index:3;transform-origin:50% 100%}
+.sk-bun>svg{width:100%;height:100%}
+.sk-tg{position:absolute;right:7%;top:20px;width:124px;z-index:2;animation:skBob 3.2s ease-in-out infinite}
+.sk-sheet{left:41px;top:6px;width:40px;animation:skBob 2.4s ease-in-out infinite reverse}
+.sk-ok{right:4px;top:-6px;width:30px;animation:skPop .6s var(--spring) both .2s}
+@keyframes skBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes skPop{from{transform:scale(0)}}
+/* đang đồng bộ */
+.s-busy .sk-bun{animation:skHop .62s ease-in-out infinite}
+@keyframes skHop{0%,100%{transform:translateY(0) scale(1.04,.96)}45%{transform:translateY(-18px) scale(.97,1.04) rotate(-3deg)}}
+.sk-p{z-index:4}.sk-mail{width:34px;right:-6px;top:56px;transform:rotate(-12deg)}
+.sk-fly{width:24px;left:22%;bottom:62px;z-index:2;opacity:0;animation:skFly 1.65s cubic-bezier(.4,.1,.5,1) infinite}
+@keyframes skFly{0%{opacity:0;transform:translate(0,0) rotate(-10deg) scale(.7)}15%{opacity:1}55%{transform:translate(110px,-74px) rotate(14deg) scale(1)}100%{opacity:0;transform:translate(196px,-66px) scale(.5)}}
+/* đã xong */
+.s-ok .sk-bun{animation:skSway 3s ease-in-out infinite}
+@keyframes skSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.sk-heart{width:16px;bottom:96px;opacity:0;animation:skRise 2.6s ease-out infinite;z-index:4}
+@keyframes skRise{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
+/* đang chờ */
+.s-pending .sk-bun{animation:skTap 1.2s ease-in-out infinite}
+@keyframes skTap{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.sk-stack{width:32px;right:-8px;top:52px}.sk-stack svg+svg{margin-top:-14px}
+.sk-clock{width:30px;left:-14px;top:4px;animation:skBob 2s ease-in-out infinite}
+.sk-hand{transform-origin:15px 15px;transform-box:view-box;animation:skTick 4s steps(8) infinite}
+@keyframes skTick{to{transform:rotate(360deg)}}
+/* lỗi */
+.sk-rain{width:110px;left:9%;top:6px;z-index:2;animation:skBob 3s ease-in-out infinite}
+.sk-drop{width:3px;height:12px;border-radius:3px;background:#8fb6ff;top:44px;z-index:1;animation:skDrip .9s linear infinite}
+@keyframes skDrip{from{transform:translateY(0);opacity:1}to{transform:translateY(90px);opacity:0}}
+.sk-umb{width:118px;left:-8px;top:-46px;z-index:4;transform:rotate(-8deg);transform-origin:50% 90%;animation:skUmb 2.4s ease-in-out infinite}
+@keyframes skUmb{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-2deg)}}
+.s-err .sk-bun{left:16%}
+/* mất mạng */
+.sk-moon{right:12%;top:18px;width:44px;height:44px;border-radius:50%;background:#fff6c9;box-shadow:inset -12px -4px 0 #f1dd8f,0 0 30px rgba(255,246,201,.6)}
+.sk-star{width:5px;height:5px;border-radius:50%;background:#fff;animation:wtw 2.4s ease-in-out infinite}
+.s-off .sk-bun{animation:skBreath 3.4s ease-in-out infinite}
+@keyframes skBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+.sk-z{right:-6px;top:10px;color:#fff;font-weight:900;font-size:18px;line-height:1;opacity:0;animation:skZ 3s ease-out infinite;z-index:4}
+.sk-z:nth-of-type(2){animation-delay:1s;font-size:14px}.sk-z:nth-of-type(3){animation-delay:2s;font-size:22px}
+@keyframes skZ{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(26px,-46px)}}
+/* chỉ trên máy */
+.sk-phone{width:30px;right:-4px;top:50px;animation:skBob 2.4s ease-in-out infinite}
+.s-local .sk-bun{animation:skSway 3.6s ease-in-out infinite}
+.sk-txt{padding:12px 16px 14px;text-align:center}.sk-txt b{display:block;font-size:17px;font-weight:900}.sk-txt span{display:block;color:var(--mute);font-weight:700;font-size:13.5px;margin-top:2px}
+/* thẻ số liệu */
+.sytiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.sytiles div{background:var(--field);border-radius:18px;padding:10px 8px;text-align:center;min-width:0}
+.sytiles i{font-style:normal;font-size:18px;display:block}.sytiles small{display:block;color:var(--mute);font-weight:800;font-size:11.5px;margin:2px 0}
+.sytiles b{display:block;font-size:13px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.qchips span{background:var(--field);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* chấm trạng thái lúc đồng bộ: Bông nhỏ nhảy thay cho chấm nhấp nháy */
+.dot.busy{width:16px;height:16px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='14' cy='10' rx='4' ry='9' fill='%23fff' stroke='%23d6dcff' stroke-width='1.5'/%3E%3Cellipse cx='26' cy='10' rx='4' ry='9' fill='%23fff' stroke='%23d6dcff' stroke-width='1.5'/%3E%3Cellipse cx='14' cy='10' rx='1.8' ry='6' fill='%23ffc9da'/%3E%3Cellipse cx='26' cy='10' rx='1.8' ry='6' fill='%23ffc9da'/%3E%3Cellipse cx='20' cy='26' rx='15' ry='12' fill='%23fff' stroke='%23d6dcff' stroke-width='1.5'/%3E%3Cpath d='M13 25q2.5-3 5 0M22 25q2.5-3 5 0' stroke='%233a3f6b' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='11' cy='29' rx='3' ry='1.8' fill='%23ffc4d6'/%3E%3Cellipse cx='29' cy='29' rx='3' ry='1.8' fill='%23ffc4d6'/%3E%3C/svg%3E") center/contain no-repeat!important;animation:dotHop .55s ease-in-out infinite!important;box-shadow:none!important}
+@keyframes dotHop{0%,100%{transform:translateY(1px) scale(1.06,.94)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.sysc *,.dot.busy{animation:none!important}.sk-fly{opacity:1}}
+/* ---------- v3.1: phong cảnh theo mùa ---------- */
+.sfoot{margin:18px -16px 0;pointer-events:none;line-height:0}
+.sfoot svg{width:100%;height:auto;display:block;overflow:visible}
+:root[data-theme=dark] .sfoot{filter:brightness(.86) saturate(.95)}
+.sprop{position:absolute;z-index:3;bottom:calc(env(safe-area-inset-bottom) + 4px);width:86px;line-height:0;opacity:.95;display:none}@media(min-width:900px){.sprop{display:block}}
+.sprop.l{left:-6px}.sprop.r{right:-6px}
+.sprop svg{width:100%;height:auto;overflow:visible}
+@media(min-width:900px){.sprop{width:130px;bottom:14px}.sprop.l{left:60px;bottom:44px}.sprop.r{right:150px}}
+.sfoot g,.sprop g{transform-box:fill-box}
+.sa-tw{animation:saTw 2s ease-in-out infinite}
+@keyframes saTw{0%,100%{opacity:1}50%{opacity:.35}}
+.sa-glow{animation:saGlow 2.6s ease-in-out infinite}
+@keyframes saGlow{0%,100%{opacity:1}50%{opacity:.6}}
+.sa-smoke circle{animation:saSmoke 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.sa-smoke circle:nth-child(2){animation-delay:-1s}.sa-smoke circle:nth-child(3){animation-delay:-2s}
+@keyframes saSmoke{0%{transform:translateY(6px) scale(.6);opacity:0}30%{opacity:.8}100%{transform:translateY(-14px) scale(1.3);opacity:0}}
+.sa-sway{transform-origin:50% 0;animation:saSway 3s ease-in-out infinite}
+.sa-sway2{transform-origin:50% 100%;animation:saSway 4s ease-in-out infinite}
+@keyframes saSway{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.sa-float{animation:saFloat 3.4s ease-in-out infinite}
+@keyframes saFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.sa-hop{animation:saHop 2.2s ease-in-out infinite}
+@keyframes saHop{0%,70%,100%{translate:0 0}80%{translate:0 -7px}90%{translate:0 0}}
+.sa-arm{transform-origin:0% 100%;animation:saWave 1.6s ease-in-out infinite}
+@keyframes saWave{0%,100%{rotate:0deg}50%{rotate:-18deg}}
+.sa-flap{transform-origin:center;animation:saFlap .35s ease-in-out infinite alternate}
+@keyframes saFlap{from{scale:1 1}to{scale:.35 1}}
+.sa-spin{transform-origin:center;animation:saSpin 18s linear infinite}
+@keyframes saSpin{to{rotate:360deg}}
+.sa-sea{animation:saSea 5s linear infinite}
+@keyframes saSea{from{translate:0 0}to{translate:-100px 0}}
+.sa-snow{animation:saSnow 6s linear infinite}
+@keyframes saSnow{from{translate:0 -10px;opacity:0}15%{opacity:1}to{translate:8px 100px;opacity:0}}
+.sa-glowmoon{animation:saGlow 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.sfoot *,.sprop *{animation:none!important}}
