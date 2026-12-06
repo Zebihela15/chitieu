@@ -1,4 +1,4 @@
-/* Sổ chi tiêu v3.1. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
+/* Sổ chi tiêu v3.2. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
 /* ===== 00-base.css ===== */
 /*
 VOICE: dễ thương nhưng gọn gàng, như một cuốn sổ chi tiêu pastel
@@ -1020,3 +1020,16 @@ textarea.inp{resize:vertical;min-height:72px;font:inherit;font-size:14px}
 @keyframes saSnow{from{translate:0 -10px;opacity:0}15%{opacity:1}to{translate:8px 100px;opacity:0}}
 .sa-glowmoon{animation:saGlow 4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.sfoot *,.sprop *{animation:none!important}}
+/* ---------- v3.2: icon Cài đặt đen trắng, âm thanh ---------- */
+.row .ri.li{background:none;width:30px;height:30px;color:var(--ink)}
+.row .ri.li .lis{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row.danger .ri.li{color:var(--pinkInk)}
+.tg2{width:50px;height:30px;border-radius:99px;background:var(--line,#dfe3f0);position:relative;flex:none;transition:background .2s;padding:0}
+.tg2 i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .25s var(--spring)}
+.tg2.on{background:linear-gradient(135deg,var(--p2,#b5cdff),var(--p3,#feabc5))}.tg2.on i{transform:translateX(20px)}
+.sndc{margin-bottom:12px}.sndh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sndv{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:800;font-size:13.5px}.sndv input{flex:1}.sndv b{min-width:40px;text-align:right}.sndv.off{opacity:.4;pointer-events:none}
+.sndg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}.sndg button{background:var(--field);border-radius:16px;padding:12px 10px;font-weight:800;font-size:14px;color:var(--ink)}
+.sndg button:active{transform:scale(.96)}
+.lirow{display:flex;align-items:center;gap:12px}.lirow .ri.li{display:grid;place-items:center;width:30px;height:30px;color:var(--ink);flex:none}.lirow .ri.li .lis{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.noico .lirow .ri{display:none}

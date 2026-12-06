@@ -1,4 +1,4 @@
-/* Sổ chi tiêu v3.1. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
+/* Sổ chi tiêu v3.2. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
 {
 /* ===== 00-core.js ===== */
 /* ---------- tiện ích ---------- */
@@ -7,8 +7,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 /* ---------- phiên bản ---------- */
-const APPV={v:'3.1',name:'Tuyết Rơi',date:'06/12/2026'};
+const APPV={v:'3.2',name:'Kẹo Ngọt',date:'06/12/2026'};
 const CHANGES=[
+ ['3.2','Kẹo Ngọt','06/12/2026',['Thêm âm thanh “Kẹo ngọt”: ting khi lưu, cha-ching khi có tiền vào, tiếng xoá, lỗi, đồng bộ xong, ăn mừng; Bông có giọng píp píp riêng. Chỉnh trong Cài đặt › Âm thanh','Icon trong Cài đặt đổi sang kiểu nét đen trắng, đồng bộ với thanh menu','Wrapped tháng trước xem xong sẽ ẩn khỏi trang chủ (vẫn xem lại được trong Thống kê)']],
  ['3.1','Tuyết Rơi','06/12/2026',['Màn đồng bộ mới: Bông mang thư lên mây khi đang đồng bộ, che ô khi lỗi, ngủ gật khi mất mạng; chấm trạng thái thành Bông nhỏ nhảy nhảy','Giao diện theo mùa nhiều chi tiết hơn: phong cảnh riêng cuối mỗi trang (Giáng sinh có cây thông, người tuyết, hộp quà, nhà gỗ, gậy kẹo, xe trượt), thẻ tổng chi treo tất và chuông, máy tính có thêm đồ trang trí hai góc','Đủ 10 mùa: Tết, Trung thu, Halloween, Valentine, 8/3 & 20/10, xuân, hạ, thu, đông, Giáng sinh','Gọn chữ ở màn đồng bộ và tài khoản Google']],
  ['3.0','Pháo Hoa','03/12/2026',['Đăng nhập bằng Google: app tự tạo bảng tính “Sổ chi tiêu” trong Drive của cậu, không cần cài Apps Script', 'Màn Tình trạng đồng bộ: lần đồng bộ gần nhất, các thay đổi đang chờ, cách xử lý lỗi, báo khi máy khác vừa sửa cùng khoản', 'Wrapped làm lại: hiệu ứng mới, biểu đồ tự vẽ, bục 3 khoản lớn nhất, lịch tháng; xem lại Wrapped của bất kỳ tháng nào', 'Chuỗi lửa đổi màu theo mốc 30, 100, 200, 300, 365, 500 ngày', 'Lịch sử tìm xuyên tháng: 3 tháng, năm nay, tất cả hoặc tự chọn khoảng ngày', 'Giao dịch tự ghi từ ngân hàng được thêm dấu tiếng Việt (Tra sua → Trà sữa)', 'Thêm Hướng dẫn sử dụng trong Trợ giúp', 'Bỏ chế độ xem thử và thẻ Bông soi', 'Sửa lỗi tiếng Anh khi mở lại app, màu số thu nhập ở chế độ sáng, khoá PIN vẫn đồng bộ ngầm, tên hũ hiện sai trong thẻ Bông soạn sẵn']],
  ['2.1.1','Ting Ting','02/12/2026',['Sửa: đọc đúng thông báo kiểu “số dư vừa tăng/giảm” (Cake và các ngân hàng tương tự), nội dung không còn dính câu “Số dư hiện tại…”']],
@@ -711,8 +712,8 @@ function vHist(){
 
 function vSet(){
   const st=cloud()?(status==='ok'?'Đã đồng bộ':stLabel()):'Chỉ trên máy';
-  const r=(act,ic,t,em,cl='')=>`<button class="row ${cl}" data-act="${act}"><i class="ri">${ic}</i><span>${t}</span><em>${em||''}</em></button>`;
-  return `<div class="grp"><h3>Chung</h3>${u48Html()}${u47Html()}${r('noicoTg','🔣','Hiện icon trước chữ',noico?'Tắt':'Bật')}${r('cuteTg','🧸','Icon danh mục',cuteIco?'Dễ thương':'Emoji')}${r('kwfxTg','✨','Hiệu ứng icon danh mục',kwFx?'Bật':'Tắt')}${r('profile','🙂','Hồ sơ',esc(PROF.name||''))}${r('palette','🖌️','Bảng màu app',PAL?'Tuỳ chỉnh':'Mặc định')}</div><div class="grp"><h3>Quản lý</h3>${r('setCats','🏷️','Danh mục',S.categories.length)}${r('setWals','👛','Ví & tài khoản',S.wallets.length)}${r('budget','🎯','Ngân sách',budget('')?fmtS(budget('')):'')}${r('setRec','🔁','Khoản định kỳ',S.recurring.length)}${r('layout','🧩','Tuỳ chỉnh giao diện','Ẩn/hiện, sắp xếp')}${r('units','🍜','Đơn vị quy đổi',UNITS.map(u=>u.e).join(' '))}${r('bunny','🐰','Trò chuyện với Bông','')}${r('remind','📧','Nhắc ghi chép qua email','')}${r('bankOpen','🏦','Tự ghi từ ngân hàng',(S.transactions.some(t=>String(t.src||'').startsWith('bank'))?'Đang chạy':'Chưa cài'))}${r('wardrobe','👗','Tủ đồ của Bông','')}${r('themeOpen','🎨','Giao diện theo mùa',SEASONS[season()][1]+(themePref==='auto'?' · tự động':''))}${r('chatClear','🐰','Xoá lịch sử chat với Bông',chat.length?chat.length+' tin':'')}</div>
+  const r=(act,ic,t,em,cl='')=>`<button class="row ${cl}" data-act="${act}"><i class="ri li">${liSvg(act)}</i><span>${t}</span><em>${em||''}</em></button>`;
+  return `<div class="grp"><h3>Chung</h3>${u48Html()}${u47Html()}${r('noicoTg','🔣','Hiện icon trước chữ',noico?'Tắt':'Bật')}${r('cuteTg','🧸','Icon danh mục',cuteIco?'Dễ thương':'Emoji')}${r('soundOpen','','Âm thanh',sndOn?'Bật · '+Math.round(sndVol*100)+'%':'Tắt')}${r('kwfxTg','✨','Hiệu ứng icon danh mục',kwFx?'Bật':'Tắt')}${r('profile','🙂','Hồ sơ',esc(PROF.name||''))}${r('palette','🖌️','Bảng màu app',PAL?'Tuỳ chỉnh':'Mặc định')}</div><div class="grp"><h3>Quản lý</h3>${r('setCats','🏷️','Danh mục',S.categories.length)}${r('setWals','👛','Ví & tài khoản',S.wallets.length)}${r('budget','🎯','Ngân sách',budget('')?fmtS(budget('')):'')}${r('setRec','🔁','Khoản định kỳ',S.recurring.length)}${r('layout','🧩','Tuỳ chỉnh giao diện','Ẩn/hiện, sắp xếp')}${r('units','🍜','Đơn vị quy đổi',UNITS.map(u=>u.e).join(' '))}${r('bunny','🐰','Trò chuyện với Bông','')}${r('remind','📧','Nhắc ghi chép qua email','')}${r('bankOpen','🏦','Tự ghi từ ngân hàng',(S.transactions.some(t=>String(t.src||'').startsWith('bank'))?'Đang chạy':'Chưa cài'))}${r('wardrobe','👗','Tủ đồ của Bông','')}${r('themeOpen','🎨','Giao diện theo mùa',SEASONS[season()][1]+(themePref==='auto'?' · tự động':''))}${r('chatClear','🐰','Xoá lịch sử chat với Bông',chat.length?chat.length+' tin':'')}</div>
   <div class="grp"><h3>Dữ liệu</h3>${r('setConn','☁️',cfg.mode==='google'?'Tài khoản Google':'Google Sheets',st)}${cloud()?r('stat','🔄','Đồng bộ',syncAgo()):''}${r('csv','📄','Xuất CSV','')}</div>
   <div class="grp"><h3>Bảo mật</h3>${cfg.mode==='demo'?'':r('setPin','🔑',pin?'Đổi mã PIN':'Tạo mã PIN','')+(pin?r('lockNow','🔒','Khoá ngay',''):'')}
   ${cfg.mode==='demo'?r('exitDemo','🚪','Thoát xem thử, bắt đầu dùng thật','','danger'):r('reset','🗑️','Đặt lại app trên máy này','','danger')}${r('whatsNew','🆕','Phiên bản','v'+APPV.v+' · '+APPV.name)}</div>
@@ -778,10 +779,10 @@ function txSheet(t,pre){
 }
 const catGrid=()=>cats(F.type).map(c=>`<button class="cat ${F.cat===c.id?'on':''}" data-act="fCat" data-id="${esc(c.id)}"><i style="background:${esc(c.color)}33">${catIco(c)}</i><span>${esc(c.name)}</span></button>`).join('')||'<p class="note">Chưa có danh mục, thêm trong Cài đặt nhé.</p>';
 function saveTx(){
-  const a=+F.amt||0;if(a<=0)return toast('Nhập số tiền trước');if(!F.cat)return toast('Chọn danh mục');
+  const a=+F.amt||0;if(a<=0){snd('err');return toast('Nhập số tiền trước')}if(!F.cat){snd('err');return toast('Chọn danh mục')}
   const date=$('#fDate').value||today(),note=$('#fNote').value.trim();
   const row={id:F.id||uid(),date,type:F.type,amount:a,categoryId:F.cat,walletId:F.wal,note,recurringId:F.rec,receipt:F.receipt||'',createdAt:F.created||Date.now()};
-  put('transactions',row);closeSheet();toast(F.id?'Đã cập nhật ✓':'Đã lưu '+(row.type==='income'?'+':'−')+fmt(a)+' ✓');
+  put('transactions',row);snd(row.type==='income'?'income':'save');closeSheet();toast(F.id?'Đã cập nhật ✓':'Đã lưu '+(row.type==='income'?'+':'−')+fmt(a)+' ✓');
   if(row.type==='expense')setTimeout(()=>checkBudget(row),1600);
   if(!F.id&&ymOf(date)!==ui.month)ui.month=ymOf(date);
   render()
@@ -1217,7 +1218,7 @@ async function sendChat(text){text=String(text||'').trim();if(!text||aiBusy)retu
   try{if(cfg.mode==='sheet'){const r=await api({action:'ai',model:pbModel,messages:chat.slice(-12).map(m=>({role:m.role,text:m.text})),context:aiContext()});
       if(!r.ok)throw new Error(r.error);res=r}else{await new Promise(r=>setTimeout(r,500));res=localBrain(text)}}
   catch(e){const msg=String(e.message||e);res={reply:msg==='nokey'?'Em chưa có khoá Gemini nên chưa trả lời thông minh được 🥺 Cậu dán khoá vào dòng GEMINI_API_KEY trong Code.gs rồi triển khai lại nha. Trong lúc chờ, em vẫn ghi giúp được nè:\n\n'+localBrain(text).reply:msg==='offline'?'Mất mạng rồi cậu ơi 📡 Có mạng lại em trả lời liền nha.':'Em chưa trả lời được 🥺\n'+errText(msg),actions:msg==='nokey'?localBrain(text).actions:[]}}
-  if(my!==chatTok)return;aiBusy=false;pbGen(false);chat.push({role:'bot',text:String(res.reply||'…'),actions:(res.actions||[]).filter(a=>a&&a.kind).map(a=>({...a,st:''}))});saveChat();drawChat()}
+  if(my!==chatTok)return;aiBusy=false;pbGen(false);snd('bongReply');chat.push({role:'bot',text:String(res.reply||'…'),actions:(res.actions||[]).filter(a=>a&&a.kind).map(a=>({...a,st:''}))});saveChat();drawChat()}
 function runAction(a){
   if(a.kind==='add_tx'){if(!(a.amount>0))throw new Error('Thiếu số tiền');const type=a.type==='income'?'income':'expense',c=matchCat(a.category,type);
     const row={id:uid(),date:/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today(),type,amount:Math.round(a.amount),categoryId:c.id,walletId:matchWal(a.wallet).id,note:String(a.note||'').slice(0,80),recurringId:'',receipt:'',createdAt:Date.now()};
@@ -1370,7 +1371,7 @@ function wrapSlides(d){const mon='tháng '+Number(d.m.slice(5)),Mon='Tháng '+Nu
   return S_}
 let WR=null;
 const WDUR=6500;
-function openWrap(m){const d=wrapData(m);if(!d)return toast('Tháng này chưa có khoản chi nào để tổng kết');
+function openWrap(m){const d=wrapData(m);if(!d)return toast('Tháng này chưa có khoản chi nào để tổng kết');if(m===addMonth(ymOf(today()),-1))LS.set('ct_wrapseen',m);
   WR={d,slides:wrapSlides(d),i:0,t:0,left:WDUR,at:0};let o=$('#wrap');if(!o){o=document.createElement('div');o.id='wrap';document.body.appendChild(o);
     o.addEventListener('pointerdown',()=>{if(!WR||WR.slides[WR.i].last)return;clearTimeout(WR.t);WR.left-=Date.now()-WR.at;o.classList.add('paused')});
     const go=()=>{if(!WR||!o.classList.contains('paused'))return;o.classList.remove('paused');WR.at=Date.now();WR.t=setTimeout(()=>{WR.i++;drawWrap()},Math.max(300,WR.left))};
@@ -1625,7 +1626,7 @@ WIDE.addEventListener&&WIDE.addEventListener('change',()=>{renderSide();if(cfg)r
 /* ===== #448 Chọn ngôn ngữ + dịch giao diện ===== */
 let lang=LS.get('ct_lang','vi');
 const LANGS=[['vi','Tiếng Việt','VI'],['en','English','EN']];
-const u48Html=()=>{const cur=LANGS.find(l=>l[0]===lang)||LANGS[0];return `<div class="u48" id="u48"><div class="u48-row"><span>${ico('🌐')}Ngôn ngữ</span>
+const u48Html=()=>{const cur=LANGS.find(l=>l[0]===lang)||LANGS[0];return `<div class="u48" id="u48"><div class="u48-row"><span class="lirow"><i class="ri li">${liSvg('lang')}</i>Ngôn ngữ</span>
   <button type="button" class="u48-b" aria-haspopup="listbox" aria-expanded="false" aria-controls="u48p"><span class="u48-g" aria-hidden="true"><svg viewBox="0 0 22 22"><defs><clipPath id="u48c"><circle cx="11" cy="11" r="8.6"/></clipPath></defs><circle cx="11" cy="11" r="8.6"/><g clip-path="url(#u48c)"><g class="mer"><path d="M-13 2.4c-4.2 2.6-4.2 14.6 0 17.2M-13 2.4c4.2 2.6 4.2 14.6 0 17.2M-5 2.4c-4.2 2.6-4.2 14.6 0 17.2M-5 2.4c4.2 2.6 4.2 14.6 0 17.2M3 2.4c-4.2 2.6-4.2 14.6 0 17.2M3 2.4c4.2 2.6 4.2 14.6 0 17.2M11 2.4c-4.2 2.6-4.2 14.6 0 17.2M11 2.4c4.2 2.6 4.2 14.6 0 17.2M19 2.4c-4.2 2.6-4.2 14.6 0 17.2M19 2.4c4.2 2.6 4.2 14.6 0 17.2M27 2.4c-4.2 2.6-4.2 14.6 0 17.2M27 2.4c4.2 2.6 4.2 14.6 0 17.2"/></g><path d="M2.6 8.2h16.8M2.6 13.8h16.8"/></g></svg></span>
   <span class="u48-lb"><span lang="${cur[0]}" data-notr="1">${cur[1]}</span></span><svg class="u48-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.6 6 7.6l3-3"/></svg></button></div>
   <ul class="u48-p" id="u48p" role="listbox" aria-label="Ngôn ngữ" tabindex="-1">${LANGS.map((l,k)=>`<li class="u48-o" role="option" id="u48o${k}" lang="${l[0]}" aria-selected="${l[0]===lang}" style="--i:${k}"><span data-notr="1">${l[1]}</span><em>${l[2]}</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>`).join('')}</ul><p class="u48-live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p></div>`};
@@ -1719,12 +1720,12 @@ function u06Draw(pop){const row=$('#u06');if(!row)return;[...row.children].forEa
 function u06Err(msg){const row=$('#u06');G.err=msg;u06Draw();if(!row)return;row.classList.add('is-err');row.classList.remove('is-shake');void row.offsetWidth;row.classList.add('is-shake');const l=document.querySelector('.u06-live');if(l)l.textContent=msg;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
 async function pinKey(k){if(G.busy)return;
   if(k==='del'){G.buf=G.buf.slice(0,-1);G.err='';u06Draw();return}
-  if(G.buf.length>=pinMax())return;G.buf+=k;G.err='';const row=$('#u06');if(row)row.classList.remove('is-err');u06Draw(G.buf.length-1);
+  if(G.buf.length>=pinMax())return;snd('tap');G.buf+=k;G.err='';const row=$('#u06');if(row)row.classList.remove('is-err');u06Draw(G.buf.length-1);
   if((G.step==='unlock'||G.step==='old')&&G.buf.length===pin.n){G.busy=true;u06Draw();row&&row.classList.add('is-busy');
     const ok=await hash(G.buf)===pin.h;await waitMs(RM()?150:520);row&&row.classList.remove('is-busy');
-    if(ok){row&&row.classList.add('is-merge');const l=document.querySelector('.u06-live');if(l)l.textContent='Đã mở khoá';await waitMs(RM()?250:950);G.busy=false;
+    if(ok){snd('unlock');row&&row.classList.add('is-merge');const l=document.querySelector('.u06-live');if(l)l.textContent='Đã mở khoá';await waitMs(RM()?250:950);G.busy=false;
       if(G.step==='old'){G={step:'new',buf:'',first:'',err:''};return gate()}return unlockDone()}
-    u06Err('Sai mã PIN');await waitMs(RM()?300:700);G.buf='';G.busy=false;row&&row.classList.remove('is-err');u06Draw();return}
+    snd('err');u06Err('Sai mã PIN');await waitMs(RM()?300:700);G.buf='';G.busy=false;row&&row.classList.remove('is-err');u06Draw();return}
   if(G.step==='confirm'&&G.buf.length===G.first.length)return pinOk();
   if(G.step==='new'&&G.buf.length===6)return pinOk()}
 async function pinOk(){if(G.busy||G.buf.length<4)return;
@@ -1970,7 +1971,7 @@ const A={
   mon(el){ui.month=addMonth(ui.month,+el.dataset.d);ui.bsel=null;render()},
   stat(){syncSheet()},
   cfClear(){LS.del('ct_conflicts');refreshSheet()},
-  syncNow(){const inSheet=!!$('#sheet #sysc');sync().then(()=>{if(!inSheet)toast(status==='ok'?'Đồng bộ xong ✓':statusMsg==='glogin'?errText('glogin'):statusMsg);render()})},
+  syncNow(){const inSheet=!!$('#sheet #sysc');sync().then(()=>{snd(status==='ok'?'sync':'err');if(!inSheet)toast(status==='ok'?'Đồng bộ xong ✓':statusMsg==='glogin'?errText('glogin'):statusMsg);render()})},
   close:closeSheet,back:popSheet,
   period(el){ui.period=el.dataset.p;ui.bsel=null;render()},
   catTx(el){const id=el.dataset.id,m=ui.month;listSheet(catEmo(cat(id))+' '+cat(id).name+' · '+monLabel(m),()=>S.transactions.filter(t=>t.categoryId===id&&t.date.startsWith(m)))},
@@ -2176,7 +2177,7 @@ Object.assign(A,{
   rcRemove(){F.receipt='';rcRender()},
 });
 
-function wrapBanner(){const pm=addMonth(ymOf(today()),-1);if(!spent(pm))return '';return `<button class="wrapcta" data-act="wrap" data-m="${pm}"><i>🎁</i><div><b>Wrapped tháng ${Number(pm.slice(5))}</b><span>Xem lại tháng trước của cậu</span></div></button>`}
+function wrapBanner(){const pm=addMonth(ymOf(today()),-1);if(!spent(pm)||LS.get('ct_wrapseen','')===pm)return '';return `<button class="wrapcta" data-act="wrap" data-m="${pm}"><i>🎁</i><div><b>Wrapped tháng ${Number(pm.slice(5))}</b><span>Xem lại tháng trước của cậu</span></div></button>`}
 Object.assign(A,{
   goalTab(el,e){e&&e.preventDefault();closeSheet();ui.tab='debt';ui.dtab='goal';render();scrollTo({top:0})},
   goalView(el){goalView(el.dataset.id)},
@@ -2195,7 +2196,7 @@ Object.assign(A,{
   saveDel(el){const x=S.saves.find(s=>s.id===el.dataset.id);if(!x)return;ask(`Xoá lần ${x.amount<0?'rút':'bỏ'} ${fmt(Math.abs(x.amount))}?`,'Xoá',()=>{drop('saves',x.id);popSheet();render()})},
   wrap(el){openWrap(el.dataset.m||ui.month)},
   wrapGo(el){if(!WR)return;if(el.dataset.i!=null)WR.i=+el.dataset.i;else WR.i=Math.max(0,Math.min(WR.slides.length-1,WR.i+(+el.dataset.d)));drawWrap()},
-  wrapClose(){if(WR)clearTimeout(WR.t);WR=null;const o=$('#wrap');if(o){o.className='';o.innerHTML=''}},
+  wrapClose(){if(WR)clearTimeout(WR.t);WR=null;const o=$('#wrap');if(o){o.className='';o.innerHTML=''}if(ui.tab==='home')render()},
   async wrapShare(){if(!WR)return;clearTimeout(WR.t);const o=$('#wrap'),s=o.querySelector('.wslide');s.innerHTML='<p>⏳ Đang vẽ ảnh…</p>';
     try{const url=await wrapImage();WR.img=url;const canShare=!!(navigator.canShare&&window.File);
       s.innerHTML=`<img class="wimg" src="${url}" alt="Wrapped"><p class="wsub" style="margin-top:12px">Nhấn giữ ảnh → Lưu vào Ảnh</p><div class="wbtn">${canShare?'<button data-act="wrapNative">📤 Chia sẻ</button>':''}<button data-act="wrapDl">⬇️ Tải về</button><button data-act="wrapGo" data-i="0">Xem lại</button></div>`}
@@ -2375,6 +2376,78 @@ function seasonProps(s){const A=SA,P={noel:[A.pine(40,96,1.3,{orn:1,star:1}),A.s
   trungthu:[A.starLantern(40,98,1.2),A.mooncake(40,98,1.6)],halloween:[A.pumpkin(40,98,1.6),A.ghost(40,80,1.6)],valentine:[A.balloon(40,98,1.4,'#ff5d8f'),A.bouquet(40,98,1.3)],phunu:[A.bouquet(40,98,1.3),A.tulip(40,98,1.8,'#ff6f91')],
   xuan:[A.sakuraTree(40,98,1.1),A.tulip(40,98,1.8,'#ffb3c7')],he:[A.palm(40,98,1.3),A.ball(40,98,1.8)],thu:[A.maple(40,98,1.2),A.mushroom(40,98,1.8)]}[s];
   if(!P)return '';return `<div class="sprop l"><svg viewBox="0 0 80 100">${P[0]}</svg></div><div class="sprop r"><svg viewBox="0 0 80 100">${P[1]}</svg></div>`}
+
+/* ===== 23-sound.js ===== */
+/* ---------- v3.2: âm thanh "Kẹo ngọt" + giọng Bông ----------
+ * Tạo bằng Web Audio, không cần file. Trên iPhone đặt audioSession = ambient để
+ * tôn trọng nút gạt im lặng và không ngắt nhạc đang phát.
+ */
+let sndOn=LS.get('ct_snd',true),sndVol=LS.get('ct_sndvol',.5),AC=null;
+function actx(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}AC=new C()}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+addEventListener('pointerdown',function un(){if(sndOn)actx();removeEventListener('pointerdown',un)},{once:true,capture:true});
+function tone(f,t0,d,o={}){const a=actx();if(!a)return;const t=a.currentTime+t0,os=a.createOscillator(),g=a.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2,t+d*(o.bend||1));
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((o.g||.3)*sndVol,t+(o.att||.005));g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g).connect(a.destination);os.start(t);os.stop(t+d+.05)}
+function hiss(t0,d,g=.2,f0=800){const a=actx();if(!a)return;const t=a.currentTime+t0,b=a.createBuffer(1,Math.max(1,a.sampleRate*d|0),a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);
+  const s=a.createBufferSource(),fl=a.createBiquadFilter(),v=a.createGain();fl.type='bandpass';fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(Math.max(40,f0/4),t+d);v.gain.value=g*sndVol;s.buffer=b;s.connect(fl).connect(v).connect(a.destination);s.start(t)}
+const SND={
+  tap:()=>tone(900,0,.05,{g:.13,f2:600}),
+  save:()=>{tone(1320,0,.18,{g:.25});tone(1760,.07,.28,{g:.2})},
+  income:()=>{[988,1319,1568,2093].forEach((f,i)=>tone(f,i*.07,.25,{g:.2}));hiss(.25,.25,.08,6000)},
+  del:()=>{tone(600,0,.22,{g:.22,f2:140,type:'triangle'});hiss(0,.2,.07,1500)},
+  err:()=>{tone(220,0,.12,{g:.28,type:'triangle'});tone(180,.1,.16,{g:.22,type:'triangle'})},
+  sync:()=>{tone(1568,0,.35,{g:.12});tone(2093,.1,.45,{g:.1})},
+  win:()=>{[784,988,1175,1568,1319,1568,2093].forEach((f,i)=>tone(f,i*.09,.3,{g:.2}));hiss(.55,.4,.06,7000)},
+  unlock:()=>{tone(1047,0,.14,{g:.18});tone(1568,.08,.3,{g:.16})},
+  bong:()=>{tone(1300,0,.08,{g:.2,f2:2000,type:'triangle'});tone(1700,.1,.1,{g:.18,f2:2500,type:'triangle'})},
+  bongReply:()=>{tone(1500,0,.09,{g:.15,f2:1100,type:'triangle'});tone(1250,.09,.12,{g:.14,f2:1800,type:'triangle'})},
+  pop:()=>tone(700,0,.08,{g:.15,f2:1200})};
+const BUZZ={save:12,income:[12,40,12],err:[30,40,30],win:[15,30,15,30,40],del:18};
+function snd(k){if(!sndOn)return;try{SND[k]&&SND[k]();if(BUZZ[k]&&navigator.vibrate)navigator.vibrate(BUZZ[k])}catch(e){}}
+function soundSheet(){openSheet({title:'Âm thanh',html:()=>`<div class="card sndc"><div class="sndh"><b>Âm thanh trong app</b><button class="tg2 ${sndOn?'on':''}" data-act="sndTg" role="switch" aria-checked="${sndOn}"><i></i></button></div>
+  <div class="sndv ${sndOn?'':'off'}"><span>Âm lượng</span><input type="range" min="0" max="100" step="5" value="${Math.round(sndVol*100)}" id="sndVol" aria-label="Âm lượng"><b id="sndVo">${Math.round(sndVol*100)}%</b></div></div>
+  <div class="ct">Nghe thử</div><div class="sndg">${[['save','Lưu khoản chi'],['income','Có tiền vào'],['del','Xoá'],['err','Lỗi'],['sync','Đồng bộ xong'],['win','Ăn mừng'],['bong','Bông'],['tap','Bấm phím']].map(([k,t])=>`<button data-act="sndTry" data-k="${k}">${t}</button>`).join('')}</div>
+  <p class="note">Trên iPhone, gạt nút im lặng là app không phát tiếng. Android có thêm rung nhẹ khi lưu.</p>`,
+  bind:()=>{const r=$('#sndVol');if(r)r.oninput=()=>{sndVol=r.value/100;LS.set('ct_sndvol',sndVol);$('#sndVo').textContent=r.value+'%'};if(r)r.onchange=()=>snd('save')}})}
+Object.assign(A,{
+  soundOpen:soundSheet,
+  sndTg(){sndOn=!sndOn;LS.set('ct_snd',sndOn);if(sndOn){actx();snd('pop')}refreshSheet()},
+  sndTry(el){const was=sndOn;sndOn=true;snd(el.dataset.k);sndOn=was}});
+// gắn tiếng vào các hành động sẵn có
+(()=>{const wrap=(k,fn)=>{const o=A[k];if(typeof o!=='function')return;A[k]=function(el){fn(el);return o.apply(this,arguments)}};
+  wrap('kp',()=>snd('tap'));wrap('bunny',()=>snd('bong'));wrap('fType',()=>snd('pop'));
+  const oc=confetti;confetti=function(){snd('win');return oc.apply(this,arguments)};
+  const ot=toast;toast=function(m){if(/^Đã xoá/.test(String(m)))snd('del');return ot.apply(this,arguments)}})();
+/* ---------- v3.2: icon nét đen trắng cho các dòng Cài đặt ---------- */
+const LI={profile:'<circle cx="12" cy="8" r="4"/><path d="M4 20c.8-4 4-6 8-6s7.2 2 8 6"/>',
+  palette:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-1.5-1.3-1.7-1.3-3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="6.8" r="1"/><circle cx="15" cy="7.3" r="1"/>',
+  setCats:'<path d="M3.5 12.5V5a1.5 1.5 0 0 1 1.5-1.5h7.5l8 8-9 9z"/><circle cx="8" cy="8" r="1.6"/>',
+  setWals:'<path d="M4 7.5V7a3 3 0 0 1 3-3h9.5"/><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M16 13.5h2"/>',
+  budget:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+  setRec:'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/>',
+  layout:'<rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/>',
+  units:'<path d="M5 8h14l-3.5-3.5M19 16H5l3.5 3.5"/>',
+  bunny:'<path d="M9 10V5.5a1.8 1.8 0 0 1 3.6 0V10M12.6 10V5a1.8 1.8 0 0 1 3.6 0v5.5"/><ellipse cx="12" cy="15" rx="6.5" ry="5.5"/><path d="M10 15h.01M14 15h.01"/>',
+  remind:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',
+  bankOpen:'<path d="M3 9.5L12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+  wardrobe:'<path d="M12 7.5a2 2 0 1 1 2-2M12 7.5v1.5L3.5 15a1.5 1.5 0 0 0 .9 2.7h15.2a1.5 1.5 0 0 0 .9-2.7L12 9"/>',
+  themeOpen:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>',
+  chatClear:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9.5 10l5 4M14.5 10l-5 4"/>',
+  setConn:'<path d="M7 18h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.6-1.6A4.8 4.8 0 0 0 7 18z"/>',
+  stat:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
+  csv:'<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/>',
+  setPin:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l2 2"/>',
+  lockNow:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/>',
+  reset:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"/>',
+  whatsNew:'<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.5L12 15.3l-5 2.8 1.2-5.5L4 8.8l5.6-.6z"/>',
+  noicoTg:'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
+  cuteTg:'<circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01M8.5 14.5q3.5 3 7 0"/>',
+  kwfxTg:'<path d="M11 3.5l1.6 4.4 4.4 1.6-4.4 1.6L11 15.5l-1.6-4.4L5 9.5l4.4-1.6zM18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2-2.2-.8 2.2-.8z"/>',
+  soundOpen:'<path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.5M12 16.8v.1"/>',
+  exitDemo:'<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/>',
+  lang:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/>',
+  dot:'<circle cx="12" cy="12" r="3"/>'};
+const liSvg=k=>`<svg class="lis" viewBox="0 0 24 24" aria-hidden="true">${LI[k]||LI.dot}</svg>`;
 
 /* ===== 99-start.js ===== */
 /* ---------- khởi động ---------- */
