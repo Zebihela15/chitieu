@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xoá dữ liệu · Sổ chi tiêu</title><meta name="description" content="Cách xoá dữ liệu của bạn trong Sổ chi tiêu"><link rel="icon" type="image/png" href="icon-192.png"><style>
+:root{--ink:#2b2f57;--mute:#6b6f93;--bg:#fbf8ff;--card:#fff;--line:#ece8f6;--a:#7b6cf0}
+@media (prefers-color-scheme:dark){:root{--ink:#eceaff;--mute:#a9a6c9;--bg:#17162a;--card:#211f38;--line:#2f2c4b;--a:#b3a9ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Nunito,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:18px}header img{width:56px;height:56px;border-radius:16px}
+h1{font-size:26px;line-height:1.25;margin:0}header p{margin:2px 0 0;color:var(--mute);font-weight:700;font-size:14px}
+nav.lang{display:flex;gap:8px;margin:0 0 16px}nav.lang a{padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 22px 14px;margin-bottom:14px}
+h2{font-size:19px;margin:18px 0 6px}h3{font-size:16px;margin:14px 0 4px}
+ul{padding-left:22px;margin:6px 0}li{margin:4px 0}a{color:var(--a)}
+.note{background:linear-gradient(135deg,#dae8ff55,#ffd4e155);border-radius:16px;padding:10px 14px;margin:12px 0}
+footer{color:var(--mute);font-size:14px;text-align:center;margin-top:24px}
+code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
+</style>
+<style>ol{padding-left:22px;margin:6px 0}ol li{margin:6px 0}.step{font-weight:800}</style></head><body><div class="wrap">
+<header><img src="icon-192.png" alt=""><div><h1>Xoá dữ liệu</h1><p>Sổ chi tiêu · Cập nhật ngày 06/12/2026</p></div></header>
+<nav class="lang"><a href="#vi">Tiếng Việt</a><a href="#en">English</a><a href="./">Mở app</a></nav>
+
+<section id="vi">
+<div class="note"><b>Nói ngắn gọn:</b> Sổ chi tiêu không có tài khoản riêng và không lưu dữ liệu của bạn trên máy chủ của nhà phát triển. Dữ liệu chỉ nằm trên thiết bị của bạn và, nếu bạn đăng nhập Google, trong bảng tính “Sổ chi tiêu” ở Google Drive của bạn. Bạn có thể tự xoá cả hai bất cứ lúc nào.</div>
+
+<h2>1. Xoá dữ liệu trên Google ngay trong app</h2>
+<ol>
+<li>Mở app, vào <span class="step">Cài đặt › Tài khoản Google</span>.</li>
+<li>Chọn <span class="step">Xoá dữ liệu trên Google…</span></li>
+<li>Nếu muốn, đánh dấu <span class="step">Xoá luôn dữ liệu trên máy này</span>.</li>
+<li>Chọn <span class="step">Xoá vĩnh viễn</span>.</li>
+</ol>
+<p>App sẽ xoá vĩnh viễn bảng tính “Sổ chi tiêu” khỏi Google Drive của bạn (không đưa vào thùng rác) và gỡ quyền truy cập của app khỏi tài khoản Google. Việc này không hoàn tác được.</p>
+
+<h2>2. Xoá dữ liệu trên thiết bị</h2>
+<p>Trong app, vào <span class="step">Cài đặt › Đặt lại app trên máy này</span>. App xoá toàn bộ giao dịch, cài đặt và mã PIN lưu trên thiết bị đang dùng. Gỡ app hoặc xoá dữ liệu trang web trong trình duyệt cũng có tác dụng tương tự.</p>
+
+<h2>3. Nếu không còn mở được app</h2>
+<ul>
+<li>Vào <a href="https://drive.google.com">Google Drive</a>, tìm bảng tính “Sổ chi tiêu”, xoá rồi dọn thùng rác.</li>
+<li>Vào <a href="https://myaccount.google.com/permissions">trang quyền truy cập của Google</a>, chọn Sổ chi tiêu và gỡ quyền.</li>
+</ul>
+
+<h2>4. Dữ liệu nào bị xoá, dữ liệu nào còn lại</h2>
+<ul>
+<li><b>Bị xoá:</b> mọi giao dịch, danh mục, ví, ngân sách, sổ nợ, chia bill, hũ tiết kiệm, thử thách và ảnh hoá đơn nằm trong bảng tính và trên thiết bị.</li>
+<li><b>Còn lại:</b> không có. Nhà phát triển không giữ bản sao nào. Nếu bạn từng tự chia sẻ hoặc tải bảng tính về, các bản đó do bạn quản lý.</li>
+<li>Nếu bạn dùng chế độ Apps Script (tự cài Code.gs), bảng tính đó do bạn tự tạo, hãy xoá trực tiếp trong Google Drive.</li>
+</ul>
+
+<h2>5. Cần giúp?</h2>
+<p>Gửi email tới <a href="mailto:tranthanhtu15012005@gmail.com">tranthanhtu15012005@gmail.com</a>. Nhà phát triển không truy cập được dữ liệu của bạn, nên chỉ có thể hướng dẫn bạn tự xoá.</p>
+</section>
+
+<section id="en">
+<h2>Delete your data (English)</h2>
+<div class="note"><b>In short:</b> Sổ chi tiêu has no separate account system and does not store your data on any developer server. Your data lives only on your device and, if you sign in with Google, in a spreadsheet named “Sổ chi tiêu” in your own Google Drive. You can delete both at any time.</div>
+
+<h3>1. Delete your Google data from inside the app</h3>
+<ol>
+<li>Open the app and go to <span class="step">Settings › Google account</span>.</li>
+<li>Choose <span class="step">Delete data on Google…</span></li>
+<li>Optionally tick <span class="step">Also delete data on this device</span>.</li>
+<li>Choose <span class="step">Delete permanently</span>.</li>
+</ol>
+<p>The app permanently deletes the “Sổ chi tiêu” spreadsheet from your Google Drive (it does not go to the trash) and removes the app’s access to your Google account. This cannot be undone.</p>
+
+<h3>2. Delete data on your device</h3>
+<p>In the app, go to <span class="step">Settings › Reset app on this device</span>. This removes all transactions, settings and the PIN stored on that device. Uninstalling the app or clearing the site’s data in your browser has the same effect.</p>
+
+<h3>3. If you can no longer open the app</h3>
+<ul>
+<li>In <a href="https://drive.google.com">Google Drive</a>, find the “Sổ chi tiêu” spreadsheet, delete it and empty the trash.</li>
+<li>On <a href="https://myaccount.google.com/permissions">Google’s permissions page</a>, select Sổ chi tiêu and remove its access.</li>
+</ul>
+
+<h3>4. What is deleted and what is kept</h3>
+<ul>
+<li><b>Deleted:</b> all transactions, categories, wallets, budgets, debts, split bills, savings goals, challenges and receipt photos in the spreadsheet and on the device.</li>
+<li><b>Kept:</b> nothing. The developer keeps no copies. Copies you shared or downloaded yourself remain under your control.</li>
+<li>If you use Apps Script mode (your own Code.gs), you created that spreadsheet yourself; delete it directly in Google Drive.</li>
+</ul>
+
+<h3>5. Need help?</h3>
+<p>Email <a href="mailto:tranthanhtu15012005@gmail.com">tranthanhtu15012005@gmail.com</a>. The developer cannot access your data and can only guide you through deleting it yourself.</p>
+</section>
+
+<footer><a href="privacy.html">Chính sách quyền riêng tư</a> · <a href="terms.html">Điều khoản</a> · <a href="./">Mở app</a></footer>
+</div></body></html>

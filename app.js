@@ -1,4 +1,4 @@
-/* Sổ chi tiêu v3.2. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
+/* Sổ chi tiêu v3.3. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
 {
 /* ===== 00-core.js ===== */
 /* ---------- tiện ích ---------- */
@@ -7,8 +7,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 /* ---------- phiên bản ---------- */
-const APPV={v:'3.2',name:'Kẹo Ngọt',date:'06/12/2026'};
+const APPV={v:'3.3',name:'Khoá Bạc',date:'06/12/2026'};
 const CHANGES=[
+ ['3.3','Khoá Bạc','06/12/2026',['Thêm nút Xoá dữ liệu trên Google (Cài đặt › Tài khoản Google): xoá vĩnh viễn bảng tính trong Drive và gỡ quyền của app, có thể xoá luôn dữ liệu trên máy','Đăng xuất giờ gỡ luôn quyền Google của app','Mã đăng nhập Google chỉ giữ trong phiên, đóng app là mất','Chặn mã chạy từ nguồn lạ trên trang app','Thêm trang hướng dẫn xoá dữ liệu và mục Xoá dữ liệu trong Trợ giúp']],
  ['3.2','Kẹo Ngọt','06/12/2026',['Thêm âm thanh “Kẹo ngọt”: ting khi lưu, cha-ching khi có tiền vào, tiếng xoá, lỗi, đồng bộ xong, ăn mừng; Bông có giọng píp píp riêng. Chỉnh trong Cài đặt › Âm thanh','Icon trong Cài đặt đổi sang kiểu nét đen trắng, đồng bộ với thanh menu','Wrapped tháng trước xem xong sẽ ẩn khỏi trang chủ (vẫn xem lại được trong Thống kê)']],
  ['3.1','Tuyết Rơi','06/12/2026',['Màn đồng bộ mới: Bông mang thư lên mây khi đang đồng bộ, che ô khi lỗi, ngủ gật khi mất mạng; chấm trạng thái thành Bông nhỏ nhảy nhảy','Giao diện theo mùa nhiều chi tiết hơn: phong cảnh riêng cuối mỗi trang (Giáng sinh có cây thông, người tuyết, hộp quà, nhà gỗ, gậy kẹo, xe trượt), thẻ tổng chi treo tất và chuông, máy tính có thêm đồ trang trí hai góc','Đủ 10 mùa: Tết, Trung thu, Halloween, Valentine, 8/3 & 20/10, xuân, hạ, thu, đông, Giáng sinh','Gọn chữ ở màn đồng bộ và tài khoản Google']],
  ['3.0','Pháo Hoa','03/12/2026',['Đăng nhập bằng Google: app tự tạo bảng tính “Sổ chi tiêu” trong Drive của cậu, không cần cài Apps Script', 'Màn Tình trạng đồng bộ: lần đồng bộ gần nhất, các thay đổi đang chờ, cách xử lý lỗi, báo khi máy khác vừa sửa cùng khoản', 'Wrapped làm lại: hiệu ứng mới, biểu đồ tự vẽ, bục 3 khoản lớn nhất, lịch tháng; xem lại Wrapped của bất kỳ tháng nào', 'Chuỗi lửa đổi màu theo mốc 30, 100, 200, 300, 365, 500 ngày', 'Lịch sử tìm xuyên tháng: 3 tháng, năm nay, tất cả hoặc tự chọn khoảng ngày', 'Giao dịch tự ghi từ ngân hàng được thêm dấu tiếng Việt (Tra sua → Trà sữa)', 'Thêm Hướng dẫn sử dụng trong Trợ giúp', 'Bỏ chế độ xem thử và thẻ Bông soi', 'Sửa lỗi tiếng Anh khi mở lại app, màu số thu nhập ở chế độ sáng, khoá PIN vẫn đồng bộ ngầm, tên hũ hiện sai trong thẻ Bông soạn sẵn']],
@@ -482,7 +483,18 @@ const GCOLS={transactions:['id','date','type','amount','categoryId','walletId','
 const GSH='https://sheets.googleapis.com/v4/spreadsheets',GDR='https://www.googleapis.com/drive/v3/files';
 const gOn=()=>!!GOOGLE_CLIENT_ID&&!GAS&&/^https?:$/.test(location.protocol);
 const gHere=()=>location.origin+location.pathname.replace(/index\.html$/,'');
-const gTok=()=>{const x=LS.get('ct_gtok',null);return x&&Date.now()<x.e-60000?x.t:null};
+/* v3.3: mã truy cập chỉ nằm trong bộ nhớ phiên (sessionStorage), đóng app là mất. Bản cũ để ở localStorage thì dọn đi. */
+const SS={get(k){try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+LS.del('ct_gtok');
+const gTok=()=>{const x=SS.get('ct_gtok');return x&&Date.now()<x.e-60000?x.t:null};
+/* Thu hồi quyền: Google gỡ hẳn quyền của app với tài khoản này (mọi máy). Không đọc được kết quả (no-cors) nên chỉ gửi đi. */
+async function gRevoke(){const x=SS.get('ct_gtok');SS.del('ct_gtok');if(!x||!x.t)return false;
+  try{await fetch('https://oauth2.googleapis.com/revoke',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'token='+encodeURIComponent(x.t)});return true}catch(e){return false}}
+/* Xoá vĩnh viễn mọi bảng tính do app tạo (drive.file chỉ cho xoá file của app) */
+async function gWipe(){const q=encodeURIComponent("appProperties has { key='app' and value='sochitieu' }");
+  const j=await gFetch(`${GDR}?q=${q}&fields=files(id)&pageSize=50`),ids=[...new Set([...(j.files||[]).map(f=>f.id),cfg&&cfg.sheetId].filter(Boolean))];
+  for(const id of ids){try{await gFetch(`${GDR}/${id}`,{method:'DELETE'})}catch(e){if(e.message!=='gnosheet')throw e}}
+  return ids.length}
 const cloud=()=>!!cfg&&(cfg.mode==='sheet'||cfg.mode==='google');
 let gRows={};
 function gAuth(silent){const st=uid();LS.set('ct_gstate',st);LS.set('ct_gbounce',Date.now());
@@ -492,10 +504,10 @@ function gCatch(){const h0=location.hash||'';if(!/access_token=|error=/.test(h0)
   try{history.replaceState(null,'',gHere()+location.search)}catch(e){}
   if(h.get('state')!==LS.get('ct_gstate',''))return{error:'state'};LS.del('ct_gstate');
   if(h.get('error'))return{error:h.get('error')};
-  LS.set('ct_gtok',{t:h.get('access_token'),e:Date.now()+(+h.get('expires_in')||3600)*1000});return{ok:true}}
+  SS.set('ct_gtok',{t:h.get('access_token'),e:Date.now()+(+h.get('expires_in')||3600)*1000});return{ok:true}}
 async function gFetch(url,opt={}){const t=gTok();if(!t)throw new Error('glogin');let r;
   try{r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+t,'Content-Type':'application/json'}})}catch(e){throw new Error(navigator.onLine?'gnoreach':'offline')}
-  if(r.status===401){LS.del('ct_gtok');throw new Error('glogin')}
+  if(r.status===401){SS.del('ct_gtok');throw new Error('glogin')}
   const j=await r.json().catch(()=>({}));
   if(r.status===404)throw new Error('gnosheet');
   if(!r.ok)throw new Error('gapi:'+((j.error&&j.error.message)||r.status));return j}
@@ -640,7 +652,7 @@ function gate(){
     ${G.step==='old'?'<button class="btn red" data-act="gCancel">Huỷ</button>':''}`}
   g.innerHTML=`<div class="gw">${h}</div>`;
 }
-function unlockDone(){G={step:'',buf:'',first:'',err:''};document.body.classList.remove('gated');$('#gate').innerHTML='';render();sync()}
+function unlockDone(){G={step:'',buf:'',first:'',err:''};document.body.classList.remove('gated');$('#gate').innerHTML='';render();sync();if(typeof postLogin==='function')postLogin()}
 
 /* ===== 07-views.js ===== */
 /* ---------- hiển thị chính ---------- */
@@ -840,9 +852,17 @@ function recEdit(r){r=r?{...r}:{id:null,name:'',type:'expense',amount:0,category
 function csvText(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return '﻿'+['Ngày,Loại,Số tiền,Danh mục,Ví,Ghi chú'].concat(S.transactions.slice().sort(byTime).map(t=>[t.date,t.type==='income'?'Thu':'Chi',t.amount,cat(t.categoryId).name,wal(t.walletId).name,t.note].map(q).join(','))).join('\n')}
 function csvSheet(){openSheet({title:'Xuất CSV',html:()=>`<p class="note">${S.transactions.length} giao dịch. Tải file hoặc sao chép rồi dán vào Numbers/Excel.</p><button class="btn" data-act="csvDl">Tải file CSV</button><button class="btn ghost" data-act="csvCp">Sao chép nội dung</button>`})}
 
+/* --- v3.3: xoá dữ liệu trên Google --- */
+function gWipeSheet(){openSheet({title:'Xoá dữ liệu trên Google',html:()=>`<div class="wipe">${ico('🗑️')}<p>App sẽ <b>xoá vĩnh viễn</b> bảng tính “Sổ chi tiêu” trong Google Drive của <b>${esc(cfg.email||'cậu')}</b>, rồi gỡ quyền của app khỏi tài khoản Google.</p>
+  <p class="note">Không lấy lại được. Muốn giữ một bản thì xuất CSV hoặc mở bảng tính tải về trước.</p></div>
+  <label class="chk"><input type="checkbox" id="wLocal"> Xoá luôn dữ liệu trên máy này</label>
+  <div class="err" id="wErr"></div>
+  <button class="btn" style="background:#e5484d" data-act="gWipeGo" id="wGo">Xoá vĩnh viễn</button><button class="btn ghost" data-act="back">Thôi</button>`})}
+
 /* --- kết nối --- */
 function connSheet(){if(cfg.mode==='google')return openSheet({title:'Tài khoản Google',html:()=>`<div class="card" style="display:flex;gap:12px;align-items:center;margin-bottom:12px">${GLOGO}<div><b>${esc(cfg.name||'Tài khoản Google')}</b><p class="note" style="margin:2px 0 0">${esc(cfg.email||'')}</p></div></div>
-  <button class="btn" data-act="gOpen">Mở bảng tính “Sổ chi tiêu”</button><button class="btn ghost" data-act="stat">Tình trạng đồng bộ</button><button class="btn red" data-act="gOut">Đăng xuất</button>`});
+  <button class="btn" data-act="gOpen">Mở bảng tính “Sổ chi tiêu”</button><button class="btn ghost" data-act="stat">Tình trạng đồng bộ</button><button class="btn red" data-act="gOut">Đăng xuất</button>
+  <button class="btn ghost danger-t" data-act="gWipeAsk">Xoá dữ liệu trên Google…</button>`});
   openSheet({title:'Google Sheets',html:()=>`${gOn()&&cfg.mode!=='sheet'?`<button class="btn gbtn" data-act="gGoogle">${GLOGO}Đăng nhập bằng Google (dễ nhất)</button><p class="note" style="margin:-2px 0 14px">Hoặc kết nối qua Apps Script bên dưới nếu cậu đã tự cài Code.gs.</p>`:''}${cfg.mode==='sheet'?`<p class="note">Trạng thái: <b>${esc(stLabel())}</b>${statusMsg?'<br>'+esc(statusMsg):''}</p>`:'<p class="note">Hiện dữ liệu chỉ lưu trên máy này. Kết nối Google Sheets để không sợ mất và xem được trên máy tính. Dữ liệu đang có sẽ được đẩy lên Sheets.</p>'}
   ${GAS?'':`<label class="f">URL Web App</label><input class="inp" id="cUrl" value="${esc(cfg.url||'')}" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off" autocorrect="off">`}
   <label class="f">Mã bí mật</label><input class="inp" id="cKey" value="${esc(cfg.key||'')}" autocapitalize="off" autocorrect="off" placeholder="SECRET_KEY trong Code.gs">
@@ -1605,8 +1625,9 @@ const GUIDE=[
  ['Tự ghi từ ngân hàng',`<p>Cần kết nối qua Apps Script. Vào Cài đặt › Tự ghi từ ngân hàng và làm theo hướng dẫn cho Android (MacroDroid) hoặc iPhone (Phím tắt). Mỗi khi app ngân hàng báo biến động số dư, khoản đó tự vào sổ với nhãn 🏦, tự thêm dấu tiếng Việt và đoán danh mục.</p>`],
  ['Đồng bộ và dùng nhiều máy',`<p>Chấm màu cạnh chữ trạng thái: <b>xanh</b> là đã lưu lên Google Sheets, <b>vàng</b> là đang chờ gửi, <b>đỏ</b> là có lỗi. Chạm vào để xem lần đồng bộ gần nhất, số thay đổi đang chờ và cách xử lý.</p><p>Mất mạng vẫn ghi bình thường, có mạng lại app tự gửi lên. Nếu hai máy cùng sửa một khoản, app giữ bản gửi sau và báo trong màn Tình trạng đồng bộ.</p>`],
  ['Tuỳ chỉnh giao diện',`<p>Nhấn giữ một khối ở trang chủ hoặc Thống kê để kéo đổi chỗ hay ẩn đi. Menu tài khoản có Bảng màu (12 bảng có sẵn, tự chọn từng màu hoặc chọn 1 màu để app phối), chế độ tối, giao diện theo mùa, tiếng Anh, icon danh mục dễ thương hoặc emoji.</p>`],
- ['Bảo mật và sao lưu',`<p>Cài đặt › Bảo mật để đổi PIN hoặc khoá ngay. App tự khoá khi rời đi quá 1 phút. Cài đặt › Xuất CSV để tải toàn bộ giao dịch về máy.</p><p>Quên PIN: xoá dữ liệu trang của app trong cài đặt trình duyệt, mở lại app và đăng nhập Google (hoặc kết nối lại Apps Script). Dữ liệu trên Google Sheets vẫn còn nguyên.</p>`]];
-function helpSheet(){openSheet({title:'Trợ giúp',html:()=>`<div class="guide"><p class="note" style="margin-top:0">Chạm vào từng mục để xem cách dùng.</p>${GUIDE.map(([t,h],i)=>`<details${i===0?' open':''}><summary>${t}</summary>${h}</details>`).join('')}${GAS?'':'<p class="legal"><a href="privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a> · <a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a></p>'}</div>`})}
+ ['Bảo mật và sao lưu',`<p>Cài đặt › Bảo mật để đổi PIN hoặc khoá ngay. App tự khoá khi rời đi quá 1 phút. Cài đặt › Xuất CSV để tải toàn bộ giao dịch về máy.</p><p>Quên PIN: xoá dữ liệu trang của app trong cài đặt trình duyệt, mở lại app và đăng nhập Google (hoặc kết nối lại Apps Script). Dữ liệu trên Google Sheets vẫn còn nguyên.</p>`],
+ ['Xoá dữ liệu',`<p>Cài đặt › Tài khoản Google › <b>Xoá dữ liệu trên Google</b>: app xoá vĩnh viễn bảng tính “Sổ chi tiêu” trong Drive và gỡ quyền của app. Có thể chọn xoá luôn dữ liệu trên máy.</p><p>Chỉ muốn xoá trên máy này: Cài đặt › Đặt lại app trên máy này.</p><p>Đăng xuất cũng gỡ quyền Google, nhưng giữ nguyên bảng tính và dữ liệu trên máy.</p>`]];
+function helpSheet(){openSheet({title:'Trợ giúp',html:()=>`<div class="guide"><p class="note" style="margin-top:0">Chạm vào từng mục để xem cách dùng.</p>${GUIDE.map(([t,h],i)=>`<details${i===0?' open':''}><summary>${t}</summary>${h}</details>`).join('')}${GAS?'':'<p class="legal"><a href="privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a> · <a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a> · <a href="xoa-du-lieu.html" target="_blank" rel="noopener">Xoá dữ liệu</a></p>'}</div>`})}
 
 /* ===== #417 Sidebar thu gọn (màn hình rộng) ===== */
 const WIDE=matchMedia('(min-width:900px)');let rail=LS.get('ct_rail',false);
@@ -1684,7 +1705,7 @@ function palShuffle(){const root=$('#u66');if(!root)return;const n=palScheme(),s
 document.addEventListener('keydown',e=>{if(e.key===' '&&$('#u66')&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();palShuffle()}});
 
 /* ===== Dịch giao diện sang tiếng Anh ===== */
-const EN={'Tổng quan':'Home','Thống kê':'Stats','Lịch sử':'History','Tiện ích':'Tools','Cài đặt':'Settings','Tiện ích ':'Tools','Đã chi':'Spent','Thu nhập':'Income','Còn dư':'Left','Ngân sách':'Budget','Chỉnh':'Edit','Ví của tui':'My wallets','Gần đây':'Recent','Xem tất cả':'See all',
+const EN={'Xoá dữ liệu trên Google…':'Delete data on Google…','Xoá dữ liệu trên Google':'Delete data on Google','Xoá luôn dữ liệu trên máy này':'Also delete data on this device','Xoá vĩnh viễn':'Delete permanently','Đang xoá…':'Deleting…','Xoá dữ liệu':'Delete data','Không lấy lại được. Muốn giữ một bản thì xuất CSV hoặc mở bảng tính tải về trước.':'This cannot be undone. Export a CSV or download the spreadsheet first if you want a copy.','Tổng quan':'Home','Thống kê':'Stats','Lịch sử':'History','Tiện ích':'Tools','Cài đặt':'Settings','Tiện ích ':'Tools','Đã chi':'Spent','Thu nhập':'Income','Còn dư':'Left','Ngân sách':'Budget','Chỉnh':'Edit','Ví của tui':'My wallets','Gần đây':'Recent','Xem tất cả':'See all',
  '🔮 Dự báo cuối tháng':'🔮 End-of-month forecast','🫙 Hũ tiết kiệm':'🫙 Savings jars','Theo danh mục':'By category','Lịch chi tiêu':'Spending calendar','Chỉ số tháng':'Monthly stats','Trung bình/ngày':'Avg per day','Số khoản chi':'Expenses','Ngày tiêu nhiều nhất':'Biggest day','Khoản lớn nhất':'Biggest expense',
  'Ít':'Less','Nhiều':'More','Tuần':'Week','Tháng':'Month','Năm':'Year','Tuần này':'This week','TB':'Avg','Tổng chi':'Total spent','Xem giao dịch ›':'View transactions ›','Chạm lát bánh để xem chi tiết · chạm danh mục để bật/tắt':'Tap a slice for details · tap a category to toggle',
  'Tất cả':'All','Chi':'Expense','Thu':'Income','Mọi danh mục':'All categories','Mọi ví':'All wallets','🔎 Tìm theo ghi chú, danh mục':'🔎 Search notes, categories','Vuốt sang trái để sửa hoặc xoá.':'Swipe left to edit or delete.','Sửa':'Edit','Xoá':'Delete',
@@ -2031,7 +2052,14 @@ const A={
   gGoogle(){if(!navigator.onLine)return toast('Cần có mạng để đăng nhập Google');gAuth(false)},
   gRelogin(){gAuth(false)},
   gOpen(){window.open('https://docs.google.com/spreadsheets/d/'+cfg.sheetId,'_blank')},
-  gOut(){ask('Đăng xuất Google trên máy này? Dữ liệu vẫn nằm trong Google Sheets và trên máy.','Đăng xuất',()=>{cfg={mode:'local'};Q=[];LS.set('ct_cfg',cfg);LS.del('ct_gtok');save();setStatus('local');closeSheet();render()})},
+  gOut(){ask('Đăng xuất Google trên máy này?<br><small>App sẽ gỡ quyền truy cập Google. Bảng tính vẫn nằm trong Drive, dữ liệu trên máy vẫn giữ. Máy khác đang dùng chung tài khoản có thể phải đăng nhập lại.</small>','Đăng xuất',async()=>{await gRevoke();cfg={mode:'local'};Q=[];LS.set('ct_cfg',cfg);LS.del('ct_snap');save();setStatus('local');closeSheet();render()})},
+  gWipeAsk(){if(!gTok()){LS.set('ct_gafter','wipe');return ask('Cần đăng nhập Google lại một lần để xác nhận đúng tài khoản trước khi xoá.','Đăng nhập',()=>gAuth(false))}gWipeSheet()},
+  async gWipeGo(){const b=$('#wGo'),er=$('#wErr'),all=$('#wLocal')&&$('#wLocal').checked;if(!b||b.disabled)return;b.disabled=true;b.textContent='Đang xoá…';er.textContent='';
+    try{const n=await gWipe();await gRevoke();snd('del');
+      if(all){['ct_cfg','ct_state','ct_queue','ct_pin','ct_snap','ct_conflicts','ct_lastsync'].forEach(k=>LS.del(k));S=blank();Q=[];cfg=null;pin=null;closeSheet();toast('Đã xoá dữ liệu trên Google và trên máy này');start();return}
+      cfg={mode:'local'};Q=[];LS.set('ct_cfg',cfg);['ct_snap','ct_conflicts','ct_lastsync'].forEach(k=>LS.del(k));save();setStatus('local');closeSheet();render();
+      toast(n?'Đã xoá bảng tính trên Google và gỡ quyền. Dữ liệu trên máy vẫn còn.':'Không còn bảng tính nào trên Google. Đã gỡ quyền.')}
+    catch(e){b.disabled=false;b.textContent='Xoá vĩnh viễn';if(e.message==='glogin'){LS.set('ct_gafter','wipe');er.textContent='Phiên đăng nhập đã hết.';return ask('Phiên đăng nhập Google đã hết. Đăng nhập lại để xoá?','Đăng nhập',()=>gAuth(false))}er.textContent=errText(e.message)}},
   gBack(){G.step='welcome';gate()},
   gLocal(){cfg={mode:'local'};LS.set('ct_cfg',cfg);seed();save();status='local';G={step:pin?'':'new',buf:'',first:'',err:''};if(pin)unlockDone();else gate()},
   async gConnect(){const u=GAS?'':$('#gUrl').value.trim(),k=$('#gKey').value.trim();if(!k){G.err='Nhập mã bí mật';return gate()}
@@ -2451,6 +2479,8 @@ const liSvg=k=>`<svg class="lis" viewBox="0 0 24 24" aria-hidden="true">${LI[k]|
 
 /* ===== 99-start.js ===== */
 /* ---------- khởi động ---------- */
+let afterLogin=null;   // v3.3: việc cần làm tiếp sau khi đăng nhập Google lại (vd mở màn xoá dữ liệu)
+function postLogin(){if(afterLogin==='wipe'){afterLogin=null;setTimeout(gWipeSheet,350)}}
 function start(){
   if(cfg&&cfg.mode==='demo'){cfg=null;['ct_cfg','ct_state','ct_queue'].forEach(k=>LS.del(k));S=blank();Q=[]}
   applySeason();if(lang==='en')setTimeout(()=>trAll(document.body),0);
@@ -2458,10 +2488,11 @@ function start(){
   const gc=gOn()?gCatch():null;
   if(gc&&gc.ok&&(!cfg||cfg.mode!=='google'))return gSetup();
   if(gc&&!gc.ok&&(!cfg||cfg.mode!=='google'))setTimeout(()=>toast(gc.error==='access_denied'?'Cậu chưa cho phép quyền nên chưa đăng nhập được':'Đăng nhập Google chưa thành công, thử lại nhé'),600);
+  if(gc){if(gc.ok&&cfg&&cfg.mode==='google'&&LS.get('ct_gafter','')==='wipe')afterLogin='wipe';LS.del('ct_gafter')}
   if(cfg&&cfg.mode==='google'&&gOn()&&!gc&&!gTok()&&navigator.onLine&&Date.now()-LS.get('ct_gbounce',0)>120000)return gAuth(true);
   if(!cfg){G={step:'welcome',buf:'',first:'',err:''};return gate()}
   ensureRecurring();
-  if(pin&&cfg.mode!=='demo'){G={step:'unlock',buf:'',first:'',err:''};gate()}else{document.body.classList.remove('gated');render();sync()}
+  if(pin&&cfg.mode!=='demo'){G={step:'unlock',buf:'',first:'',err:''};gate()}else{document.body.classList.remove('gated');render();sync();postLogin()}
 }
 start();
 }

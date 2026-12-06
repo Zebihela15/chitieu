@@ -1,0 +1,3 @@
+/* Cấu hình của cậu. Dán OAuth Client ID vào giữa hai dấu ngoặc kép (xem HUONG-DAN.md › Đăng nhập Google).
+   Để trống thì app ẩn nút đăng nhập Google. Khi cập nhật bản mới, giữ nguyên file này, đừng ghi đè. */
+window.SO_CONFIG = { googleClientId: "960919756616-apiidlkbav3ts02ogrt7vcaud85ovf3p.apps.googleusercontent.com" };

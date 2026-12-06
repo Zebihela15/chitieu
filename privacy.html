@@ -19,90 +19,145 @@ code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
 <nav class="lang"><a href="#vi">Tiếng Việt</a><a href="#en">English</a><a href="./">Mở app</a></nav>
 
 <section id="vi">
-<div class="note"><b>Tóm tắt:</b> Sổ chi tiêu không có máy chủ riêng và không thu thập dữ liệu của bạn. Dữ liệu chi tiêu nằm trên máy của bạn, và nếu bạn đăng nhập Google thì nằm trong bảng tính “Sổ chi tiêu” trên Google Drive của chính bạn. Người làm app không xem được dữ liệu đó.</div>
+<div class="note"><b>Nói ngắn gọn:</b> Sổ chi tiêu không vận hành máy chủ riêng để lưu dữ liệu người dùng. Dữ liệu của bạn được lưu trên thiết bị và, nếu bạn kết nối Google, trong Google Drive của chính bạn. Nhà phát triển không nhận được bản sao dữ liệu chi tiêu được lưu ở đó.</div>
 
-<h2>1. App là gì</h2>
-<p>Sổ chi tiêu (“app”) là ứng dụng web ghi chép thu chi cá nhân, chạy hoàn toàn trong trình duyệt của bạn. App được cung cấp miễn phí bởi người phát triển cá nhân (“chúng tôi”).</p>
+<h2>1. Sổ chi tiêu là ứng dụng như thế nào?</h2>
+<p>Sổ chi tiêu (“app”) là ứng dụng web giúp bạn ghi chép và theo dõi thu chi cá nhân. App chạy trong trình duyệt trên thiết bị của bạn và được cung cấp miễn phí bởi một nhà phát triển độc lập. Chính sách này giải thích app xử lý dữ liệu ra sao, dữ liệu nằm ở đâu và bạn có thể tự quản lý dữ liệu đó như thế nào.</p>
 
-<h2>2. Dữ liệu app xử lý</h2>
+<h2>2. Những dữ liệu app xử lý</h2>
+<p>App xử lý thông tin cần thiết để cung cấp các chức năng mà bạn sử dụng. Cụ thể gồm:</p>
 <ul>
-<li><b>Dữ liệu bạn nhập:</b> giao dịch (số tiền, ngày, danh mục, ví, ghi chú), danh mục, ví, ngân sách, khoản định kỳ, sổ nợ, hoá đơn chia tiền, hũ tiết kiệm, thử thách, tên hiển thị trong hồ sơ.</li>
-<li><b>Cài đặt trên máy:</b> mã PIN (chỉ lưu dạng mã băm, không lưu số gốc), bảng màu, ngôn ngữ, âm thanh, bố cục.</li>
-<li><b>Khi đăng nhập Google:</b> tên và địa chỉ email tài khoản Google (để hiển thị bạn đang đăng nhập tài khoản nào), mã truy cập tạm thời do Google cấp (hết hạn sau khoảng 1 giờ).</li>
+<li><b>Thông tin bạn nhập:</b> các giao dịch (số tiền, ngày, danh mục, ví và ghi chú), danh mục, ví, ngân sách, khoản định kỳ, sổ nợ, hoá đơn chia tiền, hũ tiết kiệm, thử thách và tên hiển thị trong hồ sơ.</li>
+<li><b>Cài đặt trên thiết bị:</b> mã PIN, bảng màu, ngôn ngữ, âm thanh và bố cục. Mã PIN được lưu dưới dạng mã băm; app không lưu số PIN gốc dưới dạng văn bản.</li>
+<li><b>Khi bạn đăng nhập Google:</b> tên và địa chỉ email của tài khoản Google để hiển thị tài khoản đang kết nối, cùng mã truy cập tạm thời (access token) do Google cấp. Mã truy cập này hết hạn sau khoảng 1 giờ.</li>
 </ul>
-<p>App không dùng cookie quảng cáo, không có công cụ theo dõi hay phân tích, không hiển thị quảng cáo.</p>
+<p>App không sử dụng cookie quảng cáo, không tích hợp công cụ theo dõi hoặc phân tích và không hiển thị quảng cáo.</p>
 
-<h2>3. Dữ liệu được lưu ở đâu</h2>
+<h2>3. Dữ liệu được lưu ở đâu?</h2>
+<p>Dữ liệu được lưu ở những nơi do bạn kiểm soát:</p>
 <ul>
-<li><b>Trên máy của bạn</b> (bộ nhớ cục bộ của trình duyệt), để app chạy được cả khi mất mạng.</li>
-<li><b>Nếu bạn đăng nhập Google:</b> trong một bảng tính tên “Sổ chi tiêu” do app tạo trong Google Drive của bạn. Bảng tính này thuộc sở hữu của bạn, bạn có thể mở, tải về, chia sẻ hoặc xoá bất cứ lúc nào.</li>
-<li><b>Nếu bạn tự kết nối qua Google Apps Script:</b> trong bảng tính và dự án Apps Script của chính bạn.</li>
+<li><b>Trên thiết bị của bạn:</b> trong bộ nhớ cục bộ của trình duyệt. Nhờ vậy, app có thể tiếp tục hoạt động khi không có kết nối mạng.</li>
+<li><b>Trong Google Drive của bạn, nếu bạn đăng nhập Google:</b> app tạo một bảng tính có tên “Sổ chi tiêu” trong Drive của tài khoản đang kết nối. Bảng tính thuộc tài khoản của bạn; bạn có thể mở, tải về, chia sẻ hoặc xoá nó.</li>
+<li><b>Trong Google Apps Script của bạn, nếu bạn tự thiết lập:</b> dữ liệu có thể được xử lý và lưu trong bảng tính cũng như dự án Apps Script thuộc tài khoản Google của chính bạn.</li>
 </ul>
-<p>Chúng tôi không có máy chủ lưu dữ liệu người dùng và không nhận được bất kỳ dữ liệu nào ở trên.</p>
+<p>Nhà phát triển không vận hành máy chủ riêng để lưu trữ dữ liệu người dùng và không nhận được các dữ liệu chi tiêu, cài đặt hay nội dung trong bảng tính nói trên. Khi bạn bật một tính năng tùy chọn có gửi dữ liệu tới dịch vụ khác, việc gửi dữ liệu đó được mô tả riêng ở mục 5.</p>
 
-<h2>4. Quyền Google mà app xin</h2>
-<p>App chỉ xin một quyền: <code>https://www.googleapis.com/auth/drive.file</code>. Quyền này chỉ cho phép app xem và sửa <b>những tệp do chính app tạo ra</b> (bảng tính “Sổ chi tiêu”). App không đọc được các tệp khác trong Drive, email, danh bạ hay lịch của bạn.</p>
-<p>App dùng quyền này để: tạo bảng tính “Sổ chi tiêu”, tìm lại bảng tính đó khi bạn đăng nhập trên máy khác, đọc và ghi dữ liệu chi tiêu của bạn vào đó, và hiển thị tên, email tài khoản đang đăng nhập.</p>
-<p><b>Việc app sử dụng và chuyển giao thông tin nhận được từ API của Google tuân thủ <a href="https://developers.google.com/terms/api-services-user-data-policy">Chính sách dữ liệu người dùng của dịch vụ API Google</a>, bao gồm các yêu cầu về Sử dụng có giới hạn (Limited Use).</b> Dữ liệu từ Google chỉ dùng để cung cấp các tính năng ghi chép chi tiêu mà bạn nhìn thấy trong app; không bán, không dùng cho quảng cáo, không chuyển cho bên thứ ba, và không dùng để huấn luyện mô hình trí tuệ nhân tạo.</p>
+<h2>4. App sử dụng quyền Google nào?</h2>
+<p>Khi kết nối Google, app yêu cầu quyền <code>https://www.googleapis.com/auth/drive.file</code>. Theo phạm vi Google công bố, quyền này cho phép app tạo tệp mới và truy cập những tệp cụ thể do app tạo ra hoặc những tệp bạn mở hay chủ động chia sẻ cho app. Sổ chi tiêu chỉ tạo và sử dụng một tệp là bảng tính “Sổ chi tiêu”. Quyền này không cho app đọc toàn bộ Google Drive của bạn, cũng không cấp quyền truy cập Gmail, danh bạ hay lịch.</p>
+<p>App sử dụng quyền này để tạo bảng tính “Sổ chi tiêu”, tìm lại bảng tính khi bạn đăng nhập trên thiết bị khác, đọc và ghi dữ liệu chi tiêu trong bảng tính đó, đồng thời hiển thị tên và email của tài khoản đang đăng nhập.</p>
+<p><b>Việc Sổ chi tiêu sử dụng và chuyển giao thông tin nhận được từ Google API tuân thủ <a href="https://developers.google.com/terms/api-services-user-data-policy">Chính sách dữ liệu người dùng của dịch vụ API Google</a>, bao gồm các yêu cầu về Sử dụng có giới hạn (Limited Use).</b> Dữ liệu nhận từ Google chỉ được dùng để cung cấp các tính năng ghi chép chi tiêu mà bạn chủ động sử dụng; không được bán, không dùng cho quảng cáo, không chuyển cho bên thứ ba, không dùng để huấn luyện mô hình trí tuệ nhân tạo, và nhà phát triển không đọc dữ liệu này.</p>
 
-<h2>5. Tính năng tuỳ chọn có gửi dữ liệu đi</h2>
-<p>Các tính năng sau chỉ chạy khi bạn tự cài Google Apps Script của riêng bạn, và dữ liệu đi qua tài khoản Google của chính bạn:</p>
+<h2>5. Một số tính năng tùy chọn có gửi dữ liệu đi</h2>
+<p>Các tính năng dưới đây không phải là phần bắt buộc để sử dụng app. Chúng chỉ hoạt động khi bạn tự thiết lập Google Apps Script của mình. Dữ liệu được chuyển qua tài khoản và các dịch vụ Google mà bạn cấu hình:</p>
 <ul>
-<li><b>Trợ lý Bông dùng Gemini:</b> câu bạn hỏi và bản tóm tắt chi tiêu cần thiết để trả lời được gửi tới Google Gemini API bằng khoá API của bạn. Xem <a href="https://ai.google.dev/gemini-api/terms">điều khoản Gemini API</a>. Khi không cài, Bông trả lời ngay trên máy, không gửi đi đâu.</li>
-<li><b>Ảnh hoá đơn:</b> lưu vào thư mục trong Google Drive của bạn.</li>
-<li><b>Nhắc ghi chép qua email:</b> gửi từ tài khoản Gmail của bạn tới chính bạn.</li>
-<li><b>Tự ghi từ thông báo ngân hàng:</b> điện thoại của bạn gửi nội dung thông báo biến động số dư tới Apps Script của bạn để ghi vào bảng tính của bạn.</li>
-</ul>
-
-<h2>6. Dịch vụ bên thứ ba</h2>
-<ul>
-<li><b>Nơi lưu trữ trang web</b> (ví dụ GitHub Pages hoặc Netlify) có thể ghi nhật ký truy cập kỹ thuật như địa chỉ IP theo chính sách của họ.</li>
-<li><b>Google Fonts</b> được dùng để tải phông chữ; Google có thể nhận địa chỉ IP của bạn khi tải phông.</li>
-<li><b>Google</b> xử lý việc đăng nhập và lưu bảng tính theo <a href="https://policies.google.com/privacy">Chính sách quyền riêng tư của Google</a>.</li>
+<li><b>Trợ lý Bông sử dụng Gemini:</b> câu hỏi bạn gửi và bản tóm tắt chi tiêu cần thiết để tạo câu trả lời sẽ được gửi đến Google Gemini API bằng khóa API của bạn. Việc sử dụng Gemini API còn chịu sự điều chỉnh của <a href="https://ai.google.dev/gemini-api/terms">điều khoản Gemini API</a>. Nếu không thiết lập tính năng này, Bông xử lý câu trả lời ngay trên thiết bị và không gửi nội dung đó tới Gemini.</li>
+<li><b>Ảnh hóa đơn:</b> ảnh được lưu vào thư mục trong Google Drive của bạn.</li>
+<li><b>Nhắc ghi chép qua email:</b> email nhắc nhở được gửi từ tài khoản Gmail của bạn tới chính địa chỉ email của bạn.</li>
+<li><b>Tự ghi giao dịch từ thông báo ngân hàng:</b> điện thoại gửi nội dung thông báo biến động số dư tới Google Apps Script do bạn thiết lập; nội dung này được ghi vào bảng tính của bạn.</li>
 </ul>
 
-<h2>7. Quyền của bạn</h2>
+<h2>6. Các dịch vụ bên thứ ba</h2>
+<p>Một số thành phần bên ngoài có thể nhận thông tin kỹ thuật hoặc xử lý dữ liệu khi bạn sử dụng app:</p>
 <ul>
-<li><b>Xem và tải dữ liệu:</b> mở bảng tính “Sổ chi tiêu” trong Drive, hoặc dùng Cài đặt › Xuất CSV trong app.</li>
-<li><b>Xoá dữ liệu:</b> xoá bảng tính “Sổ chi tiêu” trong Drive; trong app chọn Cài đặt › Đặt lại app trên máy này để xoá dữ liệu trên máy.</li>
-<li><b>Thu hồi quyền:</b> vào <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, chọn Sổ chi tiêu › Xoá quyền truy cập. Hoặc trong app chọn Đăng xuất.</li>
+<li><b>Dịch vụ lưu trữ website:</b> nhà cung cấp nơi đặt trang web, chẳng hạn GitHub Pages hoặc Netlify, có thể ghi nhật ký truy cập kỹ thuật như địa chỉ IP theo chính sách riêng của họ.</li>
+<li><b>Google Fonts:</b> app sử dụng Google Fonts để tải phông chữ. Khi trình duyệt tải phông, Google có thể nhận địa chỉ IP của bạn.</li>
+<li><b>Google:</b> Google xử lý việc đăng nhập và lưu bảng tính theo <a href="https://policies.google.com/privacy">Chính sách quyền riêng tư của Google</a>.</li>
 </ul>
+<p>Các dịch vụ này hoạt động theo chính sách riêng của nhà cung cấp. Bạn nên đọc các chính sách đó nếu muốn biết thêm về cách họ xử lý thông tin.</p>
+
+<h2>7. Bạn có thể xem, xuất, xóa dữ liệu và thu hồi quyền</h2>
+<p>Bạn có thể chủ động quản lý dữ liệu của mình mà không cần gửi yêu cầu cho nhà phát triển:</p>
+<ul>
+<li><b>Xem và tải dữ liệu:</b> mở bảng tính “Sổ chi tiêu” trong Google Drive hoặc vào Cài đặt › Xuất CSV trong app.</li>
+<li><b>Xóa dữ liệu trên Google Drive:</b> trong app, chọn Cài đặt › Tài khoản Google › Xoá dữ liệu trên Google. App xoá vĩnh viễn bảng tính “Sổ chi tiêu” và gỡ quyền truy cập của app. Bạn cũng có thể tự xoá bảng tính trong Drive. Xem thêm <a href="xoa-du-lieu.html">hướng dẫn xoá dữ liệu</a>.</li>
+<li><b>Xóa dữ liệu trên thiết bị:</b> trong app, chọn Cài đặt › Đặt lại app trên máy này. Thao tác này dùng để xóa dữ liệu app lưu trên thiết bị hiện tại.</li>
+<li><b>Thu hồi quyền Google:</b> truy cập <a href="https://myaccount.google.com/permissions">trang quản lý quyền truy cập của Google</a>, chọn Sổ chi tiêu và xóa quyền truy cập. Khi bạn chọn Đăng xuất trong app, app cũng gửi yêu cầu thu hồi quyền tới Google.</li>
+</ul>
+<p>Lưu ý: khi xoá dữ liệu trên Google trong app, bạn có thể chọn xoá luôn dữ liệu trên thiết bị. Nếu bạn tự xoá bảng tính trong Drive, dữ liệu trên thiết bị vẫn còn cho tới khi bạn đặt lại app.</p>
 
 <h2>8. Bảo mật</h2>
-<p>Kết nối tới Google đều dùng HTTPS. Mã truy cập Google chỉ lưu trên máy bạn và tự hết hạn. Bạn có thể đặt mã PIN để khoá app. Hãy giữ an toàn cho thiết bị và tài khoản Google của bạn.</p>
+<p>Kết nối tới Google được thực hiện qua HTTPS. Mã truy cập Google chỉ được giữ trong bộ nhớ phiên của trình duyệt, tự mất khi đóng app và tự hết hạn sau khoảng 1 giờ. Khi bạn đăng xuất, app yêu cầu Google thu hồi mã này. Trang app dùng Content Security Policy để chặn mã chạy từ nguồn lạ. Nếu muốn, bạn có thể đặt mã PIN để khóa app; PIN được lưu dưới dạng mã băm thay vì lưu số gốc. Dù vậy, không có phương thức bảo mật nào bảo đảm an toàn tuyệt đối. Bạn vẫn nên giữ an toàn cho thiết bị, trình duyệt và tài khoản Google của mình.</p>
 
 <h2>9. Trẻ em</h2>
-<p>App không dành cho trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu của trẻ em.</p>
+<p>Sổ chi tiêu không dành cho trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu của trẻ em.</p>
 
 <h2>10. Thay đổi chính sách</h2>
-<p>Khi chính sách thay đổi, chúng tôi sẽ cập nhật trang này và ngày cập nhật ở đầu trang.</p>
+<p>Nếu cách app xử lý dữ liệu hoặc nội dung chính sách thay đổi, nhà phát triển sẽ cập nhật trang này và ngày cập nhật ở đầu trang. Bạn nên xem lại chính sách khi có thay đổi.</p>
 
 <h2>11. Liên hệ</h2>
-<p>Mọi câu hỏi về quyền riêng tư, gửi email tới: <a href="mailto:tranthanhtu15012005@gmail.com">tranthanhtu15012005@gmail.com</a></p>
+<p>Nếu có câu hỏi về quyền riêng tư hoặc cách dữ liệu được xử lý, bạn có thể gửi email tới <a href="mailto:tranthanhtu15012005@gmail.com">tranthanhtu15012005@gmail.com</a>.</p>
 </section>
 
 <section id="en">
 <h2>Privacy Policy (English)</h2>
 <p><i>Last updated: December 6, 2026</i></p>
-<div class="note"><b>Summary:</b> Sổ chi tiêu (“Expense Book”) has no backend server and does not collect your data. Your data stays on your device and, if you sign in with Google, in a spreadsheet named “Sổ chi tiêu” in your own Google Drive. The developer cannot access it.</div>
-<h3>Data the app handles</h3>
-<ul><li>Data you enter: transactions, categories, wallets, budgets, recurring items, debts, split bills, savings jars, challenges, display name.</li>
-<li>Local settings: PIN (stored only as a hash), theme, language, sound, layout.</li>
-<li>When signed in with Google: your Google account name and email (to show which account is connected) and a short-lived access token issued by Google.</li></ul>
-<p>No advertising, no analytics, no tracking cookies.</p>
-<h3>Where data is stored</h3>
-<p>On your device (browser local storage), and optionally in a “Sổ chi tiêu” spreadsheet the app creates in your Google Drive, or in your own Google Apps Script project if you choose that option. We operate no server that stores user data.</p>
-<h3>Google API scope</h3>
-<p>The app requests only <code>https://www.googleapis.com/auth/drive.file</code>, which limits access to files created by the app. It is used to create the “Sổ chi tiêu” spreadsheet, find it again on another device, read and write your expense data in it, and display your account name and email.</p>
-<p><b>The app’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</b> Google user data is used only to provide the user-facing expense tracking features. It is not sold, not used for advertising, not transferred to third parties, and not used to train AI models.</p>
-<h3>Optional features</h3>
-<p>Only if you set up your own Google Apps Script: the Gemini-powered assistant sends your question and a spending summary to the Google Gemini API using your own API key; receipt photos are saved to your Drive; email reminders are sent from your Gmail to yourself; bank notification text sent by your phone is recorded in your own spreadsheet.</p>
-<h3>Third parties</h3>
-<p>The web host (e.g. GitHub Pages or Netlify) may keep technical access logs. Google Fonts may receive your IP address when fonts load. Google handles sign-in and storage under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-<h3>Your choices</h3>
-<p>Export data via Settings › Export CSV or by opening the spreadsheet. Delete data by deleting the spreadsheet and using Settings › Reset app on this device. Revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
-<h3>Children</h3><p>The app is not intended for children under 13.</p>
-<h3>Contact</h3><p><a href="mailto:tranthanhtu15012005@gmail.com">tranthanhtu15012005@gmail.com</a></p>
+<div class="note"><b>In brief:</b> Sổ chi tiêu does not operate its own server to store user data. Your information is stored on your device and, if you connect Google, in your own Google Drive. The developer does not receive a copy of the expense data stored there.</div>
+
+<h2>1. About the app</h2>
+<p>Sổ chi tiêu (“the app”) is a web app for keeping track of personal income and expenses. It runs in your device’s browser and is offered free of charge by an independent developer. This policy explains what information the app handles, where it is stored and how you can manage it.</p>
+
+<h2>2. Information the app handles</h2>
+<p>The app handles the information needed to provide the features you use. This includes:</p>
+<ul>
+<li><b>Information you enter:</b> transactions (amounts, dates, categories, wallets and notes), categories, wallets, budgets, recurring items, debt records, split bills, savings jars, challenges and the display name in your profile.</li>
+<li><b>Settings on your device:</b> your PIN, color theme, language, sound and layout. The PIN is stored as a hash; the original PIN is not stored as plain text.</li>
+<li><b>When you sign in with Google:</b> your Google account name and email address, so the app can show which account is connected, along with a temporary access token issued by Google. This token expires after approximately one hour.</li>
+</ul>
+<p>The app does not use advertising cookies, analytics or tracking tools, and it does not display ads.</p>
+
+<h2>3. Where your data is stored</h2>
+<p>Your data is stored in places under your control:</p>
+<ul>
+<li><b>On your device:</b> in your browser’s local storage. This allows the app to keep working when you are offline.</li>
+<li><b>In your Google Drive, if you sign in:</b> the app creates a spreadsheet named “Sổ chi tiêu” in the Drive belonging to the Google account you connected. The spreadsheet belongs to your account; you can open, download, share or delete it.</li>
+<li><b>In your Google Apps Script project, if you set one up:</b> data may be processed and stored in the spreadsheet and Apps Script project associated with your own Google account.</li>
+</ul>
+<p>The developer does not operate a separate server to store user data and does not receive your expense records, app settings or the contents of that spreadsheet. Optional features that send information to another service are described in Section 5.</p>
+
+<h2>4. Google API permission</h2>
+<p>When you connect Google, the app requests this permission: <code>https://www.googleapis.com/auth/drive.file</code>. Under Google’s documented scope, this permission lets an app create new files and access specific files it created or files you open or explicitly share with the app. The app creates and uses only one file: the “Sổ chi tiêu” spreadsheet. This permission does not give the app access to your entire Google Drive, Gmail, contacts or calendar.</p>
+<p>The app uses this permission to create the “Sổ chi tiêu” spreadsheet, find it when you sign in on another device, read and write your expense data in that spreadsheet, and display the name and email address of the signed-in account.</p>
+<p><b>Sổ chi tiêu’s use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</b> Information received from Google is used only to provide the expense-tracking features you choose to use. It is not sold, not used for advertising, not transferred to third parties, not used to train AI models, and not read by the developer.</p>
+
+<h2>5. Optional features that send information</h2>
+<p>The following features are optional. They work only if you set up your own Google Apps Script. Information is sent through the Google account and services that you configure:</p>
+<ul>
+<li><b>Bông assistant with Gemini:</b> your question and the spending summary needed to answer it are sent to the Google Gemini API using your API key. Use of the Gemini API is also subject to the <a href="https://ai.google.dev/gemini-api/terms">Gemini API Terms</a>. If you do not set up this feature, Bông responds on your device and does not send the conversation to Gemini.</li>
+<li><b>Receipt photos:</b> photos are saved to a folder in your Google Drive.</li>
+<li><b>Email reminders:</b> reminders are sent from your Gmail account to your own email address.</li>
+<li><b>Recording bank notifications:</b> your phone sends the text of a bank balance notification to the Google Apps Script you configured, which records it in your spreadsheet.</li>
+</ul>
+
+<h2>6. Third-party services</h2>
+<p>Some external services may receive technical information or process information when you use the app:</p>
+<ul>
+<li><b>Website hosting:</b> the provider hosting the website, such as GitHub Pages or Netlify, may keep technical access logs, including IP addresses, under its own policies.</li>
+<li><b>Google Fonts:</b> the app uses Google Fonts to load typefaces. When your browser requests a font, Google may receive your IP address.</li>
+<li><b>Google:</b> Google handles sign-in and spreadsheet storage under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+</ul>
+<p>These services are governed by their providers’ own policies. Please review those policies if you want to understand their data practices in more detail.</p>
+
+<h2>7. Viewing, exporting and deleting your data; revoking access</h2>
+<p>You can manage your information yourself, without contacting the developer:</p>
+<ul>
+<li><b>View or export your data:</b> open the “Sổ chi tiêu” spreadsheet in Google Drive, or go to Settings › Export CSV in the app.</li>
+<li><b>Delete data from Google Drive:</b> in the app, go to Settings › Google account › Delete data on Google. The app permanently deletes the “Sổ chi tiêu” spreadsheet and removes its own access. You can also delete the spreadsheet yourself in Drive. See the <a href="xoa-du-lieu.html#en">data deletion guide</a>.</li>
+<li><b>Delete data from your device:</b> in the app, go to Settings › Reset app on this device. This removes app data stored on the device you are using.</li>
+<li><b>Revoke Google access:</b> visit <a href="https://myaccount.google.com/permissions">Google’s permissions page</a>, select Sổ chi tiêu and remove its access. When you select Sign out in the app, the app also asks Google to revoke its access.</li>
+</ul>
+<p>Please note: when you delete your Google data in the app, you can choose to delete the data on your device at the same time. If you delete the spreadsheet yourself in Drive, the data on your device stays until you reset the app.</p>
+
+<h2>8. Security</h2>
+<p>Connections to Google use HTTPS. Your Google access token is kept only in the browser’s session storage, is cleared when you close the app and expires automatically after approximately one hour. When you sign out, the app asks Google to revoke it. The app page uses a Content Security Policy to block code from unknown sources. You can also set a PIN to lock the app; the PIN is stored as a hash rather than as the original number. No security method can guarantee absolute protection, so please keep your device, browser and Google account secure.</p>
+
+<h2>9. Children</h2>
+<p>Sổ chi tiêu is not intended for children under 13, and the app does not knowingly collect children’s data.</p>
+
+<h2>10. Changes to this policy</h2>
+<p>If the way the app handles information or the contents of this policy change, the developer will update this page and revise the date at the top. Please review the policy from time to time.</p>
+
+<h2>11. Contact</h2>
+<p>If you have questions about privacy or how information is handled, email <a href="mailto:tranthanhtu15012005@gmail.com">tranthanhtu15012005@gmail.com</a>.</p>
 </section>
-<footer><a href="./">Mở app</a> · <a href="terms.html">Điều khoản sử dụng</a></footer>
+<footer><a href="./">Mở app</a> · <a href="xoa-du-lieu.html">Xoá dữ liệu</a> · <a href="terms.html">Điều khoản sử dụng</a></footer>
 </div></body></html>
