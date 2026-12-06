@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chính sách quyền riêng tư · Sổ chi tiêu</title><meta name="description" content="Sổ chi tiêu thu thập và dùng dữ liệu của bạn như thế nào"><link rel="icon" type="image/png" href="icon-192.png"><style>
+:root{--ink:#2b2f57;--mute:#6b6f93;--bg:#fbf8ff;--card:#fff;--line:#ece8f6;--a:#7b6cf0}
+@media (prefers-color-scheme:dark){:root{--ink:#eceaff;--mute:#a9a6c9;--bg:#17162a;--card:#211f38;--line:#2f2c4b;--a:#b3a9ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Nunito,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:18px}header img{width:56px;height:56px;border-radius:16px}
+h1{font-size:26px;line-height:1.25;margin:0}header p{margin:2px 0 0;color:var(--mute);font-weight:700;font-size:14px}
+nav.lang{display:flex;gap:8px;margin:0 0 16px}nav.lang a{padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 22px 14px;margin-bottom:14px}
+h2{font-size:19px;margin:18px 0 6px}h3{font-size:16px;margin:14px 0 4px}
+ul{padding-left:22px;margin:6px 0}li{margin:4px 0}a{color:var(--a)}
+.note{background:linear-gradient(135deg,#dae8ff55,#ffd4e155);border-radius:16px;padding:10px 14px;margin:12px 0}
+footer{color:var(--mute);font-size:14px;text-align:center;margin-top:24px}
+code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
+</style></head><body><div class="wrap">
+<header><img src="icon-192.png" alt=""><div><h1>Chính sách quyền riêng tư</h1><p>Sổ chi tiêu · Cập nhật ngày 06/12/2026</p></div></header>
+<nav class="lang"><a href="#vi">Tiếng Việt</a><a href="#en">English</a><a href="./">Mở app</a></nav>
+
+<section id="vi">
+<div class="note"><b>Tóm tắt:</b> Sổ chi tiêu không có máy chủ riêng và không thu thập dữ liệu của bạn. Dữ liệu chi tiêu nằm trên máy của bạn, và nếu bạn đăng nhập Google thì nằm trong bảng tính “Sổ chi tiêu” trên Google Drive của chính bạn. Người làm app không xem được dữ liệu đó.</div>
+
+<h2>1. App là gì</h2>
+<p>Sổ chi tiêu (“app”) là ứng dụng web ghi chép thu chi cá nhân, chạy hoàn toàn trong trình duyệt của bạn. App được cung cấp miễn phí bởi người phát triển cá nhân (“chúng tôi”).</p>
+
+<h2>2. Dữ liệu app xử lý</h2>
+<ul>
+<li><b>Dữ liệu bạn nhập:</b> giao dịch (số tiền, ngày, danh mục, ví, ghi chú), danh mục, ví, ngân sách, khoản định kỳ, sổ nợ, hoá đơn chia tiền, hũ tiết kiệm, thử thách, tên hiển thị trong hồ sơ.</li>
+<li><b>Cài đặt trên máy:</b> mã PIN (chỉ lưu dạng mã băm, không lưu số gốc), bảng màu, ngôn ngữ, âm thanh, bố cục.</li>
+<li><b>Khi đăng nhập Google:</b> tên và địa chỉ email tài khoản Google (để hiển thị bạn đang đăng nhập tài khoản nào), mã truy cập tạm thời do Google cấp (hết hạn sau khoảng 1 giờ).</li>
+</ul>
+<p>App không dùng cookie quảng cáo, không có công cụ theo dõi hay phân tích, không hiển thị quảng cáo.</p>
+
+<h2>3. Dữ liệu được lưu ở đâu</h2>
+<ul>
+<li><b>Trên máy của bạn</b> (bộ nhớ cục bộ của trình duyệt), để app chạy được cả khi mất mạng.</li>
+<li><b>Nếu bạn đăng nhập Google:</b> trong một bảng tính tên “Sổ chi tiêu” do app tạo trong Google Drive của bạn. Bảng tính này thuộc sở hữu của bạn, bạn có thể mở, tải về, chia sẻ hoặc xoá bất cứ lúc nào.</li>
+<li><b>Nếu bạn tự kết nối qua Google Apps Script:</b> trong bảng tính và dự án Apps Script của chính bạn.</li>
+</ul>
+<p>Chúng tôi không có máy chủ lưu dữ liệu người dùng và không nhận được bất kỳ dữ liệu nào ở trên.</p>
+
+<h2>4. Quyền Google mà app xin</h2>
+<p>App chỉ xin một quyền: <code>https://www.googleapis.com/auth/drive.file</code>. Quyền này chỉ cho phép app xem và sửa <b>những tệp do chính app tạo ra</b> (bảng tính “Sổ chi tiêu”). App không đọc được các tệp khác trong Drive, email, danh bạ hay lịch của bạn.</p>
+<p>App dùng quyền này để: tạo bảng tính “Sổ chi tiêu”, tìm lại bảng tính đó khi bạn đăng nhập trên máy khác, đọc và ghi dữ liệu chi tiêu của bạn vào đó, và hiển thị tên, email tài khoản đang đăng nhập.</p>
+<p><b>Việc app sử dụng và chuyển giao thông tin nhận được từ API của Google tuân thủ <a href="https://developers.google.com/terms/api-services-user-data-policy">Chính sách dữ liệu người dùng của dịch vụ API Google</a>, bao gồm các yêu cầu về Sử dụng có giới hạn (Limited Use).</b> Dữ liệu từ Google chỉ dùng để cung cấp các tính năng ghi chép chi tiêu mà bạn nhìn thấy trong app; không bán, không dùng cho quảng cáo, không chuyển cho bên thứ ba, và không dùng để huấn luyện mô hình trí tuệ nhân tạo.</p>
+
+<h2>5. Tính năng tuỳ chọn có gửi dữ liệu đi</h2>
+<p>Các tính năng sau chỉ chạy khi bạn tự cài Google Apps Script của riêng bạn, và dữ liệu đi qua tài khoản Google của chính bạn:</p>
+<ul>
+<li><b>Trợ lý Bông dùng Gemini:</b> câu bạn hỏi và bản tóm tắt chi tiêu cần thiết để trả lời được gửi tới Google Gemini API bằng khoá API của bạn. Xem <a href="https://ai.google.dev/gemini-api/terms">điều khoản Gemini API</a>. Khi không cài, Bông trả lời ngay trên máy, không gửi đi đâu.</li>
+<li><b>Ảnh hoá đơn:</b> lưu vào thư mục trong Google Drive của bạn.</li>
+<li><b>Nhắc ghi chép qua email:</b> gửi từ tài khoản Gmail của bạn tới chính bạn.</li>
+<li><b>Tự ghi từ thông báo ngân hàng:</b> điện thoại của bạn gửi nội dung thông báo biến động số dư tới Apps Script của bạn để ghi vào bảng tính của bạn.</li>
+</ul>
+
+<h2>6. Dịch vụ bên thứ ba</h2>
+<ul>
+<li><b>Nơi lưu trữ trang web</b> (ví dụ GitHub Pages hoặc Netlify) có thể ghi nhật ký truy cập kỹ thuật như địa chỉ IP theo chính sách của họ.</li>
+<li><b>Google Fonts</b> được dùng để tải phông chữ; Google có thể nhận địa chỉ IP của bạn khi tải phông.</li>
+<li><b>Google</b> xử lý việc đăng nhập và lưu bảng tính theo <a href="https://policies.google.com/privacy">Chính sách quyền riêng tư của Google</a>.</li>
+</ul>
+
+<h2>7. Quyền của bạn</h2>
+<ul>
+<li><b>Xem và tải dữ liệu:</b> mở bảng tính “Sổ chi tiêu” trong Drive, hoặc dùng Cài đặt › Xuất CSV trong app.</li>
+<li><b>Xoá dữ liệu:</b> xoá bảng tính “Sổ chi tiêu” trong Drive; trong app chọn Cài đặt › Đặt lại app trên máy này để xoá dữ liệu trên máy.</li>
+<li><b>Thu hồi quyền:</b> vào <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, chọn Sổ chi tiêu › Xoá quyền truy cập. Hoặc trong app chọn Đăng xuất.</li>
+</ul>
+
+<h2>8. Bảo mật</h2>
+<p>Kết nối tới Google đều dùng HTTPS. Mã truy cập Google chỉ lưu trên máy bạn và tự hết hạn. Bạn có thể đặt mã PIN để khoá app. Hãy giữ an toàn cho thiết bị và tài khoản Google của bạn.</p>
+
+<h2>9. Trẻ em</h2>
+<p>App không dành cho trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu của trẻ em.</p>
+
+<h2>10. Thay đổi chính sách</h2>
+<p>Khi chính sách thay đổi, chúng tôi sẽ cập nhật trang này và ngày cập nhật ở đầu trang.</p>
+
+<h2>11. Liên hệ</h2>
+<p>Mọi câu hỏi về quyền riêng tư, gửi email tới: <a href="mailto:tranthanhtu15012005@gmail.com">tranthanhtu15012005@gmail.com</a></p>
+</section>
+
+<section id="en">
+<h2>Privacy Policy (English)</h2>
+<p><i>Last updated: December 6, 2026</i></p>
+<div class="note"><b>Summary:</b> Sổ chi tiêu (“Expense Book”) has no backend server and does not collect your data. Your data stays on your device and, if you sign in with Google, in a spreadsheet named “Sổ chi tiêu” in your own Google Drive. The developer cannot access it.</div>
+<h3>Data the app handles</h3>
+<ul><li>Data you enter: transactions, categories, wallets, budgets, recurring items, debts, split bills, savings jars, challenges, display name.</li>
+<li>Local settings: PIN (stored only as a hash), theme, language, sound, layout.</li>
+<li>When signed in with Google: your Google account name and email (to show which account is connected) and a short-lived access token issued by Google.</li></ul>
+<p>No advertising, no analytics, no tracking cookies.</p>
+<h3>Where data is stored</h3>
+<p>On your device (browser local storage), and optionally in a “Sổ chi tiêu” spreadsheet the app creates in your Google Drive, or in your own Google Apps Script project if you choose that option. We operate no server that stores user data.</p>
+<h3>Google API scope</h3>
+<p>The app requests only <code>https://www.googleapis.com/auth/drive.file</code>, which limits access to files created by the app. It is used to create the “Sổ chi tiêu” spreadsheet, find it again on another device, read and write your expense data in it, and display your account name and email.</p>
+<p><b>The app’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</b> Google user data is used only to provide the user-facing expense tracking features. It is not sold, not used for advertising, not transferred to third parties, and not used to train AI models.</p>
+<h3>Optional features</h3>
+<p>Only if you set up your own Google Apps Script: the Gemini-powered assistant sends your question and a spending summary to the Google Gemini API using your own API key; receipt photos are saved to your Drive; email reminders are sent from your Gmail to yourself; bank notification text sent by your phone is recorded in your own spreadsheet.</p>
+<h3>Third parties</h3>
+<p>The web host (e.g. GitHub Pages or Netlify) may keep technical access logs. Google Fonts may receive your IP address when fonts load. Google handles sign-in and storage under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<h3>Your choices</h3>
+<p>Export data via Settings › Export CSV or by opening the spreadsheet. Delete data by deleting the spreadsheet and using Settings › Reset app on this device. Revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<h3>Children</h3><p>The app is not intended for children under 13.</p>
+<h3>Contact</h3><p><a href="mailto:tranthanhtu15012005@gmail.com">tranthanhtu15012005@gmail.com</a></p>
+</section>
+<footer><a href="./">Mở app</a> · <a href="terms.html">Điều khoản sử dụng</a></footer>
+</div></body></html>

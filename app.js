@@ -627,7 +627,7 @@ function gate(){
   if(G.step==='welcome')h=`${logo}<h1>Sổ chi tiêu của tui</h1><p>Ghi lại từng đồng, xem tiền đi đâu mỗi tháng.</p>
     ${gOn()?`<button class="btn gbtn" data-act="gGoogle">${GLOGO}Đăng nhập bằng Google</button><p class="note" style="margin:-2px 0 12px">App tự tạo bảng tính “Sổ chi tiêu” trong Google Drive của cậu. App chỉ thấy file do chính nó tạo.</p>`:''}
     <button class="btn ${gOn()?'ghost':''}" data-act="gSheet">${gOn()?'Kết nối qua Apps Script (nâng cao)':'Kết nối Google Sheets'}</button>
-    <button class="btn ghost" data-act="gLocal">Chỉ lưu trên máy này</button>`;
+    <button class="btn ghost" data-act="gLocal">Chỉ lưu trên máy này</button>${GAS?'':'<p class="legal"><a href="privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a> · <a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a></p>'}`;
   else if(G.step==='connect')h=`${logo}<h1>Kết nối Google Sheets</h1><p>Dán thông tin từ bước deploy Apps Script.</p>
     ${GAS?'':`<input class="inp" id="gUrl" placeholder="URL Web App (https://script.google.com/…/exec)" autocapitalize="off" autocorrect="off" value="${esc(cfg&&cfg.url||'')}">`}
     <input class="inp" id="gKey" placeholder="Mã bí mật (SECRET_KEY)" autocapitalize="off" autocorrect="off" value="${esc(cfg&&cfg.key||'')}">
@@ -1606,7 +1606,7 @@ const GUIDE=[
  ['Đồng bộ và dùng nhiều máy',`<p>Chấm màu cạnh chữ trạng thái: <b>xanh</b> là đã lưu lên Google Sheets, <b>vàng</b> là đang chờ gửi, <b>đỏ</b> là có lỗi. Chạm vào để xem lần đồng bộ gần nhất, số thay đổi đang chờ và cách xử lý.</p><p>Mất mạng vẫn ghi bình thường, có mạng lại app tự gửi lên. Nếu hai máy cùng sửa một khoản, app giữ bản gửi sau và báo trong màn Tình trạng đồng bộ.</p>`],
  ['Tuỳ chỉnh giao diện',`<p>Nhấn giữ một khối ở trang chủ hoặc Thống kê để kéo đổi chỗ hay ẩn đi. Menu tài khoản có Bảng màu (12 bảng có sẵn, tự chọn từng màu hoặc chọn 1 màu để app phối), chế độ tối, giao diện theo mùa, tiếng Anh, icon danh mục dễ thương hoặc emoji.</p>`],
  ['Bảo mật và sao lưu',`<p>Cài đặt › Bảo mật để đổi PIN hoặc khoá ngay. App tự khoá khi rời đi quá 1 phút. Cài đặt › Xuất CSV để tải toàn bộ giao dịch về máy.</p><p>Quên PIN: xoá dữ liệu trang của app trong cài đặt trình duyệt, mở lại app và đăng nhập Google (hoặc kết nối lại Apps Script). Dữ liệu trên Google Sheets vẫn còn nguyên.</p>`]];
-function helpSheet(){openSheet({title:'Trợ giúp',html:()=>`<div class="guide"><p class="note" style="margin-top:0">Chạm vào từng mục để xem cách dùng.</p>${GUIDE.map(([t,h],i)=>`<details${i===0?' open':''}><summary>${t}</summary>${h}</details>`).join('')}</div>`})}
+function helpSheet(){openSheet({title:'Trợ giúp',html:()=>`<div class="guide"><p class="note" style="margin-top:0">Chạm vào từng mục để xem cách dùng.</p>${GUIDE.map(([t,h],i)=>`<details${i===0?' open':''}><summary>${t}</summary>${h}</details>`).join('')}${GAS?'':'<p class="legal"><a href="privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a> · <a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a></p>'}</div>`})}
 
 /* ===== #417 Sidebar thu gọn (màn hình rộng) ===== */
 const WIDE=matchMedia('(min-width:900px)');let rail=LS.get('ct_rail',false);
