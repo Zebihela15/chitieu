@@ -1,4 +1,4 @@
-/* Sổ chi tiêu v3.3. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
+/* Sổ chi tiêu v3.5. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
 {
 /* ===== 00-core.js ===== */
 /* ---------- tiện ích ---------- */
@@ -7,8 +7,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 /* ---------- phiên bản ---------- */
-const APPV={v:'3.3',name:'Khoá Bạc',date:'06/12/2026'};
+const APPV={v:'3.5',name:'Hai Ví',date:'06/12/2026'};
 const CHANGES=[
+ ['3.5','Hai Ví','06/12/2026',['Nạp, rút, chuyển ví và chỉnh số dư giờ là từng dòng riêng trong Lịch sử ví, xoá được để hoàn tác. Biểu đồ tài sản các tháng trước không còn bị nhảy số, hai máy cùng chuyển tiền không ghi đè nhau','Sao lưu & phục hồi toàn bộ dữ liệu bằng một file (Cài đặt › Sao lưu & phục hồi)','Đăng nhập Google: mở app là hiện ngay dữ liệu trên máy, chạm Đồng bộ khi cần. Có thay đổi chưa gửi thì app tự gửi lên','Gõ nhanh hiểu đúng “trà sữa 45k 10/11” và “45k 2 ly”; bỏ qua ngày không có thật như 29/02','Ô nhập tiền hiểu “1.500k” là 1,5 triệu','Bỏ vào hũ bằng nút nhanh giờ trừ tiền ở ví, tổng tài sản không còn tăng ảo','Chia bill: đánh dấu đã trả theo từng người nhận, không còn đánh dấu nhầm phần nợ người khác','Đang khoá PIN vẫn đồng bộ ngầm; đồng bộ Google đọc bảng tính ít hơn một lần','Sửa lỗi mở trang Chính sách rồi mất mạng thì lần sau app hiện nhầm trang đó','Đọc được ngày trong thông báo ngân hàng không ghi năm','Bổ sung tiếng Anh cho nhiều màn, có hướng dẫn tiếng Anh riêng','Cho phép phóng to màn hình, icon Android không bị cắt góc']],
  ['3.3','Khoá Bạc','06/12/2026',['Thêm nút Xoá dữ liệu trên Google (Cài đặt › Tài khoản Google): xoá vĩnh viễn bảng tính trong Drive và gỡ quyền của app, có thể xoá luôn dữ liệu trên máy','Đăng xuất giờ gỡ luôn quyền Google của app','Mã đăng nhập Google chỉ giữ trong phiên, đóng app là mất','Chặn mã chạy từ nguồn lạ trên trang app','Thêm trang hướng dẫn xoá dữ liệu và mục Xoá dữ liệu trong Trợ giúp']],
  ['3.2','Kẹo Ngọt','06/12/2026',['Thêm âm thanh “Kẹo ngọt”: ting khi lưu, cha-ching khi có tiền vào, tiếng xoá, lỗi, đồng bộ xong, ăn mừng; Bông có giọng píp píp riêng. Chỉnh trong Cài đặt › Âm thanh','Icon trong Cài đặt đổi sang kiểu nét đen trắng, đồng bộ với thanh menu','Wrapped tháng trước xem xong sẽ ẩn khỏi trang chủ (vẫn xem lại được trong Thống kê)']],
  ['3.1','Tuyết Rơi','06/12/2026',['Màn đồng bộ mới: Bông mang thư lên mây khi đang đồng bộ, che ô khi lỗi, ngủ gật khi mất mạng; chấm trạng thái thành Bông nhỏ nhảy nhảy','Giao diện theo mùa nhiều chi tiết hơn: phong cảnh riêng cuối mỗi trang (Giáng sinh có cây thông, người tuyết, hộp quà, nhà gỗ, gậy kẹo, xe trượt), thẻ tổng chi treo tất và chuông, máy tính có thêm đồ trang trí hai góc','Đủ 10 mùa: Tết, Trung thu, Halloween, Valentine, 8/3 & 20/10, xuân, hạ, thu, đông, Giáng sinh','Gọn chữ ở màn đồng bộ và tài khoản Google']],
@@ -51,8 +52,9 @@ function parseBank(text){
   note=note.replace(/\b[A-Z]{2,}\d*\.\d+(\.\d+)*\.?/g,' ').replace(/\b\d{6,}\b/g,' ').replace(/\b(FT|MBVCB|IBFT|QR)\w*\b/gi,' ').replace(/[.\s-]+$/,'').replace(/^[\s.:-]+/,'').replace(/\s+/g,' ').trim().slice(0,80);
   const BANKS=[['Vietcombank',/\b(vcb|vietcombank)\b/],['MB Bank',/\b(mb|mbbank|mb bank)\b/],['Techcombank',/\b(tcb|techcombank)\b/],['ACB',/\bacb\b/],['BIDV',/\bbidv\b/],['VietinBank',/\b(vietinbank|ctg|vtb)\b/],['TPBank',/\btpbank\b/],['VPBank',/\bvpbank\b/],['Sacombank',/\b(sacombank|stb)\b/],['Agribank',/\bagribank\b/],['VIB',/\bvib\b/],['HDBank',/\bhdbank\b/],['SHB',/\bshb\b/],['OCB',/\bocb\b/],['MSB',/\bmsb\b/],['Timo',/\btimo\b/],['Cake',/\bcake\b/],['MoMo',/\bmomo\b/],['ZaloPay',/\bzalopay\b/],['ShopeePay',/\bshopeepay\b/],['VNPay',/\bvnpay\b/]];
   let bank='';for(const[n,re]of BANKS)if(re.test(low)){bank=n;break}
-  let date='';const dm=raw.match(/(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})/);
-  if(dm){let y=+dm[3];if(y<100)y+=2000;const mo=+dm[2],d=+dm[1];if(mo>=1&&mo<=12&&d>=1&&d<=31)date=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+  let date='';const dm=raw.match(/(?:^|[^\d])(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{2,4}))?(?![\d\/])/);
+  if(dm){const now=new Date();let y=dm[3]?+dm[3]:now.getFullYear();if(y<100)y+=2000;const mo=+dm[2],d=+dm[1],t=new Date(y,mo-1,d);
+    if(t.getMonth()===mo-1&&t.getDate()===d){if(!dm[3]&&t-now>2*864e5)y--;date=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')}}
   return{type,amount:amt,note,bank,date}}
 /* ---------- Thêm dấu tiếng Việt cho nội dung không dấu (từ ngân hàng) ---------- */
 const VND_DICT=`trà sữa|trà đá|trà chanh|trà đào|trà|cà phê|cafe|cơm|cơm tấm|cơm gà|phở|phở bò|phở gà|bún|bún bò|bún chả|bún đậu|bún riêu|bánh mì|bánh|bánh cuốn|bánh xèo|xôi|cháo|lẩu|nướng|gà rán|gà|vịt|thịt|rau|trái cây|hoa quả|kem|kẹo|sữa|nước|nước mía|nước ngọt|bia|rượu|ăn|ăn sáng|ăn trưa|ăn tối|ăn vặt|ăn uống|đồ ăn|uống|đi chợ|chợ|siêu thị|tạp hoá|xăng|đổ xăng|gửi xe|vé xe|vé máy bay|vé|taxi|xe ôm|tiền|tiền nhà|tiền điện|tiền nước|tiền mạng|tiền ăn|tiền học|tiền phòng|tiền trọ|tiền lương|tiền thưởng|điện|điện thoại|mạng|nạp tiền|nạp|học|học phí|khoá học|sách|vở|quần áo|áo|quần|giày|dép|túi|mỹ phẩm|thuốc|khám bệnh|bệnh viện|phòng khám|nha khoa|tập gym|xem phim|du lịch|khách sạn|quà|quà tặng|sinh nhật|cưới|đám cưới|mừng cưới|lì xì|lương|thưởng|thưởng tết|thu nhập|hoàn tiền|rút tiền|chuyển tiền|chuyển khoản|nhận tiền|trả|trả tiền|trả nợ|nợ|vay|mượn|cho mượn|góp|góp quỹ|quỹ|hoá đơn|đơn hàng|giao hàng|phí|phí ship|phí dịch vụ|đóng|đóng tiền|thanh toán|mua|mua sắm|bán|tháng|năm nay|cuối năm|đầu năm|ngày|hôm nay|hôm qua|tuần|người|gửi|từ|đến|và|của|cho|một|mẹ|bố|ba|anh|chị|em|bạn|bạn bè|nhà|phòng|thuê|thuê nhà|sửa|sửa xe|rửa xe|cắt tóc|làm đẹp|làm tóc|làm móng|chơi|đi chơi|đi|về nhà|quán|nhà hàng|tiệm|cửa hàng|điện máy|thú cưng|tiết kiệm|đầu tư|bảo hiểm|thẻ|tín dụng|trả góp|lãi|gốc|vay tiêu dùng`;
@@ -386,7 +388,7 @@ function kwApply(){document.body.classList.toggle('kw-live',!!kwFx)}
 document.addEventListener('click',e=>{if(!kwFx)return;const b=e.target.closest('.txi,.cat,.row,.cr,.kwpick button,.wemo');const k=b&&b.querySelector('.kw');if(!k)return;k.classList.remove('play');void k.getBoundingClientRect();k.classList.add('play');clearTimeout(k._t);k._t=setTimeout(()=>k.classList.remove('play'),1000)},true);
 const ICON='data:image/png;base64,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';
 const GAS=typeof google!=='undefined'&&google.script&&google.script.run;
-const TABLES=['transactions','categories','wallets','budgets','recurring','debts','pays','groups','bills','goals','saves','challenges'];
+const TABLES=['transactions','categories','wallets','budgets','recurring','debts','pays','groups','bills','goals','saves','challenges','moves'];
 const COLORS=['#ff8fb1','#8fb0ff','#ffb877','#6fd3a8','#b99bff','#ffd25e','#62c8ff','#ff8f8f','#a3aed3','#f39cf0'];
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -397,21 +399,23 @@ const dim=m=>{const[y,mo]=m.split('-').map(Number);return new Date(y,mo,0).getDa
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fmt=n=>Math.round(n||0).toLocaleString('vi-VN')+' ₫';
 const fmtS=n=>{n=Math.round(n||0);const a=Math.abs(n),d=x=>String(+x.toFixed(1)).replace('.',',');if(a>=1e9)return d(n/1e9)+' tỷ';if(a>=1e6)return d(n/1e6)+'tr';if(a>=1e3)return Math.round(n/1e3)+'k';return String(n)};
-const parseMoney=s=>{s=String(s||'').toLowerCase().replace(/\s|₫|đ/g,'');if(!s)return 0;const m=s.match(/^([\d.,]+)(k|tr|m|t|ty|tỷ)?$/);if(!m)return NaN;if(m[2]){const v=parseFloat(m[1].replace(',','.'));const mul={k:1e3,tr:1e6,m:1e6,t:1e6,ty:1e9,'tỷ':1e9}[m[2]];return Math.round(v*mul)}return Number(m[1].replace(/[.,]/g,''))};
+/* v3.4: "1.500k" = 1,5 triệu (dấu chấm + đúng 3 số là phân cách hàng nghìn), "1.5tr" / "1,5tr" = 1,5 triệu */
+const moneyNum=x=>{x=String(x||'');if(/^\d{1,3}([.,]\d{3})+$/.test(x)&&!/^\d{1,3},\d{3}$/.test(x))return Number(x.replace(/[.,]/g,''));if(/^\d{1,3}(\.\d{3})+,\d+$/.test(x))return parseFloat(x.replace(/\./g,'').replace(',','.'));return parseFloat(x.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'))};
+const parseMoney=s=>{s=String(s||'').toLowerCase().replace(/\s|₫|đ/g,'');if(!s)return 0;const m=s.match(/^([\d.,]+)(k|tr|m|t|ty|tỷ)?$/);if(!m)return NaN;if(m[2]){const v=moneyNum(m[1]);const mul={k:1e3,tr:1e6,m:1e6,t:1e6,ty:1e9,'tỷ':1e9}[m[2]];return Math.round(v*mul)}return Number(m[1].replace(/[.,]/g,''))};
 const WD=['CN','T2','T3','T4','T5','T6','T7'],WDL=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 const dlabel=d=>{const x=new Date(d+'T00:00:00');const t=today(),y=ymd(new Date(Date.now()-864e5));const en=typeof lang!=='undefined'&&lang==='en';return (d===t?(en?'Today':'Hôm nay'):d===y?(en?'Yesterday':'Hôm qua'):en?x.toLocaleDateString('en-US',{weekday:'long'}):WDL[x.getDay()])+', '+pad(x.getDate())+'/'+pad(x.getMonth()+1)};
 const monLabel=m=>typeof lang!=='undefined'&&lang==='en'?new Date(m+'-01T00:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}):'Tháng '+Number(m.slice(5))+', '+m.slice(0,4);
 
 /* ===== 03-state.js ===== */
 /* ---------- trạng thái ---------- */
-const blank=()=>({transactions:[],categories:[],wallets:[],budgets:[],recurring:[],debts:[],pays:[],groups:[],bills:[],goals:[],saves:[],challenges:[]});
+const blank=()=>({transactions:[],categories:[],wallets:[],budgets:[],recurring:[],debts:[],pays:[],groups:[],bills:[],goals:[],saves:[],challenges:[],moves:[]});
 let cfg=LS.get('ct_cfg',null);           // {mode:'sheet'|'local'|'demo', url, key}
 let S=LS.get('ct_state',null)||blank();
 let Q=LS.get('ct_queue',[]);
 let pin=LS.get('ct_pin',null);           // {h,n}
 let ui={dtab:'debt',dfilter:'open',tab:'home',month:ymOf(today()),period:'week',bsel:null,f:{type:'',cat:'',wal:'',q:'',range:'month',from:'',to:'',lim:200}};
 let srvTables=LS.get('ct_srvtables',null);
-const OLDGS='Code.gs trên Apps Script là bản cũ nên chưa lưu được một số dữ liệu mới (hũ tiết kiệm, nợ, chia bill…) lên Google Sheets. Dữ liệu vẫn được giữ trên máy này. Cậu thay Code.gs bản mới rồi Triển khai → Quản lý → ✏️ → Phiên bản mới.';
+const OLDGS='Code.gs trên Apps Script là bản cũ nên chưa lưu được một số dữ liệu mới (chuyển ví, hũ tiết kiệm, nợ, chia bill…) lên Google Sheets. Dữ liệu vẫn được giữ trên máy này. Cậu thay Code.gs bản mới rồi Triển khai → Quản lý → ✏️ → Phiên bản mới.';
 const missingTables=()=>srvTables&&cfg&&cfg.mode==='sheet'?TABLES.filter(t=>!srvTables.includes(t)):[];
 let status='local',statusMsg='',syncing=false,syncTimer=0;
 const save=()=>{LS.set('ct_state',S);LS.set('ct_queue',Q)};
@@ -434,6 +438,8 @@ function normalize(d){const s=blank();for(const k of TABLES)s[k]=Array.isArray(d
   s.goals.forEach(g=>{g.target=Number(g.target)||0;g.color=Number(g.color)||0;g.deadline=dd(g.deadline);g.name=String(g.name??'');g.emoji=String(g.emoji||'🫙');g.pinned=on(g.pinned);g.createdAt=Number(g.createdAt)||0});
   s.saves.forEach(x=>{x.amount=Number(x.amount)||0;x.goalId=String(x.goalId);x.date=dd(x.date);x.note=String(x.note??'');x.walletId=String(x.walletId??'');x.createdAt=Number(x.createdAt)||0});
   s.challenges.forEach(c=>{c.days=Number(c.days)||7;c.unit=Number(c.unit)||10000;c.start=dd(c.start)||today();c.catId=String(c.catId??'');c.keyword=String(c.keyword??'');c.goalId=String(c.goalId??'');c.title=String(c.title??'');c.emoji=String(c.emoji||'🎯');c.createdAt=Number(c.createdAt)||0});
+  // v3.5: chuyển ví / nạp / rút / chỉnh số dư là từng dòng riêng (kind: move|in|out|adjust), không sửa số dư đầu của ví nữa
+  s.moves.forEach(m=>{m.kind=['move','in','out','adjust'].includes(m.kind)?m.kind:'move';m.amount=Number(m.amount)||0;m.date=dd(m.date)||today();m.fromId=String(m.fromId??'');m.toId=String(m.toId??'');m.note=String(m.note??'');m.createdAt=Number(m.createdAt)||0});
   return s}
 S=normalize(S);
 
@@ -455,7 +461,7 @@ const txIn=pre=>S.transactions.filter(t=>t.date.startsWith(pre));
 const sums=l=>{let i=0,e=0;for(const t of l)t.type==='income'?i+=t.amount:e+=t.amount;return{i,e}};
 const spent=(m,cid)=>S.transactions.reduce((s,t)=>s+(t.type==='expense'&&t.date.startsWith(m)&&(!cid||t.categoryId===cid)?t.amount:0),0);
 const budget=cid=>{const b=S.budgets.find(b=>b.categoryId===(cid||''));return b?b.amount:0};
-const balance=w=>{let b=S.transactions.reduce((s,t)=>t.walletId===w.id?s+(t.type==='income'?t.amount:-t.amount):s,w.initial||0);for(const d of S.debts)if(d.walletId===w.id){b+=d.dir==='in'?-d.amount:d.amount;for(const p of S.pays)if(p.debtId===d.id)b+=d.dir==='in'?p.amount:-p.amount}for(const x of S.saves)if(x.walletId===w.id)b-=x.amount;return b};
+const balance=w=>{let b=S.transactions.reduce((s,t)=>t.walletId===w.id?s+(t.type==='income'?t.amount:-t.amount):s,w.initial||0);for(const d of S.debts)if(d.walletId===w.id){b+=d.dir==='in'?-d.amount:d.amount;for(const p of S.pays)if(p.debtId===d.id)b+=d.dir==='in'?p.amount:-p.amount}for(const x of S.saves)if(x.walletId===w.id)b-=x.amount;for(const m of S.moves){if(m.toId===w.id)b+=m.amount;if(m.fromId===w.id)b-=m.amount}return b};
 
 function ensureRecurring(){
   const now=ymOf(today()),td=today();
@@ -479,7 +485,7 @@ function ensureRecurring(){
 const GOOGLE_CLIENT_ID=String((window.SO_CONFIG&&window.SO_CONFIG.googleClientId)||'').trim();   // điền trong index.html (SO_CONFIG)
 const GLOGO='<svg class="glogo-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const GSCOPE='https://www.googleapis.com/auth/drive.file';
-const GCOLS={transactions:['id','date','type','amount','categoryId','walletId','note','recurringId','createdAt','receipt','src'],categories:['id','name','emoji','color','type','order'],wallets:['id','name','emoji','initial','order'],budgets:['id','categoryId','amount'],recurring:['id','name','type','amount','categoryId','walletId','day','start','last','active'],debts:['id','person','dir','kind','amount','interest','date','due','walletId','note','closed','createdAt'],pays:['id','debtId','amount','date','note','createdAt'],groups:['id','name','emoji','members','createdAt'],bills:['id','groupId','title','date','total','payer','shares','paid','txId','createdAt'],goals:['id','name','emoji','target','deadline','color','pinned','createdAt'],saves:['id','goalId','amount','date','note','walletId','createdAt'],challenges:['id','type','title','emoji','start','days','catId','keyword','unit','goalId','status','createdAt']};
+const GCOLS={transactions:['id','date','type','amount','categoryId','walletId','note','recurringId','createdAt','receipt','src'],categories:['id','name','emoji','color','type','order'],wallets:['id','name','emoji','initial','order'],budgets:['id','categoryId','amount'],recurring:['id','name','type','amount','categoryId','walletId','day','start','last','active'],debts:['id','person','dir','kind','amount','interest','date','due','walletId','note','closed','createdAt'],pays:['id','debtId','amount','date','note','createdAt'],groups:['id','name','emoji','members','createdAt'],bills:['id','groupId','title','date','total','payer','shares','paid','txId','createdAt'],goals:['id','name','emoji','target','deadline','color','pinned','createdAt'],saves:['id','goalId','amount','date','note','walletId','createdAt'],challenges:['id','type','title','emoji','start','days','catId','keyword','unit','goalId','status','createdAt'],moves:['id','date','kind','fromId','toId','amount','note','createdAt']};
 const GSH='https://sheets.googleapis.com/v4/spreadsheets',GDR='https://www.googleapis.com/drive/v3/files';
 const gOn=()=>!!GOOGLE_CLIENT_ID&&!GAS&&/^https?:$/.test(location.protocol);
 const gHere=()=>location.origin+location.pathname.replace(/index\.html$/,'');
@@ -504,7 +510,9 @@ function gCatch(){const h0=location.hash||'';if(!/access_token=|error=/.test(h0)
   try{history.replaceState(null,'',gHere()+location.search)}catch(e){}
   if(h.get('state')!==LS.get('ct_gstate',''))return{error:'state'};LS.del('ct_gstate');
   if(h.get('error'))return{error:h.get('error')};
-  SS.set('ct_gtok',{t:h.get('access_token'),e:Date.now()+(+h.get('expires_in')||3600)*1000});return{ok:true}}
+  SS.set('ct_gtok',{t:h.get('access_token'),e:Date.now()+(+h.get('expires_in')||3600)*1000});SS.set('ct_gsess',1);return{ok:true}}
+/* v3.4: người dùng chạm đồng bộ → thử lấy phiên không cần bấm gì (prompt=none); Google đòi xác nhận thì mở màn chọn tài khoản */
+function gSyncTap(){LS.set('ct_gtap',Date.now());gAuth(true)}
 async function gFetch(url,opt={}){const t=gTok();if(!t)throw new Error('glogin');let r;
   try{r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+t,'Content-Type':'application/json'}})}catch(e){throw new Error(navigator.onLine?'gnoreach':'offline')}
   if(r.status===401){SS.del('ct_gtok');throw new Error('glogin')}
@@ -529,7 +537,8 @@ async function gWrite(id,tabs,data){const body=tabs.map(t=>{const hd=GCOLS[t],ro
 async function gApi(b){const id=cfg.sheetId;
   if(b.action==='load'){const data=await gRead(id,TABLES);LS.set('ct_lastsync',Date.now());return{ok:true,data,version:''}}
   if(b.action==='sync'){const tabs=[...new Set(b.ops.map(o=>o.table))].filter(t=>GCOLS[t]);if(!tabs.length)return{ok:true};
-    const cur=await gRead(id,tabs);for(const o of b.ops)if(cur[o.table]){const tb=cur[o.table],rid=o.row?String(o.row.id):String(o.id),i=tb.findIndex(r=>String(r.id)===rid);if(o.op==='delete'){if(i>=0)tb.splice(i,1)}else if(i>=0)tb[i]=o.row;else tb.push(o.row)}
+    // v3.4: dùng lại dữ liệu vừa tải ở bước kiểm tra trùng, khỏi đọc lại lần nữa
+    const cur=b.base&&tabs.every(t=>Array.isArray(b.base[t]))?JSON.parse(JSON.stringify(Object.fromEntries(tabs.map(t=>[t,b.base[t]])))):await gRead(id,tabs);for(const o of b.ops)if(cur[o.table]){const tb=cur[o.table],rid=o.row?String(o.row.id):String(o.id),i=tb.findIndex(r=>String(r.id)===rid);if(o.op==='delete'){if(i>=0)tb.splice(i,1)}else if(i>=0)tb[i]=o.row;else tb.push(o.row)}
     await gWrite(id,tabs,cur);return{ok:true}}
   return{ok:false,error:'needgas'}}
 /* Lần đầu đăng nhập: tìm bảng tính cũ của app hoặc tạo mới, gộp dữ liệu đang có trên máy */
@@ -570,8 +579,8 @@ function errText(m){m=String(m||'');
   if(m==='needgas')return 'Tính năng này cần kết nối nâng cao qua Apps Script.';
   if(m.startsWith('gapi:'))return 'Google báo lỗi: '+m.slice(5);
   return m}
-function setStatus(s,msg){const was=statusMsg;status=s;statusMsg=msg||'';setTimeout(()=>{if($('#sheet #sysc')){const sc=$('#sheetBody');const y=sc?sc.scrollTop:0;refreshSheet();const sc2=$('#sheetBody');if(sc2)sc2.scrollTop=y}else syncSceneUpdate()},0);if((statusMsg==='glogin')!==(was==='glogin')&&ui.tab==='home'&&cfg)setTimeout(render,0);const d=$('#sdot'),t=$('#stxt');if(d){d.className='dot '+s;t.textContent=stLabel()}const u=document.querySelector('.u08-dot');if(u)u.className='u08-dot '+s}
-const stLabel=()=>({local:'Trên máy',demo:'Xem thử',ok:'Đã lưu',pending:'Chờ đồng bộ',busy:'Đang đồng bộ',err:'Lỗi',off:'Ngoại tuyến'})[status]||'';
+function setStatus(s,msg){const was=statusMsg;status=s;statusMsg=msg||'';setTimeout(()=>{if($('#sheet #sysc')){const sc=$('#sheetBody');const y=sc?sc.scrollTop:0;refreshSheet();const sc2=$('#sheetBody');if(sc2)sc2.scrollTop=y}else syncSceneUpdate()},0);if(((statusMsg==='glogin')!==(was==='glogin')||(statusMsg==='gidle')!==(was==='gidle'))&&ui.tab==='home'&&cfg)setTimeout(render,0);const d=$('#sdot'),t=$('#stxt');if(d){d.className='dot '+s;t.textContent=stLabel()}const u=document.querySelector('.u08-dot');if(u)u.className='u08-dot '+s}
+const stLabel=()=>({idle:'Chạm để đồng bộ',local:'Trên máy',demo:'Xem thử',ok:'Đã lưu',pending:'Chờ đồng bộ',busy:'Đang đồng bộ',err:'Lỗi',off:'Ngoại tuyến'})[status]||'';
 function queueSync(){if(!cloud())return;if(Q.length)setStatus('pending');clearTimeout(syncTimer);syncTimer=setTimeout(sync,700)}
 /* dấu vân tay của từng dòng để biết máy khác có sửa cùng khoản hay không */
 const hRow=(t,r)=>{let h=5381;const str=(GCOLS[t]||Object.keys(r)).map(k=>{const v=r[k];return v&&typeof v==='object'?JSON.stringify(v):String(v??'')}).join('\u0001');for(let i=0;i<str.length;i++)h=(h*33^str.charCodeAt(i))>>>0;return h.toString(36)};
@@ -586,7 +595,8 @@ const ago=t=>{const d=(Date.now()-t)/1000;if(d<60)return 'vừa xong';if(d<3600)
 function syncAgo(){const t=LS.get('ct_lastsync',0);return(t?ago(t):'chưa đồng bộ')+(Q.length?' · '+Q.length+' chờ':'')}
 async function sync(full){
   if(!cloud()||syncing)return;
-  if(cfg.mode==='google'&&!gTok()){setStatus('err','glogin');return}
+  // v3.4: chưa có phiên Google trong lần mở app này thì chỉ báo nhẹ “chạm để đồng bộ”, hết phiên giữa chừng mới báo lỗi
+  if(cfg.mode==='google'&&!gTok()){if(SS.get('ct_gsess'))setStatus('err','glogin');else setStatus('idle','gidle');return}
   syncing=true;setStatus('busy');
   try{
     const known=t=>!srvTables||srvTables.includes(t);
@@ -594,14 +604,14 @@ async function sync(full){
     if(ops.length){
       // tải bản trên Sheets trước để biết máy khác có vừa sửa cùng khoản không
       const r0=await api({action:'load'});if(!r0.ok)throw new Error(r0.error);conflictCheck(normalize(r0.data||{}),ops);
-      const n=Q.length,r=await api({action:'sync',ops});if(!r.ok)throw new Error(r.error);
+      const n=Q.length,r=await api(cfg.mode==='google'?{action:'sync',ops,base:r0.data}:{action:'sync',ops});if(!r.ok)throw new Error(r.error);
       Q=Q.slice(0,n).filter(o=>!known(o.table)).concat(Q.slice(n));save();base=r0;pushed=ops}
     if(full!==false||base){const r=base||await api({action:'load'});if(!r.ok)throw new Error(r.error);LS.set('ct_srvver',r.version||'');
       const local=S,data=r.data||{};srvTables=Object.keys(data);LS.set('ct_srvtables',srvTables);
       S=normalize(data);for(const k of TABLES)if(!(k in data))S[k]=local[k];
       if(pushed){const mg=JSON.parse(JSON.stringify(data));for(const o of pushed){const t=mg[o.table];if(!t)continue;const id=String(o.row?o.row.id:o.id),k=t.findIndex(r=>String(r.id)===id);if(o.op==='delete'){if(k>=0)t.splice(k,1)}else if(k>=0)t[k]=o.row;else t.push(o.row)}LS.set('ct_snap',snapOf(normalize(mg)))}else LS.set('ct_snap',snapOf(S));
       if(pushed)pushed.forEach(o=>applyOp(S,o));
-      Q.forEach(o=>applyOp(S,o));seed();ensureRecurring();bankFix();save();render()}
+      Q.forEach(o=>applyOp(S,o));seed();ensureRecurring();bankFix();save();if(!document.body.classList.contains('gated'))render()}   // đang khoá PIN: vẫn đồng bộ, chỉ không vẽ lại
     LS.set('ct_lastsync',Date.now());
     const held=Q.filter(o=>!known(o.table));
     if(held.length){setStatus('err',OLDGS);}else setStatus(Q.length?'pending':'ok');
@@ -617,7 +627,8 @@ function syncSheet(){openSheet({title:'Đồng bộ',html:()=>{const cf=LS.get('
   ${Q.length?`<div class="qchips">${Q.slice(-4).reverse().map(o=>`<span>${esc(opDesc(o))}</span>`).join('')}${Q.length>4?`<span>+${Q.length-4}</span>`:''}</div>`:''}
   ${(status==='err'||status==='off')&&statusMsg&&statusMsg!=='glogin'?`<div class="help"><p>${esc(statusMsg)}</p></div>`:''}
   ${statusMsg==='glogin'?`<button class="btn gbtn" data-act="gRelogin">${GLOGO}Đăng nhập lại Google</button>`:''}
-  ${cloud()&&statusMsg!=='glogin'?`<button class="btn" data-act="syncNow" ${status==='busy'?'disabled':''}>Đồng bộ ngay</button>`:''}
+  ${statusMsg==='gidle'?`<button class="btn gbtn" data-act="gSync">${GLOGO}Đồng bộ với Google</button>`:''}
+  ${cloud()&&statusMsg!=='glogin'&&statusMsg!=='gidle'?`<button class="btn" data-act="syncNow" ${status==='busy'?'disabled':''}>Đồng bộ ngay</button>`:''}
   ${cf.length?`<div class="help warn"><b>Sửa trùng với máy khác</b>${cf.slice(-3).reverse().map(c=>`<p>${esc(c.d)} · ${ago(c.at)}</p>`).join('')}<p class="note" style="margin:4px 0 8px">App đã giữ bản của máy này.</p><button class="btn ghost" data-act="cfClear">Đã xem</button></div>`:''}
   ${!cloud()?`<button class="btn" data-act="setConn">Đăng nhập để lưu lên Google</button>`:''}`}})}
 addEventListener('online',()=>sync());
@@ -627,7 +638,7 @@ addEventListener('online',()=>sync());
 async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ct::'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'ct::'+s)h=(h*33^c.charCodeAt(0))>>>0;return 'd'+h}}
 let G={step:'',buf:'',first:'',err:''};
 let hiddenAt=0;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else{if(pin&&cfg&&cfg.mode!=='demo'&&hiddenAt&&Date.now()-hiddenAt>60000){lock();return}sync()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else{if(pin&&cfg&&cfg.mode!=='demo'&&hiddenAt&&Date.now()-hiddenAt>60000)lock();sync()}});   // v3.4: khoá PIN rồi vẫn đồng bộ ngầm
 function lock(){G={step:'unlock',buf:'',first:'',err:''};closeSheet();gate()}
 
 function pinPad(){const k=[1,2,3,4,5,6,7,8,9];return `<div class="pk">${k.map(n=>`<button data-act="pin" data-k="${n}">${n}</button>`).join('')}
@@ -674,7 +685,7 @@ function vHome(){
   const tb=budget(''),cb=S.budgets.filter(b=>b.categoryId&&b.amount>0).map(b=>({c:cat(b.categoryId),s:spent(m,b.categoryId),l:b.amount})).sort((a,b)=>b.s/b.l-a.s/a.l);
   const over=[...(tb&&spent(m)>=tb?['tổng tháng']:[]),...cb.filter(x=>x.s>=x.l).map(x=>x.c.name)];
   const recent=list.slice().sort(byTime).slice(0,5),W=wals(),tot=W.reduce((s,w)=>s+balance(w),0);
-  const SEC={alerts:()=>(statusMsg==='glogin'?`<div class="banner" data-act="gRelogin">${ico('🔑')}Phiên đăng nhập Google đã hết. Chạm để đăng nhập lại, dữ liệu chờ vẫn được giữ.</div>`:'')+(missingTables().length?`<div class="banner" data-act="stat">${ico('⚠️')}Code.gs trên Apps Script là bản cũ. Hũ, nợ, chia bill mới chỉ lưu trên máy này. Chạm để xem cách sửa.</div>`:'')+wrapBanner()+`${over.length?`<div class="banner">${ico('⚠️')}Vượt ngân sách: ${esc(over.join(', '))}</div>`:''}${dueBanner()}`,hero:()=>`<div class="hero pop">${heroDeco()}<small>Đã chi · ${monLabel(m)}</small><div class="big num" id="bigN" data-v="${e}">${fmt(e)}</div>
+  const SEC={alerts:()=>(statusMsg==='gidle'&&Q.length?`<div class="banner soft" data-act="gSync">${ico('☁️')}${Q.length} thay đổi chưa lên Google. Chạm để đồng bộ.</div>`:'')+(statusMsg==='glogin'?`<div class="banner" data-act="gRelogin">${ico('🔑')}Phiên đăng nhập Google đã hết. Chạm để đăng nhập lại, dữ liệu chờ vẫn được giữ.</div>`:'')+(missingTables().length?`<div class="banner" data-act="stat">${ico('⚠️')}Code.gs trên Apps Script là bản cũ. Hũ, nợ, chia bill mới chỉ lưu trên máy này. Chạm để xem cách sửa.</div>`:'')+wrapBanner()+`${over.length?`<div class="banner">${ico('⚠️')}Vượt ngân sách: ${esc(over.join(', '))}</div>`:''}${dueBanner()}`,hero:()=>`<div class="hero pop">${heroDeco()}<small>Đã chi · ${monLabel(m)}</small><div class="big num" id="bigN" data-v="${e}">${fmt(e)}</div>
     <div class="hrow"><div><span>Thu nhập</span><b class="num">${fmt(i)}</b></div><div><span>Còn dư</span><b class="num">${fmt(i-e)}</b></div></div>
     ${cmp}<span class="chip" style="margin-left:4px">TB ${fmtS(e/days)}/ngày</span>${e>0&&UNITS.length?`<span class="chip" style="margin-left:4px">${conv(e,1)}</span>`:''}</div>`,forecast:fcCard,goals:goalsCard,streak:streakMini,budget:()=>`<div class="card"><div class="ct">Ngân sách <a href="#" data-act="budget">Chỉnh</a></div>
     ${tb||cb.length?(tb?bar(ico('💗')+'Tổng tháng',spent(m),tb):'')+cb.slice(0,4).map(x=>bar(catIco(x.c,1)+esc(x.c.name),x.s,x.l)).join(''):`<p class="note" style="margin:0">Chưa đặt ngân sách. Đặt hạn mức để app nhắc khi sắp tiêu quá tay.</p><button class="btn ghost" data-act="budget">Đặt ngân sách</button>`}</div>`,wallets:()=>`<div class="card"><div class="ct">Ví của tui <span class="num" style="font-size:15px">${fmt(tot)}</span></div>
@@ -726,7 +737,7 @@ function vSet(){
   const st=cloud()?(status==='ok'?'Đã đồng bộ':stLabel()):'Chỉ trên máy';
   const r=(act,ic,t,em,cl='')=>`<button class="row ${cl}" data-act="${act}"><i class="ri li">${liSvg(act)}</i><span>${t}</span><em>${em||''}</em></button>`;
   return `<div class="grp"><h3>Chung</h3>${u48Html()}${u47Html()}${r('noicoTg','🔣','Hiện icon trước chữ',noico?'Tắt':'Bật')}${r('cuteTg','🧸','Icon danh mục',cuteIco?'Dễ thương':'Emoji')}${r('soundOpen','','Âm thanh',sndOn?'Bật · '+Math.round(sndVol*100)+'%':'Tắt')}${r('kwfxTg','✨','Hiệu ứng icon danh mục',kwFx?'Bật':'Tắt')}${r('profile','🙂','Hồ sơ',esc(PROF.name||''))}${r('palette','🖌️','Bảng màu app',PAL?'Tuỳ chỉnh':'Mặc định')}</div><div class="grp"><h3>Quản lý</h3>${r('setCats','🏷️','Danh mục',S.categories.length)}${r('setWals','👛','Ví & tài khoản',S.wallets.length)}${r('budget','🎯','Ngân sách',budget('')?fmtS(budget('')):'')}${r('setRec','🔁','Khoản định kỳ',S.recurring.length)}${r('layout','🧩','Tuỳ chỉnh giao diện','Ẩn/hiện, sắp xếp')}${r('units','🍜','Đơn vị quy đổi',UNITS.map(u=>u.e).join(' '))}${r('bunny','🐰','Trò chuyện với Bông','')}${r('remind','📧','Nhắc ghi chép qua email','')}${r('bankOpen','🏦','Tự ghi từ ngân hàng',(S.transactions.some(t=>String(t.src||'').startsWith('bank'))?'Đang chạy':'Chưa cài'))}${r('wardrobe','👗','Tủ đồ của Bông','')}${r('themeOpen','🎨','Giao diện theo mùa',SEASONS[season()][1]+(themePref==='auto'?' · tự động':''))}${r('chatClear','🐰','Xoá lịch sử chat với Bông',chat.length?chat.length+' tin':'')}</div>
-  <div class="grp"><h3>Dữ liệu</h3>${r('setConn','☁️',cfg.mode==='google'?'Tài khoản Google':'Google Sheets',st)}${cloud()?r('stat','🔄','Đồng bộ',syncAgo()):''}${r('csv','📄','Xuất CSV','')}</div>
+  <div class="grp"><h3>Dữ liệu</h3>${r('setConn','☁️',cfg.mode==='google'?'Tài khoản Google':'Google Sheets',st)}${cloud()?r('stat','🔄','Đồng bộ',syncAgo()):''}${r('backup','💾','Sao lưu & phục hồi',LS.get('ct_lastbk',0)?ago(LS.get('ct_lastbk',0)):'Chưa sao lưu')}${r('csv','📄','Xuất CSV','')}</div>
   <div class="grp"><h3>Bảo mật</h3>${cfg.mode==='demo'?'':r('setPin','🔑',pin?'Đổi mã PIN':'Tạo mã PIN','')+(pin?r('lockNow','🔒','Khoá ngay',''):'')}
   ${cfg.mode==='demo'?r('exitDemo','🚪','Thoát xem thử, bắt đầu dùng thật','','danger'):r('reset','🗑️','Đặt lại app trên máy này','','danger')}${r('whatsNew','🆕','Phiên bản','v'+APPV.v+' · '+APPV.name)}</div>
   <p class="note" style="text-align:center">Sổ chi tiêu · ${S.transactions.length} giao dịch</p>`
@@ -854,7 +865,7 @@ function csvSheet(){openSheet({title:'Xuất CSV',html:()=>`<p class="note">${S.
 
 /* --- v3.3: xoá dữ liệu trên Google --- */
 function gWipeSheet(){openSheet({title:'Xoá dữ liệu trên Google',html:()=>`<div class="wipe">${ico('🗑️')}<p>App sẽ <b>xoá vĩnh viễn</b> bảng tính “Sổ chi tiêu” trong Google Drive của <b>${esc(cfg.email||'cậu')}</b>, rồi gỡ quyền của app khỏi tài khoản Google.</p>
-  <p class="note">Không lấy lại được. Muốn giữ một bản thì xuất CSV hoặc mở bảng tính tải về trước.</p></div>
+  <p class="note">Không lấy lại được. Muốn giữ một bản thì sao lưu trước.</p><button class="btn ghost" data-act="backup">💾 Sao lưu trước</button></div>
   <label class="chk"><input type="checkbox" id="wLocal"> Xoá luôn dữ liệu trên máy này</label>
   <div class="err" id="wErr"></div>
   <button class="btn" style="background:#e5484d" data-act="gWipeGo" id="wGo">Xoá vĩnh viễn</button><button class="btn ghost" data-act="back">Thôi</button>`})}
@@ -897,18 +908,24 @@ const INC=[['i0',/lương/],['i1',/thưởng|lì xì|li xi/],['i2',/được cho
 function guessCat(text,type){const s=String(text||'').toLowerCase();
   const pool=type==='income'?INC:KW;for(const[id,re]of pool)if(re.test(s)&&S.categories.some(c=>c.id===id))return id;
   const byName=cats(type).find(c=>s.includes(c.name.toLowerCase().split('/')[0]));return byName?byName.id:''}
+/* v3.4: tách ngày ra trước rồi mới tìm số tiền; ưu tiên số có đơn vị (45k, 1,5tr); bỏ qua số lượng (2 ly, 3 người) */
+const okYMD=(y,m,d)=>{const t=new Date(y,m-1,d);return t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d};
+const QTY=/^\s*(ly|cốc|cái|chiếc|tô|bát|phần|suất|người|chai|lon|hộp|gói|kg|g|quả|trái|vé|đôi|bộ|lần|tháng|tuần|giờ|h|phút|món|đứa|con|cây|cuốn|quyển|lít|hũ)(?![a-zà-ỹ])/i;
 function parseQuick(str){
-  let s=' '+String(str||'')+' ',low=s.toLowerCase(),amount=0,tok='';
-  const re=/(\d[\d.,]*)\s*(nghìn|ngàn|triệu|củ|tr|k|m)?(?![a-zà-ỹ])/gi;let m;
+  let s=' '+String(str||'')+' ';
+  let date=today();const off=k=>ymd(new Date(Date.now()-k*864e5)),low0=s.toLowerCase();
+  if(/hôm kia/.test(low0))date=off(2);else if(/hôm qua/.test(low0))date=off(1);
+  const dm=s.match(/(?:ngày\s*)?(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{2,4}))?(?![\d.,]*\s*(?:k|tr|triệu|nghìn|ngàn|củ)(?![a-zà-ỹ]))(?!\d)/i);
+  if(dm){let y=dm[3]?+dm[3]:new Date().getFullYear();if(y<100)y+=2000;const mo=+dm[2],d=+dm[1];if(okYMD(y,mo,d))date=`${y}-${pad(mo)}-${pad(d)}`;s=s.replace(dm[0],' ')}
+  const low=s.toLowerCase();let amount=0,tok='';const cand=[];
+  const re=/(\d[\d.,]*)\s*(nghìn|ngàn|triệu|củ|tr|k|m)?(?![a-zà-ỹ\d])/gi;let m;
   while((m=re.exec(s))){const u=(m[2]||'').toLowerCase();let v;
-    if(u){v=parseFloat(m[1].replace(/\./g,'').replace(',','.'));v*= /^(k|nghìn|ngàn)$/.test(u)?1e3:1e6}
-    else{v=Number(m[1].replace(/[.,]/g,''));if(v>0&&v<1000)v*=1e3}
-    if(v>0){amount=Math.round(v);tok=m[0]}}
-  let date=today();const off=k=>ymd(new Date(Date.now()-k*864e5));
-  if(/hôm kia/.test(low))date=off(2);else if(/hôm qua/.test(low))date=off(1);
-  const dm=low.match(/(?:ngày\s*)?(\d{1,2})\/(\d{1,2})(?!\d)/);if(dm){const y=new Date().getFullYear(),d=`${y}-${pad(+dm[2])}-${pad(+dm[1])}`;if(!isNaN(new Date(d)))date=d}
+    if(u){v=moneyNum(m[1]);v*= /^(k|nghìn|ngàn)$/.test(u)?1e3:1e6}
+    else{if(QTY.test(s.slice(m.index+m[0].length)))continue;v=Number(m[1].replace(/[.,]/g,''));if(v>0&&v<1000)v*=1e3}
+    if(v>0)cand.push({v:Math.round(v),t:m[0],u:!!u})}
+  const pick=cand.find(c=>c.u)||cand.sort((a,b)=>b.v-a.v)[0];if(pick){amount=pick.v;tok=pick.t}
   const type=INC.some(([,r])=>r.test(low))?'income':'expense';
-  let note=s.replace(tok,' ').replace(/hôm kia|hôm qua|hôm nay|(?:ngày\s*)?\d{1,2}\/\d{1,2}/gi,' ').replace(/\s+/g,' ').trim();
+  let note=s.replace(tok,' ').replace(/hôm kia|hôm qua|hôm nay|ngày\s*$/gi,' ').replace(/\s+/g,' ').trim();
   note=note.charAt(0).toUpperCase()+note.slice(1);
   return{amount,type,date,note,categoryId:guessCat(low,type)}}
 function matchCat(name,type){type=type==='income'?'income':'expense';const l=cats(type),n=String(name||'').toLowerCase().trim();
@@ -1124,7 +1141,9 @@ function payersOf(b){if(b.payers&&typeof b.payers==='object'&&Object.keys(b.paye
 function mainPayer(P){return Object.entries(P||{}).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]||''}
 function payerText(b){const P=payersOf(b),ks=Object.keys(P),nm=n=>n===ME?'Cậu':n;return ks.length>1?ks.map(n=>nm(n)+' '+fmtS(P[n])).join(' + ')+' đã trả':nm(ks[0])+' đã trả'}
 function billOwes(b){const P=payersOf(b),sh=b.shares||{},cr=[],db=[];new Set([...Object.keys(P),...Object.keys(sh)]).forEach(n=>{const v=Math.round((P[n]||0)-(sh[n]||0));if(v>0)cr.push([n,v]);else if(v<0)db.push([n,-v])});
-  const out=[];let i=0;for(const[d,amt]of db){let need=amt;while(need>0&&i<cr.length){const t=Math.min(need,cr[i][1]);out.push({from:d,to:cr[i][0],amount:t,paid:(b.paid||[]).includes(d)});need-=t;cr[i][1]-=t;if(cr[i][1]<=0)i++}}return out}
+  const out=[];let i=0;for(const[d,amt]of db){let need=amt;while(need>0&&i<cr.length){const t=Math.min(need,cr[i][1]);out.push({from:d,to:cr[i][0],amount:t,paid:isPaid(b,d,cr[i][0])});need-=t;cr[i][1]-=t;if(cr[i][1]<=0)i++}}return out}
+/* v3.4: “đã trả” lưu theo từng cặp người nợ → người nhận (“Nam→Linh”). Mục cũ chỉ có tên vẫn hiểu là người đó đã trả hết. */
+const PAIRK=(f,t)=>f+'→'+t,isPaid=(b,f,t)=>{const p=b.paid||[];return p.includes(PAIRK(f,t))||p.includes(f)};
 function meBal(gid){const m={};S.bills.filter(b=>!gid||b.groupId===gid).forEach(b=>billOwes(b).forEach(o=>{if(o.paid)return;if(o.to===ME)m[o.from]=(m[o.from]||0)+o.amount;else if(o.from===ME)m[o.to]=(m[o.to]||0)-o.amount}));return m}
 function vSplit(){const all=meBal(),inn=Object.values(all).filter(v=>v>0).reduce((s,v)=>s+v,0),out=-Object.values(all).filter(v=>v<0).reduce((s,v)=>s+v,0);
   const G=S.groups.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
@@ -1178,12 +1197,12 @@ function saveBill(x){
   const id=x.id||uid(),txId=x.mine&&x.shares[ME]>0?(x.txId||'bill_'+id):'';
   if(x.txId&&!txId)drop('transactions',x.txId);
   if(txId){const old=S.transactions.find(t=>t.id===txId);put('transactions',{id:txId,date:x.date,type:'expense',amount:x.shares[ME],categoryId:x.catId||guessCat(x.title)||'c0',walletId:old?old.walletId:(wals()[0]||{}).id||'',note:x.title+' (chia bill)',recurringId:'',receipt:old?old.receipt||'':'',createdAt:old?old.createdAt:Date.now()})}
-  const paid=(x.paid||[]).filter(n=>x.shares[n]>0);
+  const paid=(x.paid||[]).filter(n=>x.shares[String(n).split('→')[0]]>0);
   const P={};for(const[n,v]of Object.entries(x.payers&&Object.keys(x.payers).length?x.payers:{[x.payer]:x.total}))if(v>0)P[n]=Math.round(v);const pk=Object.keys(P);
   put('bills',{id,groupId:x.groupId,title:x.title,date:x.date,total:x.total,payer:pk.length>1?JSON.stringify(P):(pk[0]||x.payer),payers:P,shares:x.shares,paid,txId,createdAt:x.createdAt||Date.now()});return id}
 function billView(id){openSheet({title:'Hoá đơn',html:()=>{const b=S.bills.find(x=>x.id===id);if(!b)return empty('Hoá đơn đã bị xoá.');
   return `<div class="dhead"><div style="font-size:40px">🧾</div><h3>${esc(b.title)}</h3><p>${fmtD(b.date)} · ${esc(payerText(b))}</p><div class="amtd num">${fmt(b.total)}</div></div>
-  ${Object.entries(b.shares).filter(([,a])=>a>0).map(([n,a])=>`<div class="shr">${avatar(n,32)}<div class="tm"><b>${esc(n===ME?'Tôi (cậu)':n)}</b><span class="num">Phần ${fmt(a)}${payersOf(b)[n]?` · đã trả ${fmt(payersOf(b)[n])}`:''}</span>${(()=>{const os=billOwes(b).filter(o=>o.from===n);return os.length?`<span class="owe">→ ${os.map(o=>`trả ${esc(o.to===ME?'cậu':o.to)} ${fmt(o.amount)}`).join(', ')}</span>`:''})()}</div>${!billOwes(b).some(o=>o.from===n)?`<span class="pill">${payersOf(b)[n]?'Người trả':'Xong'}</span>`:`<button class="paid ${(b.paid||[]).includes(n)?'on':''}" data-act="bPaid" data-id="${esc(id)}" data-n="${esc(n)}">${(b.paid||[]).includes(n)?'✓ Đã trả':'Chưa trả'}</button>`}</div>`).join('')}
+  ${Object.entries(b.shares).filter(([,a])=>a>0).map(([n,a])=>`<div class="shr">${avatar(n,32)}<div class="tm"><b>${esc(n===ME?'Tôi (cậu)':n)}</b><span class="num">Phần ${fmt(a)}${payersOf(b)[n]?` · đã trả ${fmt(payersOf(b)[n])}`:''}</span>${(()=>{const os=billOwes(b).filter(o=>o.from===n);return os.length?`<span class="owe">→ ${os.map(o=>`trả ${esc(o.to===ME?'cậu':o.to)} ${fmt(o.amount)}`).join(', ')}</span>`:''})()}</div>${!billOwes(b).some(o=>o.from===n)?`<span class="pill">${payersOf(b)[n]?'Người trả':'Xong'}</span>`:`<span class="paids">${(()=>{const os=billOwes(b).filter(o=>o.from===n),many=os.length>1;return os.map(o=>`<button class="paid ${o.paid?'on':''}" data-act="bPaid" data-id="${esc(id)}" data-f="${esc(o.from)}" data-t="${esc(o.to)}">${o.paid?'✓ Đã trả':'Chưa trả'}${many?' '+esc(o.to===ME?'cậu':o.to):''}</button>`).join('')})()}</span>`}</div>`).join('')}
   ${b.txId?'<p class="note">Phần của cậu đã được ghi vào chi tiêu.</p>':''}
   <div class="two"><button class="btn ghost" data-act="billEdit" data-g="${esc(b.groupId)}" data-id="${esc(id)}">Sửa</button><button class="btn ghost" style="color:#e2456f" data-act="billDel" data-id="${esc(id)}">Xoá</button></div>`}})}
 
@@ -1333,10 +1352,12 @@ function goalEdit(g){const x=g?{...g}:{id:null,name:'',emoji:'🌸',target:0,dea
   <div class="two"><div><label class="f">Số tiền mục tiêu</label><input class="inp num" id="goT" inputmode="decimal" value="${x.target?Math.round(x.target).toLocaleString('vi-VN'):''}" placeholder="VD: 5tr"></div><div><label class="f">Hạn (tuỳ chọn)</label><input class="inp" type="date" id="goD" value="${x.deadline||''}"></div></div>
   <div style="display:flex;justify-content:center;margin-top:14px"><button type="button" class="u41-add" data-act="goSave"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>Lưu hũ</span><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Đã lưu</span></button></div>`,
   bind:u41Bind,sync:()=>{x.emoji=$('#goE').value.trim()||'🫙';x.name=$('#goN').value.trim();x.target=parseMoney($('#goT').value);x.deadline=$('#goD').value}})}
+/* v3.4: bỏ tiền vào hũ mặc định trừ từ ví dùng lần trước (hoặc ví đầu tiên) để tổng tài sản không tăng ảo */
+const saveWal=()=>{const id=LS.get('ct_savewal',null);if(id==='')return '';const w=wals();return (w.find(x=>x.id===id)||w[0]||{id:''}).id};
 function saveAddSheet(id,withdraw){const g=S.goals.find(x=>x.id===id);if(!g)return;
   openSheet({title:(withdraw?'Rút từ hũ ':'Bỏ vào hũ ')+g.name,html:()=>`<label class="f">Số tiền</label><input class="inp num" id="svA" inputmode="decimal" placeholder="VD: 100k">
   <label class="f">Ghi chú</label><input class="inp" id="svN" maxlength="60" placeholder="${withdraw?'VD: rút mua vé':'VD: tiết kiệm tuần này'}">
-  <label class="f">${withdraw?'Trả lại vào ví':'Lấy từ ví'}</label><select class="inp" id="svW"><option value="">Không tính vào ví</option>${wals().map(w=>`<option value="${esc(w.id)}">${esc(w.emoji+' '+w.name)}</option>`).join('')}</select>
+  <label class="f">${withdraw?'Trả lại vào ví':'Lấy từ ví'}</label><select class="inp" id="svW"><option value="">Không tính vào ví (tiền ngoài)</option>${wals().map(w=>`<option value="${esc(w.id)}"${w.id===saveWal()?' selected':''}>${esc(w.emoji+' '+w.name)}</option>`).join('')}</select>
   <button class="btn" data-act="svSave" data-id="${esc(id)}" data-w="${withdraw?1:''}">${withdraw?'Rút ra':'Bỏ vào hũ'}</button>`})}
 function addSave(g,amount,note,walletId){const before=goalInfo(g).done;put('saves',{id:uid(),goalId:g.id,amount:Math.round(amount),date:today(),note:note||'',walletId:walletId||'',createdAt:Date.now()});
   if(!before&&goalInfo(g).done){setTimeout(()=>{confetti();toast('🎉 Hũ "'+g.name+'" đã đủ tiền')},350);return true}return false}
@@ -1616,18 +1637,34 @@ const GUIDE=[
  ['Ghi một khoản chi hoặc thu',`<ol><li>Bấm nút <b>+</b> ở giữa thanh dưới.</li><li>Chọn <b>Chi tiêu</b> hoặc <b>Thu nhập</b>, chọn danh mục, gõ số tiền bằng bàn phím số (phím <b>000</b> để gõ nhanh hàng nghìn).</li><li>Chọn ví, đổi ngày hoặc thêm ghi chú nếu cần, rồi bấm <b>Lưu</b>.</li></ol><p>Nhanh hơn: gõ vào ô trên cùng kiểu “trà sữa 45k hôm qua” hoặc “lương 12tr”. Dòng xem trước bên dưới cho biết app hiểu thế nào trước khi lưu.</p>`],
  ['Sửa hoặc xoá giao dịch',`<p>Vào tab <b>Lịch sử</b>, chạm vào một giao dịch để sửa. Vuốt sang trái để hiện nút sửa và xoá. App luôn hỏi lại trước khi xoá.</p>`],
  ['Tìm lại giao dịch cũ',`<p>Ở tab Lịch sử, gõ vào ô tìm (ghi chú, danh mục, ví hoặc số tiền, có dấu hay không dấu đều được). Chọn phạm vi: tháng đang xem, 3 tháng, năm nay, tất cả hoặc tự chọn từ ngày đến ngày. Có thể lọc thêm theo Chi/Thu, danh mục và ví.</p>`],
- ['Ví và số dư',`<p>Trang chủ có mục <b>Ví của tui</b> với số dư từng ví. Chạm <b>+</b> cạnh ví để nạp nhanh. Thêm, đổi tên hay chỉnh số dư ban đầu ở Cài đặt › Ví & tài khoản.</p>`],
+ ['Ví và số dư',`<p>Trang chủ có mục <b>Ví của tui</b> với số dư từng ví. Chạm vào một ví để <b>nạp thêm, rút bớt, chuyển sang ví khác</b> hoặc <b>chỉnh số dư</b> cho khớp với tiền thật. Mỗi lần như vậy được ghi vào <b>Lịch sử ví</b> ngay bên dưới, chạm × để xoá nếu ghi nhầm.</p><p>Nạp, rút, chuyển ví không tính vào thu chi. Muốn tính là thu nhập hay chi tiêu thì bật công tắc tương ứng. Thêm ví, đổi tên hay số dư ban đầu ở Cài đặt › Ví & tài khoản.</p>`],
  ['Ngân sách',`<p>Cài đặt › Ngân sách: đặt mức chi cho cả tháng hoặc từng danh mục (gõ “800k”, “5tr” đều được). Trang chủ hiện thanh tiến độ, chuyển màu khi sắp hết và báo rõ số tiền đã vượt.</p><p>Thẻ <b>Dự báo cuối tháng</b> ước tính cả tháng sẽ chi bao nhiêu. Mấy ngày đầu tháng app dựa thêm vào các tháng trước, còn khoản lớn một lần như tiền nhà chỉ tính một lần.</p>`],
  ['Thống kê và Wrapped',`<p>Tab <b>Thống kê</b>: biểu đồ cột theo tuần/tháng/năm, biểu đồ tròn theo danh mục (chạm từng phần để xem), so với tháng trước, giờ hay tiêu tiền, tổng tài sản và lịch chi tiêu.</p><p><b>Wrapped</b> tổng kết một tháng thành các trang ngắn, lưu được thành ảnh. Tháng mới sẽ có banner Wrapped tháng trước trên trang chủ, còn trong Thống kê có thể chọn xem Wrapped của bất kỳ tháng nào.</p>`],
  ['Tiện ích',`<ul><li><b>Sổ nợ</b>: ghi ai nợ cậu, cậu nợ ai, hạn trả, tiền lãi và từng lần trả.</li><li><b>Chia bill</b>: tạo nhóm, nhập hoá đơn, chia đều hoặc theo người, một hay nhiều người trả. App tự tính ai phải trả ai bao nhiêu.</li><li><b>Hũ tiết kiệm</b>: đặt mục tiêu, bỏ tiền vào, xem còn bao lâu nữa.</li><li><b>Thử thách</b>: “7 ngày không trà sữa”, “52 tuần tiết kiệm”, chuỗi ngày ghi chép và huy hiệu.</li></ul>`],
  ['Chuỗi lửa',`<p>Mỗi ngày có ghi ít nhất một khoản thì lửa cháy thêm một ngày. Lửa đổi màu theo mốc: cam (1 ngày), hồng (30), tím (100), xanh (200), ngọc (300), vàng (365), cầu vồng (500). Bỏ một ngày là chuỗi về 0.</p>`],
  ['Trợ lý Bông',`<p>Chạm Bông ở góc màn hình để hỏi “tháng này tiêu bao nhiêu cho ăn uống” hay nhờ ghi “hôm qua đổ xăng 70k”. Bông soạn sẵn, cậu xem lại rồi bấm Lưu. Nhấn giữ Bông để kéo sang chỗ khác nếu bị che.</p><p>Bông trả lời thông minh hơn khi kết nối qua Apps Script và có khoá Gemini.</p>`],
  ['Tự ghi từ ngân hàng',`<p>Cần kết nối qua Apps Script. Vào Cài đặt › Tự ghi từ ngân hàng và làm theo hướng dẫn cho Android (MacroDroid) hoặc iPhone (Phím tắt). Mỗi khi app ngân hàng báo biến động số dư, khoản đó tự vào sổ với nhãn 🏦, tự thêm dấu tiếng Việt và đoán danh mục.</p>`],
- ['Đồng bộ và dùng nhiều máy',`<p>Chấm màu cạnh chữ trạng thái: <b>xanh</b> là đã lưu lên Google Sheets, <b>vàng</b> là đang chờ gửi, <b>đỏ</b> là có lỗi. Chạm vào để xem lần đồng bộ gần nhất, số thay đổi đang chờ và cách xử lý.</p><p>Mất mạng vẫn ghi bình thường, có mạng lại app tự gửi lên. Nếu hai máy cùng sửa một khoản, app giữ bản gửi sau và báo trong màn Tình trạng đồng bộ.</p>`],
+ ['Đồng bộ và dùng nhiều máy',`<p>Chấm màu cạnh chữ trạng thái: <b>xanh</b> là đã lưu lên Google Sheets, <b>vàng</b> là đang chờ gửi, <b>đỏ</b> là có lỗi, <b>xám</b> là chưa kết nối Google trong lần mở app này. Chạm vào để xem lần đồng bộ gần nhất, số thay đổi đang chờ và cách xử lý.</p><p>Khi dùng đăng nhập Google, mở app là thấy ngay dữ liệu trên máy. Chạm <b>Đồng bộ</b> để lấy bản mới nhất. Nếu còn thay đổi chưa gửi, app tự chuyển qua Google 1–2 giây để gửi lên.</p><p>Mất mạng vẫn ghi bình thường, có mạng lại app tự gửi lên. Nếu hai máy cùng sửa một khoản, app giữ bản gửi sau và báo trong màn Tình trạng đồng bộ.</p>`],
  ['Tuỳ chỉnh giao diện',`<p>Nhấn giữ một khối ở trang chủ hoặc Thống kê để kéo đổi chỗ hay ẩn đi. Menu tài khoản có Bảng màu (12 bảng có sẵn, tự chọn từng màu hoặc chọn 1 màu để app phối), chế độ tối, giao diện theo mùa, tiếng Anh, icon danh mục dễ thương hoặc emoji.</p>`],
- ['Bảo mật và sao lưu',`<p>Cài đặt › Bảo mật để đổi PIN hoặc khoá ngay. App tự khoá khi rời đi quá 1 phút. Cài đặt › Xuất CSV để tải toàn bộ giao dịch về máy.</p><p>Quên PIN: xoá dữ liệu trang của app trong cài đặt trình duyệt, mở lại app và đăng nhập Google (hoặc kết nối lại Apps Script). Dữ liệu trên Google Sheets vẫn còn nguyên.</p>`],
+ ['Bảo mật và sao lưu',`<p>Cài đặt › Bảo mật để đổi PIN hoặc khoá ngay. App tự khoá khi rời đi quá 1 phút, vẫn đồng bộ ngầm khi đang khoá.</p><p>Cài đặt › <b>Sao lưu & phục hồi</b>: tải một file chứa toàn bộ dữ liệu (giao dịch, ví, hũ, nợ, chia bill, ngân sách, cài đặt giao diện). Đổi máy hay lỡ xoá thì chọn file đó để phục hồi. Nên sao lưu định kỳ nếu chỉ lưu trên máy. Xuất CSV chỉ chứa giao dịch, dùng để mở bằng Excel.</p><p>Quên PIN: xoá dữ liệu trang của app trong cài đặt trình duyệt, mở lại app và đăng nhập Google (hoặc kết nối lại Apps Script). Dữ liệu trên Google Sheets vẫn còn nguyên.</p>`],
  ['Xoá dữ liệu',`<p>Cài đặt › Tài khoản Google › <b>Xoá dữ liệu trên Google</b>: app xoá vĩnh viễn bảng tính “Sổ chi tiêu” trong Drive và gỡ quyền của app. Có thể chọn xoá luôn dữ liệu trên máy.</p><p>Chỉ muốn xoá trên máy này: Cài đặt › Đặt lại app trên máy này.</p><p>Đăng xuất cũng gỡ quyền Google, nhưng giữ nguyên bảng tính và dữ liệu trên máy.</p>`]];
-function helpSheet(){openSheet({title:'Trợ giúp',html:()=>`<div class="guide"><p class="note" style="margin-top:0">Chạm vào từng mục để xem cách dùng.</p>${GUIDE.map(([t,h],i)=>`<details${i===0?' open':''}><summary>${t}</summary>${h}</details>`).join('')}${GAS?'':'<p class="legal"><a href="privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a> · <a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a> · <a href="xoa-du-lieu.html" target="_blank" rel="noopener">Xoá dữ liệu</a></p>'}</div>`})}
+const GUIDE_EN=[
+ ['Getting started',`<p>The first time you open the app you have 3 choices:</p><ul><li><b>Sign in with Google</b>: the app creates a “Sổ chi tiêu” spreadsheet in your Drive and keeps everything there. Switch phones or open it on a computer, sign in with the same account and your data is back.</li><li><b>Connect via Apps Script</b>: for people who install Code.gs themselves to get Bông (Gemini), receipt photos, email reminders and bank auto-logging.</li><li><b>This device only</b>: no account needed, but deleting the app or changing phones loses your data.</li></ul><p>Then create a 4–6 digit PIN to lock the app.</p>`],
+ ['Add an expense or income',`<ol><li>Tap the <b>+</b> button in the middle of the bottom bar.</li><li>Choose <b>Expense</b> or <b>Income</b>, pick a category and type the amount on the keypad (the <b>000</b> key adds thousands quickly).</li><li>Pick a wallet, change the date or add a note if needed, then tap <b>Save</b>.</li></ol><p>Faster: type in the top box, e.g. “milk tea 45k yesterday” or “salary 12tr”. The preview line shows how the app reads it before you save.</p>`],
+ ['Edit or delete a transaction',`<p>Open the <b>History</b> tab and tap a transaction to edit it. Swipe left to show edit and delete. The app always asks before deleting.</p>`],
+ ['Find old transactions',`<p>In History, type in the search box (note, category, wallet or amount, with or without Vietnamese accents). Choose a range: this month, 3 months, this year, all time or a custom date range. You can also filter by expense/income, category and wallet.</p>`],
+ ['Wallets and balances',`<p>Home shows <b>My wallets</b> with each balance. Tap a wallet to <b>top up, withdraw, move money to another wallet</b> or <b>fix the balance</b> to match your real cash. Each of these goes into the <b>Wallet history</b> below it; tap × to remove a mistake.</p><p>Top-ups, withdrawals and moves don’t count as income or spending unless you turn on the matching switch. Add wallets or change names and starting balances in Settings › Wallets.</p>`],
+ ['Budgets',`<p>Settings › Budget: set a limit for the whole month or per category (“800k” or “5tr” both work). Home shows a progress bar that changes colour as you get close and says exactly how much you went over.</p><p>The <b>end-of-month forecast</b> card estimates your total for the month. Early in the month it also looks at previous months, and one-off big items like rent are only counted once.</p>`],
+ ['Stats and Wrapped',`<p>The <b>Stats</b> tab: bar chart by week/month/year, category donut (tap a slice), comparison with last month, when you tend to spend, net worth and a spending calendar.</p><p><b>Wrapped</b> sums up a month in short story pages you can save as an image. A new month shows a last-month Wrapped banner on Home, and in Stats you can open the Wrapped of any month.</p>`],
+ ['Tools',`<ul><li><b>Debts</b>: who owes you, who you owe, due dates, interest and each repayment.</li><li><b>Split bills</b>: create a group, enter bills, split evenly or by person, with one or several payers. The app works out who pays whom.</li><li><b>Savings jars</b>: set a goal, add money, see how long is left.</li><li><b>Challenges</b>: “7 days without milk tea”, “52-week savings”, logging streaks and badges.</li></ul>`],
+ ['Streak flame',`<p>Log at least one entry a day and the flame grows by one day. It changes colour at milestones: orange (1 day), pink (30), purple (100), blue (200), teal (300), gold (365), rainbow (500). Miss a day and it resets to 0.</p>`],
+ ['Bông assistant',`<p>Tap Bông in the corner to ask “how much did I spend on food this month” or to log “filled up petrol 70k yesterday”. Bông drafts it, you check and tap Save. Press and hold Bông to drag it out of the way.</p><p>Bông gives smarter answers when connected via Apps Script with a Gemini key.</p>`],
+ ['Bank auto-logging',`<p>Needs an Apps Script connection. Go to Settings › Bank auto-logging and follow the steps for Android (MacroDroid) or iPhone (Shortcuts). Whenever your bank app sends a balance notification, the entry is logged with a 🏦 tag, Vietnamese accents are added and a category is guessed.</p>`],
+ ['Sync and multiple devices',`<p>The dot next to the status: <b>green</b> saved to Google Sheets, <b>yellow</b> waiting to send, <b>red</b> error, <b>grey</b> not connected to Google yet this session. Tap it to see the last sync, pending changes and how to fix problems.</p><p>With Google sign-in, the app opens straight to the data on this device. Tap <b>Sync</b> to get the latest copy. If there are unsent changes, the app hops to Google for a second or two to send them.</p><p>Offline you can keep logging; the app sends everything when you’re back online. If two devices edit the same entry, the later one wins and the Sync screen tells you.</p>`],
+ ['Customise the look',`<p>Press and hold a block on Home or Stats to move or hide it. The account menu has Colour palettes (12 presets, pick each colour or let the app match one colour), dark mode, seasonal themes, English, cute category icons or emoji.</p>`],
+ ['Security and backup',`<p>Settings › Security to change the PIN or lock now. The app locks itself after you leave for more than a minute and keeps syncing while locked.</p><p>Settings › <b>Backup & restore</b>: download one file with all your data (transactions, wallets, jars, debts, split bills, budgets, look settings). If you change phones or delete something by mistake, pick that file to restore. Back up regularly if you only keep data on this device. CSV export only has transactions and is meant for Excel.</p><p>Forgot your PIN: clear the app’s site data in your browser settings, reopen the app and sign in with Google (or reconnect Apps Script). Your Google Sheets data is untouched.</p>`],
+ ['Delete your data',`<p>Settings › Google account › <b>Delete data on Google</b>: the app permanently deletes the “Sổ chi tiêu” spreadsheet from Drive and removes its access. You can also delete the data on this device at the same time.</p><p>Only this device: Settings › Reset app on this device.</p><p>Signing out also removes Google access but keeps the spreadsheet and the data on this device.</p>`]];
+function helpSheet(){const G=lang==='en'?GUIDE_EN:GUIDE;openSheet({title:'Trợ giúp',html:()=>`<div class="guide"><p class="note" style="margin-top:0">Chạm vào từng mục để xem cách dùng.</p>${G.map(([t,h],i)=>`<details${i===0?' open':''}><summary>${t}</summary>${h}</details>`).join('')}${GAS?'':'<p class="legal"><a href="privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a> · <a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a> · <a href="xoa-du-lieu.html'+(lang==='en'?'#en':'')+'" target="_blank" rel="noopener">Xoá dữ liệu</a></p>'}</div>`})}
 
 /* ===== #417 Sidebar thu gọn (màn hình rộng) ===== */
 const WIDE=matchMedia('(min-width:900px)');let rail=LS.get('ct_rail',false);
@@ -1705,7 +1742,7 @@ function palShuffle(){const root=$('#u66');if(!root)return;const n=palScheme(),s
 document.addEventListener('keydown',e=>{if(e.key===' '&&$('#u66')&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();palShuffle()}});
 
 /* ===== Dịch giao diện sang tiếng Anh ===== */
-const EN={'Xoá dữ liệu trên Google…':'Delete data on Google…','Xoá dữ liệu trên Google':'Delete data on Google','Xoá luôn dữ liệu trên máy này':'Also delete data on this device','Xoá vĩnh viễn':'Delete permanently','Đang xoá…':'Deleting…','Xoá dữ liệu':'Delete data','Không lấy lại được. Muốn giữ một bản thì xuất CSV hoặc mở bảng tính tải về trước.':'This cannot be undone. Export a CSV or download the spreadsheet first if you want a copy.','Tổng quan':'Home','Thống kê':'Stats','Lịch sử':'History','Tiện ích':'Tools','Cài đặt':'Settings','Tiện ích ':'Tools','Đã chi':'Spent','Thu nhập':'Income','Còn dư':'Left','Ngân sách':'Budget','Chỉnh':'Edit','Ví của tui':'My wallets','Gần đây':'Recent','Xem tất cả':'See all',
+const EN={'Xoá dữ liệu trên Google…':'Delete data on Google…','Xoá dữ liệu trên Google':'Delete data on Google','Xoá luôn dữ liệu trên máy này':'Also delete data on this device','Xoá vĩnh viễn':'Delete permanently','Đang xoá…':'Deleting…','Xoá dữ liệu':'Delete data','Không lấy lại được. Muốn giữ một bản thì sao lưu trước.':'This cannot be undone. Make a backup first if you want a copy.','💾 Sao lưu trước':'💾 Back up first','Tổng quan':'Home','Thống kê':'Stats','Lịch sử':'History','Tiện ích':'Tools','Cài đặt':'Settings','Tiện ích ':'Tools','Đã chi':'Spent','Thu nhập':'Income','Còn dư':'Left','Ngân sách':'Budget','Chỉnh':'Edit','Ví của tui':'My wallets','Gần đây':'Recent','Xem tất cả':'See all',
  '🔮 Dự báo cuối tháng':'🔮 End-of-month forecast','🫙 Hũ tiết kiệm':'🫙 Savings jars','Theo danh mục':'By category','Lịch chi tiêu':'Spending calendar','Chỉ số tháng':'Monthly stats','Trung bình/ngày':'Avg per day','Số khoản chi':'Expenses','Ngày tiêu nhiều nhất':'Biggest day','Khoản lớn nhất':'Biggest expense',
  'Ít':'Less','Nhiều':'More','Tuần':'Week','Tháng':'Month','Năm':'Year','Tuần này':'This week','TB':'Avg','Tổng chi':'Total spent','Xem giao dịch ›':'View transactions ›','Chạm lát bánh để xem chi tiết · chạm danh mục để bật/tắt':'Tap a slice for details · tap a category to toggle',
  'Tất cả':'All','Chi':'Expense','Thu':'Income','Mọi danh mục':'All categories','Mọi ví':'All wallets','🔎 Tìm theo ghi chú, danh mục':'🔎 Search notes, categories','Vuốt sang trái để sửa hoặc xoá.':'Swipe left to edit or delete.','Sửa':'Edit','Xoá':'Delete',
@@ -1728,7 +1765,7 @@ const ENRX=[[/^(\d+) ngày liền$/,'$1-day streak'],[/^(\d+) giao dịch$/,'$1 
 const trS=s=>{const k=s.trim();if(!k)return null;if(EN[k])return s.replace(k,EN[k]);for(const[r,v]of ENRX)if(r.test(k)){const o=k.replace(r,v);if(o===k||o.includes(k))return null;return s.replace(k,o)}return null};
 function trAll(root){if(lang!=='en'||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('[data-notr],script,style,textarea,.bub,.tm b,.tm span')?1:2});let n;const L=[];while((n=w.nextNode()))L.push(n);
   L.forEach(n=>{const t=trS(n.nodeValue);if(t!=null&&t!==n.nodeValue)n.nodeValue=t});
-  (root.querySelectorAll?root.querySelectorAll('[placeholder],[aria-label],[title]'):[]).forEach(e=>{['placeholder','aria-label','title'].forEach(a=>{const v=e.getAttribute(a);if(v){const t=trS(v);if(t!=null&&t!==v)e.setAttribute(a,t)}})})}
+  (root.querySelectorAll?[...(root.matches&&root.matches('[placeholder],[aria-label],[title]')?[root]:[]),...root.querySelectorAll('[placeholder],[aria-label],[title]')]:[]).forEach(e=>{['placeholder','aria-label','title'].forEach(a=>{const v=e.getAttribute(a);if(v){const t=trS(v);if(t!=null&&t!==v)e.setAttribute(a,t)}})})}
 new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms){if(m.type==='characterData'){const t=trS(m.target.nodeValue);if(t!=null&&t!==m.target.nodeValue&&m.target.parentElement&&!m.target.parentElement.closest('[data-notr],textarea,.bub'))m.target.nodeValue=t}else m.addedNodes.forEach(n=>{if(n.nodeType===1)trAll(n);else if(n.nodeType===3&&n.parentElement&&!n.parentElement.closest('[data-notr],textarea,.bub')){const t=trS(n.nodeValue);if(t!=null)n.nodeValue=t}})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 
 /* ===== #406 Ô nhập mã PIN ===== */
@@ -1780,7 +1817,14 @@ function walQuick(id){const w0=S.wallets.find(x=>x.id===id);if(!w0)return;const 
     ${q.mode==='move'?`<label class="f">Chuyển sang</label><select class="inp" id="wqTo">${others.map(o=>`<option value="${esc(o.id)}">${esc(o.emoji+' '+o.name)} · ${fmtS(balance(o))}</option>`).join('')}</select>`:''}
     ${q.mode==='in'||q.mode==='out'?`<div class="tog">${q.mode==='in'?'Tính là thu nhập':'Tính là chi tiêu'}<button class="${q.rec?'on':''}" data-act="wqRec" aria-label="Bật/tắt"></button></div>
       ${q.rec?`<select class="inp" id="wqC">${cats(q.mode==='in'?'income':'expense').map(c=>`<option value="${esc(c.id)}">${esc(catEmo(c)+' '+c.name)}</option>`).join('')}</select>`:''}`:''}
-    <p class="note">${tip}</p><button class="btn" data-act="wqSave" data-id="${esc(id)}">Lưu</button><button class="btn ghost" data-act="walEdit" data-id="${esc(id)}">Sửa tên, biểu tượng ví</button>`}})}
+    <p class="note">${tip}</p><button class="btn" data-act="wqSave" data-id="${esc(id)}">Lưu</button><button class="btn ghost" data-act="walEdit" data-id="${esc(id)}">Sửa tên, biểu tượng ví</button>${wmList(w)}`}})}
+/* v3.5: lịch sử nạp / rút / chuyển / chỉnh số dư của ví, xoá được từng dòng để hoàn tác */
+const wmName=id=>{const w=S.wallets.find(x=>x.id===id);return w?w.emoji+' '+w.name:'ví đã xoá'};
+function wmLine(m,wid){const inc=m.toId===wid?m.amount:-m.amount;
+  const t=m.kind==='move'?(m.toId===wid?'Nhận từ '+wmName(m.fromId):'Chuyển sang '+wmName(m.toId)):m.kind==='in'?'Nạp thêm':m.kind==='out'?'Rút bớt':'Chỉnh số dư';
+  return `<div class="wm"><div><b>${esc(t)}</b><small>${esc(dShort(m.date))}${m.note?' · '+esc(m.note):''}</small></div><span class="num ${inc>=0?'pos':'neg'}">${inc>=0?'+':'−'}${fmt(Math.abs(inc))}</span><button class="ib" data-act="wmDel" data-id="${esc(m.id)}" aria-label="Xoá">×</button></div>`}
+function wmList(w){const l=S.moves.filter(m=>m.toId===w.id||m.fromId===w.id).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
+  return l.length?`<div class="ct" style="margin-top:16px">Lịch sử ví</div><div class="wml">${l.slice(0,30).map(m=>wmLine(m,w.id)).join('')}</div>${l.length>30?`<p class="note">Hiện 30 dòng gần nhất</p>`:''}`:''}
 /* ===== Ô nhập tiền: thêm nút .000 / k / tr cho bàn phím số ===== */
 function enhanceMoney(root){if(!root)return;root.querySelectorAll('input[inputmode=decimal]:not([data-mx])').forEach(inp=>{inp.dataset.mx=1;if(inp.closest('.shr,.urow'))return;
   const bar=document.createElement('div');bar.className='mx';bar.innerHTML=`<span class="mxp num"></span><span class="mxc">${(inp.dataset.pct?[['%','%'],['k','k'],['tr','tr']]:[['000','.000'],['k','k'],['tr','tr']]).map(([u,t])=>`<button type="button" tabindex="-1" data-u="${u}" aria-label="Thêm ${t}">${t}</button>`).join('')}</span>`;
@@ -1946,7 +1990,8 @@ function hoursCard(){const from=addDays(today(),-89),ex=S.transactions.filter(t=
 function worthAt(E){let w=S.wallets.reduce((s,x)=>s+(x.initial||0),0);S.transactions.forEach(t=>{if(t.date<=E&&t.walletId&&S.wallets.some(x=>x.id===t.walletId))w+=t.type==='income'?t.amount:-t.amount});
   let rec=0,payb=0;S.debts.forEach(d=>{if(d.date>E)return;const pd=S.pays.filter(p=>p.debtId===d.id&&p.date<=E).reduce((s,p)=>s+p.amount,0),left=d.closed?0:Math.max(0,d.amount+interestOf(d)-pd);
     if(d.walletId){w+=d.dir==='in'?-d.amount+pd:d.amount-pd}if(!d.closed||d.date<=E){if(d.dir==='in')rec+=left;else payb+=left}});
-  let jar=0;S.saves.forEach(x=>{if(x.date<=E){jar+=x.amount;if(x.walletId)w-=x.amount}});return{w,jar,rec,payb,tot:w+jar+rec-payb}}
+  let jar=0;S.saves.forEach(x=>{if(x.date<=E){jar+=x.amount;if(x.walletId)w-=x.amount}});
+  const wid=new Set(S.wallets.map(x=>x.id));S.moves.forEach(m=>{if(m.date<=E){if(wid.has(m.toId))w+=m.amount;if(wid.has(m.fromId))w-=m.amount}});return{w,jar,rec,payb,tot:w+jar+rec-payb}}
 function worthCard(){const m0=ymOf(today()),pts=[];for(let k=11;k>=0;k--){const m=addMonth(m0,-k),E=k?m+'-'+pad(dim(m)):today();pts.push({m,...worthAt(E)})}
   const first=S.transactions.reduce((m,t)=>t.date<m?t.date:m,today()).slice(0,7),P=pts.filter(p=>p.m>=first);if(P.length<2)return `<div class="card"><div class="ct">${ico('💎')}Tổng tài sản</div>${empty('Cần dữ liệu ít nhất 2 tháng để vẽ biểu đồ.')}</div>`;
   const cur=P[P.length-1],prev=P[P.length-2],ch=cur.tot-prev.tot;
@@ -1992,7 +2037,8 @@ const A={
   mon(el){ui.month=addMonth(ui.month,+el.dataset.d);ui.bsel=null;render()},
   stat(){syncSheet()},
   cfClear(){LS.del('ct_conflicts');refreshSheet()},
-  syncNow(){const inSheet=!!$('#sheet #sysc');sync().then(()=>{snd(status==='ok'?'sync':'err');if(!inSheet)toast(status==='ok'?'Đồng bộ xong ✓':statusMsg==='glogin'?errText('glogin'):statusMsg);render()})},
+  gSync(){gSyncTap()},
+  syncNow(){if(cfg&&cfg.mode==='google'&&!gTok())return gSyncTap();const inSheet=!!$('#sheet #sysc');sync().then(()=>{snd(status==='ok'?'sync':'err');if(!inSheet)toast(status==='ok'?'Đồng bộ xong ✓':statusMsg==='glogin'?errText('glogin'):statusMsg);render()})},
   close:closeSheet,back:popSheet,
   period(el){ui.period=el.dataset.p;ui.bsel=null;render()},
   catTx(el){const id=el.dataset.id,m=ui.month;listSheet(catEmo(cat(id))+' '+cat(id).name+' · '+monLabel(m),()=>S.transactions.filter(t=>t.categoryId===id&&t.date.startsWith(m)))},
@@ -2167,7 +2213,7 @@ Object.assign(A,{
     put('groups',{...x,id:x.id||uid(),createdAt:x.createdAt||Date.now()});popSheet();render();toast('Đã lưu nhóm 🍕')},
   groupDel(el){const id=el.dataset.id;ask('Xoá nhóm và toàn bộ hoá đơn của nhóm?<br><small>Các khoản chi đã ghi vào chi tiêu vẫn giữ nguyên.</small>','Xoá',()=>{S.bills.filter(b=>b.groupId===id).forEach(b=>drop('bills',b.id));drop('groups',id);closeSheet();render();toast('Đã xoá nhóm')})},
   settle(el){const g=el.dataset.g,n=el.dataset.n;S.bills.filter(b=>b.groupId===g).forEach(b=>{const p=[...(b.paid||[])];let ch=false;
-    billOwes(b).forEach(o=>{if(((o.from===n&&o.to===ME)||(o.from===ME&&o.to===n))&&!p.includes(o.from)){p.push(o.from);ch=true}});if(ch)put('bills',{...b,paid:p})});refreshSheet();render();toast('Đã thanh toán xong với '+n+' ✓')},
+    billOwes(b).forEach(o=>{if(((o.from===n&&o.to===ME)||(o.from===ME&&o.to===n))&&!o.paid){p.push(PAIRK(o.from,o.to));ch=true}});if(ch)put('bills',{...b,paid:p})});refreshSheet();render();toast('Đã thanh toán xong với '+n+' ✓')},
   billEdit(el){billEdit(el.dataset.g,el.dataset.id?S.bills.find(x=>x.id===el.dataset.id):null)},
   billView(el){billView(el.dataset.id)},
   beMode(el){const s=top();s.sync();const x=s.x;if(el.dataset.t==='custom'&&x.mode==='equal'&&x.total>0&&x.parts.length)x.shares=equalShares(x.total,x.parts,x.payer);x.mode=el.dataset.t;showSheet()},
@@ -2179,7 +2225,9 @@ Object.assign(A,{
     else{const sh={};let sum=0;for(const[n,v]of Object.entries(x.shares))if(v>0){sh[n]=v;sum+=v}if(sum!==x.total)return toast(`Tổng các phần (${fmtS(sum)}) chưa bằng tổng tiền (${fmtS(x.total)})`);x.shares=sh}
     if(x.pmode==='many'){const ps=Object.values(x.payers).reduce((a,v)=>a+v,0);if(!ps)return toast('Nhập số tiền mỗi người đã trả');if(ps!==x.total)return toast(`Tổng tiền đã trả (${fmtS(ps)}) chưa bằng tổng hoá đơn (${fmtS(x.total)})`)}
     saveBill(x);popSheet();render();toast('Đã lưu hoá đơn 🧾')},
-  bPaid(el){const b=S.bills.find(x=>x.id===el.dataset.id);if(!b)return;const n=el.dataset.n,p=[...(b.paid||[])],i=p.indexOf(n);i>=0?p.splice(i,1):p.push(n);put('bills',{...b,paid:p});refreshSheet();render()},
+  bPaid(el){const b=S.bills.find(x=>x.id===el.dataset.id);if(!b)return;const f=el.dataset.f,t=el.dataset.t,k=PAIRK(f,t);let p=[...(b.paid||[])];
+    if(isPaid(b,f,t)){if(p.includes(f)){p=p.filter(x=>x!==f);billOwes(b).forEach(o=>{if(o.from===f&&o.to!==t)p.push(PAIRK(o.from,o.to))})}p=p.filter(x=>x!==k)}else p.push(k);
+    put('bills',{...b,paid:[...new Set(p)]});refreshSheet();render()},
   billDel(el){const b=S.bills.find(x=>x.id===el.dataset.id);if(!b)return;ask('Xoá hoá đơn <b>'+esc(b.title)+'</b>?'+(b.txId?'<br><small>Khoản chi phần của cậu cũng sẽ bị xoá.</small>':''),'Xoá',()=>{if(b.txId)drop('transactions',b.txId);drop('bills',b.id);stack.splice(-2,2);showSheet();render()})},
   themeOpen:themeSheet,
   profile:profileSheet,help:helpSheet,palette:paletteSheet,
@@ -2216,11 +2264,11 @@ Object.assign(A,{
     const btn=document.querySelector('.u41-add');if(btn){if(btn.classList.contains('is-ok'))return;btn.classList.add('is-ok')}
     setTimeout(()=>{put('goals',{...x,id:x.id||uid(),createdAt:x.createdAt||Date.now()});popSheet();render();toast(x.pinned?'Đã lưu, hũ được ghim lên trang chủ':'Đã lưu hũ 🫙')},RM()?250:700)},
   goalDel(el){const id=el.dataset.id;ask('Xoá hũ này và toàn bộ lịch sử bỏ tiền?','Xoá',()=>{S.saves.filter(x=>x.goalId===id).forEach(x=>drop('saves',x.id));drop('goals',id);closeSheet();render();toast('Đã xoá hũ')})},
-  saveQuick(el){const g=S.goals.find(x=>x.id===el.dataset.id);if(!g)return;const v=+el.dataset.v,done=addSave(g,v,'','');refreshSheet();render();if(!done)toast('Đã bỏ '+fmtS(v)+' vào hũ 🫙')},
+  saveQuick(el){const g=S.goals.find(x=>x.id===el.dataset.id);if(!g)return;const v=+el.dataset.v,wid=saveWal(),wn=(S.wallets.find(x=>x.id===wid)||{}).name,done=addSave(g,v,'',wid);refreshSheet();render();if(!done)toast('Đã bỏ '+fmtS(v)+' vào hũ 🫙'+(wn?' · lấy từ '+wn:''))},
   saveAdd(el){saveAddSheet(el.dataset.id,el.dataset.w==='1')},
   svSave(el){const g=S.goals.find(x=>x.id===el.dataset.id),a=parseMoney($('#svA').value),w=el.dataset.w==='1';if(!g)return;if(!(a>0))return toast('Số tiền chưa đúng');
     if(w&&a>savedOf(g))return toast('Trong hũ chỉ còn '+fmt(savedOf(g)));
-    const done=addSave(g,w?-a:a,$('#svN').value.trim(),$('#svW').value);popSheet();render();if(!done)toast(w?'Đã rút '+fmtS(a):'Đã bỏ '+fmtS(a)+' vào hũ 🫙')},
+    LS.set('ct_savewal',$('#svW').value);const done=addSave(g,w?-a:a,$('#svN').value.trim(),$('#svW').value);popSheet();render();if(!done)toast(w?'Đã rút '+fmtS(a):'Đã bỏ '+fmtS(a)+' vào hũ 🫙')},
   saveDel(el){const x=S.saves.find(s=>s.id===el.dataset.id);if(!x)return;ask(`Xoá lần ${x.amount<0?'rút':'bỏ'} ${fmt(Math.abs(x.amount))}?`,'Xoá',()=>{drop('saves',x.id);popSheet();render()})},
   wrap(el){openWrap(el.dataset.m||ui.month)},
   wrapGo(el){if(!WR)return;if(el.dataset.i!=null)WR.i=+el.dataset.i;else WR.i=Math.max(0,Math.min(WR.slides.length-1,WR.i+(+el.dataset.d)));drawWrap()},
@@ -2240,14 +2288,15 @@ Object.assign(A,{
 
 Object.assign(A,{
   walQuick(el){walQuick(el.dataset.id)},
+  wmDel(el){const m=S.moves.find(x=>x.id===el.dataset.id);if(!m)return;ask('Xoá dòng này? Số dư ví sẽ quay lại như trước khi ghi.','Xoá',()=>{drop('moves',m.id);snd('del');popSheet();render()})},
   wqMode(el){const s=top();s.q.mode=el.dataset.m;s.q.rec=false;showSheet()},
   wqRec(el){const s=top(),v=$('#wqA').value;s.q.rec=!s.q.rec;showSheet();$('#wqA').value=v;$('#wqA').dispatchEvent(new Event('input'))},
   wqSave(el){const s=top(),q=s.q,w=S.wallets.find(x=>x.id===el.dataset.id);if(!w)return;const a=parseMoney($('#wqA').value);
     if(isNaN(a)||(q.mode!=='set'&&!(a>0)))return toast('Số tiền chưa đúng, thử 500k hoặc 1,5tr');
     if(q.mode==='in'||q.mode==='out'){if(q.rec){const row={id:uid(),date:today(),type:q.mode==='in'?'income':'expense',amount:a,categoryId:$('#wqC').value,walletId:w.id,note:q.mode==='in'?'Nạp tiền vào ví':'Rút tiền khỏi ví',recurringId:'',receipt:'',createdAt:Date.now()};put('transactions',row);if(row.type==='expense')setTimeout(()=>checkBudget(row),1500)}
-      else put('wallets',{...w,initial:(w.initial||0)+(q.mode==='in'?a:-a)});toast((q.mode==='in'?'Đã nạp ':'Đã rút ')+fmt(a)+(q.mode==='in'?' vào ':' khỏi ')+w.name)}
-    else if(q.mode==='move'){const to=S.wallets.find(x=>x.id===$('#wqTo').value);if(!to)return toast('Chưa có ví nào khác để chuyển');put('wallets',{...w,initial:(w.initial||0)-a});put('wallets',{...to,initial:(to.initial||0)+a});toast('Đã chuyển '+fmt(a)+' sang '+to.name)}
-    else{const diff=a-balance(w);put('wallets',{...w,initial:(w.initial||0)+diff});toast('Đã chỉnh số dư '+w.name+' thành '+fmt(a))}
+      else put('moves',{id:uid(),date:today(),kind:q.mode,fromId:q.mode==='out'?w.id:'',toId:q.mode==='in'?w.id:'',amount:a,note:'',createdAt:Date.now()});toast((q.mode==='in'?'Đã nạp ':'Đã rút ')+fmt(a)+(q.mode==='in'?' vào ':' khỏi ')+w.name)}
+    else if(q.mode==='move'){const to=S.wallets.find(x=>x.id===$('#wqTo').value);if(!to)return toast('Chưa có ví nào khác để chuyển');put('moves',{id:uid(),date:today(),kind:'move',fromId:w.id,toId:to.id,amount:a,note:'',createdAt:Date.now()});toast('Đã chuyển '+fmt(a)+' sang '+to.name)}
+    else{const diff=a-balance(w);if(!diff){closeSheet();return toast('Số dư đã đúng rồi')}put('moves',{id:uid(),date:today(),kind:'adjust',fromId:'',toId:w.id,amount:diff,note:'',createdAt:Date.now()});toast('Đã chỉnh số dư '+w.name+' thành '+fmt(a))}
     closeSheet();render()},
   modeTg(){setMode(isDark()?'light':'dark')},
   modeAuto(el,e){e&&e.stopPropagation();setMode('auto')},
@@ -2277,7 +2326,7 @@ Object.assign(A,{
   chNew(el){chNewSheet(+el.dataset.i)},
   chCustom(){const cid=$('#chC').value,kw=$('#chK').value.trim(),d=+$('#chD').value,c=cat(cid);put('challenges',{id:uid(),type:'nospend',start:today(),days:d,catId:cid,keyword:cid?'':kw,title:`${d} ngày không ${cid?c.name.toLowerCase():kw?'"'+kw+'"':'tiêu gì'}`,emoji:cid?catEmo(c):'🎯',status:'active',createdAt:Date.now()});closeSheet();render();toast('Bắt đầu thử thách 💪')},
   w52Go(el){const u=+el.dataset.v,g={id:uid(),name:'52 tuần tiết kiệm',emoji:'📅',target:u*W52,deadline:addDays(today(),52*7),color:3,pinned:false,createdAt:Date.now()};put('goals',g);put('challenges',{id:uid(),type:'w52',title:'52 tuần · '+fmtS(u)+'/tuần',emoji:'📅',start:today(),unit:u,goalId:g.id,status:'active',createdAt:Date.now()});closeSheet();render();toast('Đã tạo hũ "52 tuần tiết kiệm" 📅')},
-  chPay(el){const c=S.challenges.find(x=>x.id===el.dataset.id);if(!c)return;const f=chInfo(c);if(!f.goal)return;const v=f.behind>0?Math.min(f.behind,f.thisWeek):f.thisWeek;addSave(f.goal,v,'Thử thách 52 tuần · tuần '+f.week,'');render();toast('Đã bỏ '+fmtS(v)+' vào hũ 📅')},
+  chPay(el){const c=S.challenges.find(x=>x.id===el.dataset.id);if(!c)return;const f=chInfo(c);if(!f.goal)return;const v=f.behind>0?Math.min(f.behind,f.thisWeek):f.thisWeek;addSave(f.goal,v,'Thử thách 52 tuần · tuần '+f.week,saveWal());render();toast('Đã bỏ '+fmtS(v)+' vào hũ 📅')},
   chRestart(el){const c=S.challenges.find(x=>x.id===el.dataset.id);if(!c)return;put('challenges',{...c,start:today()});render();toast('Làm lại từ hôm nay, cố lên! 💪')},
   chDel(el){const c=S.challenges.find(x=>x.id===el.dataset.id);if(!c)return;ask('Bỏ thử thách <b>'+esc(c.title)+'</b>?'+(c.type==='w52'?'<br><small>Hũ và tiền đã bỏ vào vẫn giữ nguyên.</small>':''),'Bỏ',()=>{drop('challenges',c.id);closeSheet();render()})},
   wardrobe:wardrobeSheet,
@@ -2305,13 +2354,13 @@ const SKRAIN='<svg viewBox="0 0 120 60"><path d="M28 50h66a20 20 0 0 0 1-40 26 2
 const SKPHONE='<svg viewBox="0 0 30 46"><rect x="2" y="2" width="26" height="42" rx="7" fill="#c9b5ff" stroke="#9f86e8" stroke-width="2.4"/><rect x="6" y="8" width="18" height="26" rx="3" fill="#fff"/><path d="M11 21l3 3 6-7" stroke="#4fcf95" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SKCLOCK='<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12.5" fill="#fff" stroke="#ffc94d" stroke-width="3"/><path class="sk-hand" d="M15 15V7" stroke="#5a3b30" stroke-width="2.6" stroke-linecap="round"/><path d="M15 15l5 3" stroke="#5a3b30" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const SKCHECK='<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#4fcf95"/><path d="M9 15.5l4 4 8-9" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function syncText(st){const n=Q.length;return({busy:['Đang đồng bộ','Bông đang mang dữ liệu lên mây'],ok:['Đã đồng bộ','Mọi thứ đã nằm gọn trên Google Sheets'],pending:['Đang chờ gửi',n+' thay đổi sẽ được gửi ngay'],err:['Chưa đồng bộ được','Bông gặp chút trục trặc, xem cách xử lý bên dưới'],off:['Đang mất mạng','Cứ ghi bình thường, có mạng Bông gửi lên sau'],local:['Chỉ lưu trên máy','Dữ liệu nằm trên máy này']}[st]||['Đồng bộ',''])}
-function syncScene(st,compact){const ss=season(),mood={busy:'happy',ok:'happy',pending:'normal',err:'worried',off:'happy',local:'normal'}[st]||'normal',t=syncText(st);
+function syncText(st){const n=Q.length;return({idle:['Chưa kết nối Google lần này',n?n+' thay đổi đang chờ. Chạm Đồng bộ để gửi lên và lấy bản mới nhất':'Dữ liệu trên máy đã sẵn sàng. Chạm Đồng bộ để lấy bản mới nhất từ Google'],busy:['Đang đồng bộ','Bông đang mang dữ liệu lên mây'],ok:['Đã đồng bộ','Mọi thứ đã nằm gọn trên Google Sheets'],pending:['Đang chờ gửi',n+' thay đổi sẽ được gửi ngay'],err:['Chưa đồng bộ được','Bông gặp chút trục trặc, xem cách xử lý bên dưới'],off:['Đang mất mạng','Cứ ghi bình thường, có mạng Bông gửi lên sau'],local:['Chỉ lưu trên máy','Dữ liệu nằm trên máy này']}[st]||['Đồng bộ',''])}
+function syncScene(st,compact){const ss=season(),mood={idle:'normal',busy:'happy',ok:'happy',pending:'normal',err:'worried',off:'happy',local:'normal'}[st]||'normal',t=syncText(st);
   const papers=st==='busy'?[0,1,2].map(i=>`<i class="sk-fly" style="animation-delay:${i*.55}s">${SKMAIL}</i>`).join(''):'';
   const hearts=st==='ok'?[0,1,2].map(i=>`<i class="sk-heart" style="left:${30+i*9}%;animation-delay:${i*.8}s">${SKHEART}</i>`).join(''):'';
   const drops=st==='err'?Array.from({length:9},(_,i)=>`<i class="sk-drop" style="left:${16+i*3.6}%;animation-delay:${(i*.17).toFixed(2)}s"></i>`).join(''):'';
   const stars=st==='off'?Array.from({length:8},(_,i)=>`<i class="sk-star" style="left:${8+i*11}%;top:${10+(i*37)%40}%;animation-delay:${(i*.3).toFixed(1)}s"></i>`).join('')+'<i class="sk-moon"></i>':'';
-  const prop={busy:`<i class="sk-p sk-mail">${SKMAIL}</i>`,pending:`<i class="sk-p sk-stack">${SKMAIL}${SKMAIL}${SKMAIL}</i><i class="sk-clock">${SKCLOCK}</i>`,err:`<i class="sk-umb">${SKUMB}</i>`,off:'<i class="sk-z">z</i><i class="sk-z">z</i><i class="sk-z">Z</i>',local:`<i class="sk-p sk-phone">${SKPHONE}</i>`}[st]||'';
+  const prop={busy:`<i class="sk-p sk-mail">${SKMAIL}</i>`,pending:`<i class="sk-p sk-stack">${SKMAIL}${SKMAIL}${SKMAIL}</i><i class="sk-clock">${SKCLOCK}</i>`,err:`<i class="sk-umb">${SKUMB}</i>`,off:'<i class="sk-z">z</i><i class="sk-z">z</i><i class="sk-z">Z</i>',local:`<i class="sk-p sk-phone">${SKPHONE}</i>`,idle:`<i class="sk-p sk-phone">${SKPHONE}</i>`}[st]||'';
   const target=st==='busy'||st==='ok'||st==='pending'?`<div class="sk-tg">${SKCLOUD}<i class="sk-sheet">${SKSHEET}</i>${st==='ok'?`<i class="sk-ok">${SKCHECK}</i>`:''}</div>`:'';
   return `<div class="sysc s-${st} ${compact?'sm':''}" id="sysc" role="img" aria-label="${esc(t[0]+'. '+t[1])}"><div class="sk-sky">
     <i class="sk-cl c1">${SKCLOUD}</i><i class="sk-cl c2">${SKCLOUD}</i><i class="sk-cl c3">${SKCLOUD}</i>${stars}${target}${papers}${hearts}
@@ -2462,7 +2511,7 @@ const LI={profile:'<circle cx="12" cy="8" r="4"/><path d="M4 20c.8-4 4-6 8-6s7.2
   chatClear:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9.5 10l5 4M14.5 10l-5 4"/>',
   setConn:'<path d="M7 18h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.6-1.6A4.8 4.8 0 0 0 7 18z"/>',
   stat:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
-  csv:'<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/>',
+  backup:'<path d="M5 4.5h11l3 3v12H5z"/><path d="M8 4.5v5h7v-5M8 19.5v-5h8v5"/>',csv:'<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/>',
   setPin:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l2 2"/>',
   lockNow:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/>',
   reset:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5h6V7"/>',
@@ -2477,6 +2526,131 @@ const LI={profile:'<circle cx="12" cy="8" r="4"/><path d="M4 20c.8-4 4-6 8-6s7.2
   dot:'<circle cx="12" cy="12" r="3"/>'};
 const liSvg=k=>`<svg class="lis" viewBox="0 0 24 24" aria-hidden="true">${LI[k]||LI.dot}</svg>`;
 
+/* ===== 24-backup.js ===== */
+/* ===== v3.4: Sao lưu & phục hồi toàn bộ dữ liệu bằng file JSON ===== */
+/* Không lưu: kết nối (link Apps Script, mã bí mật), mã PIN, token Google, hàng chờ đồng bộ, lịch sử chat. */
+const BK_SKIP=new Set(['ct_cfg','ct_pin','ct_state','ct_queue','ct_snap','ct_conflicts','ct_lastsync','ct_gtok','ct_gstate','ct_gbounce','ct_gtap','ct_gafter','ct_gsess','ct_srvver','ct_srvtables','ct_chat','ct_seenver','ct_account','ct_uri']);
+function bkData(){const set={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^ct_/.test(k)&&!BK_SKIP.has(k)&&!/^ct_greet_/.test(k))set[k]=localStorage.getItem(k)}}catch(e){}
+  const data={};for(const k of TABLES)data[k]=S[k]||[];
+  return{app:'sochitieu',kind:'backup',v:APPV.v,at:new Date().toISOString(),data,settings:set}}
+const bkCount=d=>TABLES.reduce((n,k)=>n+((d&&d[k])||[]).length,0);
+let bkPending=null;
+function backupSheet(){openSheet({title:'Sao lưu & phục hồi',html:()=>`<div class="card bkc"><b>Sao lưu</b><p class="note">Một file chứa toàn bộ: giao dịch, ví, chuyển ví, danh mục, ngân sách, khoản định kỳ, sổ nợ, chia bill, hũ, thử thách và cài đặt giao diện. Không chứa mã PIN, link Apps Script hay đăng nhập Google.</p>
+    <p class="note">Hiện có ${S.transactions.length} giao dịch, ${bkCount(S)} dòng dữ liệu.</p>
+    <button class="btn" data-act="bkDl">Tải file sao lưu</button>${navigator.canShare?`<button class="btn ghost" data-act="bkShare">Gửi file qua…</button>`:''}</div>
+  <div class="card bkc"><b>Phục hồi</b><p class="note">Chọn file sao lưu (.json). Dữ liệu hiện có trên máy${cloud()?' và trên Google Sheets':''} sẽ được <b>thay hoàn toàn</b> bằng nội dung trong file.</p>
+    <label class="btn ghost bkpick">Chọn file sao lưu…<input type="file" id="bkFile" accept=".json,application/json" hidden></label><div class="err" id="bkErr"></div></div>`,
+  bind:()=>{const f=$('#bkFile');if(f)f.onchange=()=>bkRead(f.files&&f.files[0])}})}
+const bkName=()=>'so-chi-tieu-'+today()+'.json',bkBlob=()=>new Blob([JSON.stringify(bkData())],{type:'application/json'});
+function bkRead(file){const er=$('#bkErr');if(!file)return;if(file.size>30*1024*1024){er.textContent='File quá lớn, không giống file sao lưu của app.';return}
+  const rd=new FileReader();rd.onload=()=>{let j;try{j=JSON.parse(rd.result)}catch(e){er.textContent='File này không đọc được. Chọn đúng file .json do app tạo nhé.';snd('err');return}
+    if(!j||j.app!=='sochitieu'||!j.data||typeof j.data!=='object'){er.textContent='Đây không phải file sao lưu của Sổ chi tiêu.';snd('err');return}
+    bkPending=j;const d=normalize(j.data),at=j.at?new Date(j.at):null;
+    ask(`Phục hồi bản sao lưu${at&&!isNaN(at)?' ngày '+at.toLocaleDateString('vi-VN'):''}?<br><small>${d.transactions.length} giao dịch, ${d.wallets.length} ví, ${d.goals.length} hũ, ${d.debts.length} khoản nợ. Toàn bộ dữ liệu hiện có${cloud()?' (cả trên Google Sheets)':''} sẽ bị thay thế, không hoàn tác được.</small>`,'Phục hồi',bkApply)};
+  rd.onerror=()=>{er.textContent='Không mở được file.'};rd.readAsText(file)}
+function bkApply(){const j=bkPending;bkPending=null;if(!j)return;const d=normalize(j.data);
+  // Tính thay đổi so với hiện tại để đẩy lên Google một lượt (xoá dòng không còn, ghi đè/thêm dòng trong file)
+  const ops=[];for(const k of TABLES){const keep=new Set(d[k].map(r=>r.id));for(const r of S[k]||[])if(!keep.has(r.id))ops.push({op:'delete',table:k,id:r.id});for(const r of d[k])ops.push({op:'upsert',table:k,row:r})}
+  for(const o of ops){applyOp(S,o);if(cloud())Q.push(o)}
+  if(j.settings&&typeof j.settings==='object')for(const[k,v]of Object.entries(j.settings))if(/^ct_/.test(k)&&!BK_SKIP.has(k)&&typeof v==='string')try{localStorage.setItem(k,v)}catch(e){}
+  seed();save();closeSheet();snd('win');toast('Đã phục hồi '+d.transactions.length+' giao dịch ✓');setTimeout(()=>location.reload(),900)}
+Object.assign(A,{
+  backup:backupSheet,
+  bkDl(){try{const a=document.createElement('a');a.href=URL.createObjectURL(bkBlob());a.download=bkName();document.body.appendChild(a);a.click();a.remove();LS.set('ct_lastbk',Date.now());toast('Đang tải file sao lưu…')}catch(e){toast('Không tải được, thử Gửi file qua…')}},
+  async bkShare(){try{const f=new File([bkBlob()],bkName(),{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Sao lưu Sổ chi tiêu'});LS.set('ct_lastbk',Date.now())}else toast('Máy này chưa gửi file được, dùng Tải file nhé')}catch(e){if(e&&e.name!=='AbortError')toast('Chưa gửi được file')}}
+});
+
+/* ===== 25-en-more.js ===== */
+/* ===== v3.4: bổ sung bản tiếng Anh cho các màn mới (đồng bộ, âm thanh, Wrapped, sao lưu, ví, tiện ích, giao diện…) ===== */
+Object.assign(EN,{
+  // trang chủ, cảnh báo, ví
+  'Cậu':'You','Tủ đồ của Bông':"Bông's wardrobe",'👗 Tủ đồ của Bông':"👗 Bông's wardrobe",'Xem lại tháng trước của cậu':'Look back at last month','Dự kiến':'Forecast','Tháng trước':'Previous month','Tháng sau':'Next month','Em vui quá, cứ đà này nha!':"I'm so happy, keep it up!",
+  'Lịch sử ví':'Wallet history','Nạp thêm':'Top up','Rút bớt':'Withdraw','Chuyển ví':'Move','Chỉnh số dư':'Fix balance','Số dư hiện tại':'Current balance','Số dư thực tế':'Actual balance','Chuyển sang':'Move to','Tính là thu nhập':'Count as income','Tính là chi tiêu':'Count as spending','Sửa tên, biểu tượng ví':'Edit wallet name and icon','Hiện 30 dòng gần nhất':'Showing the latest 30',
+  'Chỉ cộng vào số dư ví, không tính là thu nhập (ví dụ rút tiền ATM bỏ vào ví).':"Only adds to the wallet balance, not counted as income (e.g. cash from an ATM).",'Chỉ trừ số dư ví, không tính là chi tiêu.':"Only reduces the wallet balance, not counted as spending.",'Ghi thành một khoản thu nhập, có tính vào thống kê.':'Logged as income and counted in stats.','Ghi thành một khoản chi tiêu, có tính vào thống kê.':'Logged as spending and counted in stats.','Chuyển giữa hai ví, không ảnh hưởng thống kê thu chi.':"Moves money between wallets; doesn't affect income or spending stats.",'Nhập số tiền thật đang có, app tự điều chỉnh cho khớp.':'Enter the money you really have; the app adjusts to match.',
+  'Nạp thêm ':'Top up','Rút bớt ':'Withdraw','Thêm .000':'Add .000','Thêm k':'Add k','Thêm tr':'Add tr','Bật/tắt':'Toggle','Xoá':'Delete',
+  'Xoá dòng này? Số dư ví sẽ quay lại như trước khi ghi.':'Delete this entry? The wallet balance goes back to what it was.',
+  '☁️':'☁️',
+  // thống kê
+  'Xem lại tháng này, lưu ảnh để chia sẻ':'Review this month and save an image to share','So với tháng trước':'Compared with last month','Thanh đỏ sang phải là tiêu nhiều hơn, xanh sang trái là tiêu ít hơn.':'Red bars to the right mean you spent more, green to the left means less.','Giờ hay tiêu tiền':'When you spend','Chạm vào ô để xem chi tiết · tính theo giờ cậu ghi giao dịch':'Tap a cell for details · based on when you logged each entry','Tổng tài sản':'Net worth','Tiền trong ví':'In wallets','Trong các hũ':'In jars','Khoảng thời gian':'Period','Biểu đồ chi tiêu':'Spending chart','Danh mục chi tiêu':'Spending by category','Lịch chi tiêu':'Spending calendar','Chỉ số tháng':'Month at a glance','Theo danh mục':'By category',
+  // tiện ích
+  'Chị Hà':'Chị Hà','Không đặt hạn':'No deadline','🎉 Đầy hũ rồi!':'🎉 Jar full!','0 ngày':'0 days','Chưa có thử thách nào. Chọn một thử thách bên dưới.':'No challenges yet. Pick one below.','52 tuần tiết kiệm':'52-week savings','Tự đặt thử thách':'Custom challenge','Chọn danh mục và số ngày':'Pick a category and number of days','Không có khoản chi nào':'No spending at all',
+  'Khởi đầu':'First step','Ghi giao dịch đầu tiên':'Log your first entry','Ghi chép 3 ngày liên tiếp':'Log 3 days in a row','Tuần chăm chỉ':'Busy week','Ghi chép 7 ngày liên tiếp':'Log 7 days in a row','Tháng kỷ luật':'Disciplined month','Ghi chép 30 ngày liên tiếp':'Log 30 days in a row','100 ngày':'100 days','Ghi chép 100 ngày liên tiếp':'Log 100 days in a row','Sổ dày':'Thick book','Ghi đủ 100 giao dịch':'Log 100 entries','Cai được rồi':'Kicked it','Hoàn thành 1 thử thách nhịn':'Finish 1 no-spend challenge','Ý chí thép':'Iron will','Hoàn thành 3 thử thách nhịn':'Finish 3 no-spend challenges','10 tuần bền bỉ':'10 steady weeks','Đi được 10 tuần thử thách 52 tuần':'Reach week 10 of the 52-week challenge','52 tuần':'52 weeks','Hoàn thành thử thách 52 tuần':'Finish the 52-week challenge','Hũ đầu tiên':'First jar','Làm đầy một hũ tiết kiệm':'Fill a savings jar','Tháng thanh đạm':'Frugal month','5 ngày không tiêu đồng nào trong 1 tháng':'5 no-spend days in a month','Tháng chuẩn chỉnh':'On-budget month','Một tháng chi dưới ngân sách tổng':'Stay under your total budget for a month','Sòng phẳng':'All square','Có nợ và đã trả/đòi xong hết':'Have debts and settle them all','Đã kết thúc':'Ended','Hoàn thành rồi! 🎉':'Completed! 🎉','Làm lại':'Restart','Đang thử thách':'Active challenges','Công nợ với cậu':'Balances with you',
+  // cài đặt
+  'Tiếng Việt':'Vietnamese','Âm thanh':'Sounds','Mặc định':'Default','Nhắc ghi chép qua email':'Email reminders','Nhắc ghi chép':'Reminders','Chỉ trên máy':'This device only','Sao lưu & phục hồi':'Backup & restore','Chưa sao lưu':'Never backed up','Chạm để đồng bộ':'Tap to sync',
+  // đồng bộ
+  'Dữ liệu nằm trên máy này':'Data is on this device','Gần nhất':'Last','Chưa có':'Never','Đang chờ':'Pending','Đăng nhập để lưu lên Google':'Sign in to save to Google','Đóng':'Close','Chỉ lưu trên máy':'Saved on this device only','Nơi lưu':'Stored in','Đồng bộ ngay':'Sync now','Đồng bộ với Google':'Sync with Google','Chưa kết nối Google lần này':'Not connected to Google yet','Đang đồng bộ':'Syncing','Bông đang mang dữ liệu lên mây':'Bông is carrying your data up to the cloud','Đã đồng bộ':'Synced','Mọi thứ đã nằm gọn trên Google Sheets':'Everything is safe in Google Sheets','Đang chờ gửi':'Waiting to send','Chưa đồng bộ được':"Couldn't sync",'Bông gặp chút trục trặc, xem cách xử lý bên dưới':'Bông hit a snag, see how to fix it below','Đang mất mạng':'Offline','Cứ ghi bình thường, có mạng Bông gửi lên sau':"Keep logging, Bông will send it when you're back online",'Dữ liệu trên máy đã sẵn sàng. Chạm Đồng bộ để lấy bản mới nhất từ Google':"Your data on this device is ready. Tap Sync to get the latest from Google",'Sửa trùng với máy khác':'Edited on another device too','App đã giữ bản của máy này.':"The app kept this device's version.",'Đã xem':'Got it','Tình trạng đồng bộ':'Sync status',
+  // âm thanh
+  'Âm thanh trong app':'App sounds','Âm lượng':'Volume','Nghe thử':'Preview','Lưu khoản chi':'Save expense','Có tiền vào':'Money in','Đồng bộ xong':'Sync done','Ăn mừng':'Celebrate','Bông':'Bông','Bấm phím':'Key tap','Xoá khoản':'Delete','Lỗi':'Error','Trên iPhone, gạt nút im lặng là app không phát tiếng. Android có thêm rung nhẹ khi lưu.':"On iPhone, the silent switch mutes the app. Android also gives a light buzz when saving.",
+  // sao lưu
+  'Sao lưu':'Backup','Phục hồi':'Restore','Tải file sao lưu':'Download backup file','Gửi file qua…':'Send file via…','Chọn file sao lưu…':'Choose backup file…','thay hoàn toàn':'completely replaced','bằng nội dung trong file.':"with the file's contents.",
+  'Một file chứa toàn bộ: giao dịch, ví, chuyển ví, danh mục, ngân sách, khoản định kỳ, sổ nợ, chia bill, hũ, thử thách và cài đặt giao diện. Không chứa mã PIN, link Apps Script hay đăng nhập Google.':"One file with everything: transactions, wallets, wallet moves, categories, budgets, recurring items, debts, split bills, jars, challenges and look settings. It doesn't include your PIN, Apps Script link or Google sign-in.",
+  'Chọn file sao lưu (.json). Dữ liệu hiện có trên máy sẽ được':'Choose a backup file (.json). The data on this device will be','Chọn file sao lưu (.json). Dữ liệu hiện có trên máy và trên Google Sheets sẽ được':'Choose a backup file (.json). The data on this device and in Google Sheets will be','Phục hồi':'Restore',
+  'File này không đọc được. Chọn đúng file .json do app tạo nhé.':"Can't read this file. Pick the .json file the app made.",'Đây không phải file sao lưu của Sổ chi tiêu.':"This isn't a Sổ chi tiêu backup file.",
+  // kết nối, ngân hàng
+  'Mã bí mật':'Secret key','Kết nối':'Connect','Kết nối Google Sheets':'Connect Google Sheets','🏦 tự ghi':'🏦 auto','1. Ví nhận giao dịch':'1. Wallet for bank entries','2. Thử đọc một thông báo':'2. Try reading a notification','Cần kết nối Google Sheets trước (điện thoại gửi thông báo về Apps Script của cậu).':'Connect Google Sheets first (your phone sends notifications to your Apps Script).','Nếu tên ví có tên ngân hàng (ví dụ ví “MB Bank”, “Vietcombank”) thì giao dịch của ngân hàng đó tự vào đúng ví.':'If a wallet name contains a bank name (e.g. “MB Bank”, “Vietcombank”), that bank’s entries go to that wallet.',', chạm vào để sửa nếu đoán sai.':', tap to fix if the guess is wrong.',
+  // giao diện theo mùa
+  'Hoạ tiết nằm phía sau nội dung nên không che chữ hay số liệu.':'Decorations sit behind the content, so they never cover text or numbers.','Tự động: chỉ dịp lễ':'Auto: holidays only','Tết, Valentine, 8/3, Trung thu, 20/10, Halloween, Giáng sinh':'Tết, Valentine, 8/3, Mid-Autumn, 20/10, Halloween, Christmas','Tự động: dịp lễ + bốn mùa':'Auto: holidays + seasons','Ngoài dịp lễ thì theo xuân, hạ, thu, đông':'Outside holidays, follows spring, summer, autumn, winter','Tết':'Tết','Hoa mai, hoa đào và bao lì xì rơi':'Apricot and peach blossoms, falling lucky envelopes','Tim bay lên, lấp lánh':'Floating hearts and sparkles','Ngày Phụ nữ':"Women's Day",'Cánh hoa hồng rơi (8/3 · 20/10)':'Falling rose petals (8/3 · 20/10)','Mùa xuân':'Spring','Cánh anh đào bay, cành hoa góc trời':'Cherry petals and blossom branches','Mùa hè':'Summer','Bong bóng, nắng vàng, sóng biển':'Bubbles, sunshine, waves','Lồng đèn, trăng tròn, đom đóm':'Lanterns, full moon, fireflies','Mùa thu':'Autumn','Lá phong xoay rơi, đống lá dưới chân':'Swirling maple leaves, a leaf pile','Dơi bay, bí ngô, mạng nhện, sương tím':'Bats, pumpkins, cobwebs, purple mist','Giáng sinh':'Christmas','Tuyết, đèn nháy, đồi tuyết, Bông đội mũ':'Snow, fairy lights, snowy hills, Bông in a hat','Mùa đông':'Winter','Tuyết nhẹ, sương giá góc màn hình':'Light snow, frost in the corners','Luôn mặc định':'Always default','Không trang trí':'No decorations','Giáng sinh · tự động':'Christmas · auto',
+  // bố cục
+  'Trang chủ':'Home','Bấm ↑ ↓ để đổi thứ tự, gạt công tắc để ẩn/hiện.':'Use ↑ ↓ to reorder, the switch to show or hide.','Cảnh báo (vượt ngân sách, hạn nợ)':'Alerts (over budget, debts due)','Thẻ tổng chi tháng':'Monthly total card','Chuỗi ngày ghi chép':'Logging streak','Giao dịch gần đây':'Recent transactions','Linh vật Bông':'Bông mascot','Hiện Bông ở góc màn hình':'Show Bông in the corner','Bông chào mỗi ngày':'Daily hello from Bông','Ẩn Bông thì vẫn chat được trong Cài đặt → Trò chuyện với Bông.':'Hidden Bông can still chat in Settings → Chat with Bông.','Khôi phục mặc định':'Reset to default','Lên':'Up','Xuống':'Down','Ẩn/hiện':'Show/hide',
+  // đơn vị, bảng màu, hồ sơ, PIN, email
+  'Mỗi khoản tiền sẽ được quy ra mấy món này. Sửa giá cho đúng với cậu (ví dụ lương làm thêm 1 giờ).':'Amounts are converted into these items. Set prices that fit you (e.g. one hour of part-time pay).','+ Thêm đơn vị':'+ Add unit','Dùng mặc định':'Use defaults','tên':'name','giá':'price',
+  'Bấm Xáo màu để ra bảng màu mới. Khoá 🔒 màu ưng ý rồi xáo tiếp. Chạm vào dải màu để sao chép mã.':'Tap Shuffle for a new palette. Lock 🔒 colours you like and shuffle again. Tap a swatch to copy its code.','Spent · xem trước':'Spent · preview','−45k trà sữa':'−45k milk tea','Đào cam':'Peach','Bạc hà':'Mint','Oải hương':'Lavender','Biển xanh':'Ocean','Chanh vàng':'Lemon','Hoàng hôn':'Sunset','Kẹo bông':'Cotton candy','Cà phê sữa':'Milk coffee','Dâu tây':'Strawberry','Tối giản':'Minimal','Chạm vào ô màu để chọn bất kỳ màu nào. Màu đã chọn sẽ tự khoá khi xáo.':'Tap a swatch to pick any colour. Picked colours stay locked when you shuffle.',
+  'Bông sẽ gọi cậu bằng tên này trong lời chào.':'Bông will greet you by this name.','VD: Thư':'e.g. Thư','4 đến 6 số, dùng mỗi khi mở app':'4 to 6 digits, used each time you open the app','Mã PIN 6 số':'6-digit PIN','Tính năng gửi email cần kết nối Google Sheets (Apps Script sẽ gửi email từ chính tài khoản Google của cậu).':'Email reminders need Google Sheets (Apps Script sends them from your own Google account).',
+  // tủ đồ
+  'Đạt huy hiệu để mở khoá đồ mới cho Bông':'Earn badges to unlock new outfits for Bông','Theo mùa':'Seasonal','Nơ xanh':'Blue bow','Đã mở':'Unlocked','Mũ len':'Beanie','Kính tròn':'Round glasses','Áo hoodie':'Hoodie','Vương miện':'Crown','Khăn quàng':'Scarf','Mũ đầu bếp':'Chef hat','Huy chương':'Medal','Cánh thiên thần':'Angel wings','Áo choàng':'Cape',
+  // Wrapped
+  'Sổ chi tiêu · Wrapped':'Sổ chi tiêu · Wrapped','của cậu':'for you','Cùng xem lại tháng vừa rồi.':"Let's look back at last month.",'Chạm để xem tiếp · giữ để dừng':'Tap to continue · hold to pause','Tiền đi đâu nhiều nhất':'Where the money went','Nhịp tiêu trong tuần':'Your weekly rhythm','trung bình':'average','Ba khoản lớn nhất':'Top three expenses','Ngày không tiêu đồng nào':'No-spend days','ngày':'days','Tháng sau thử thêm vài ngày nghỉ tiêu.':'Try a few more no-spend days next month.','Bậc thầy tiết kiệm':'Savings master','📸 Lưu ảnh':'📸 Save image',
+  'Chỉ lưu trên máy. Dữ liệu nằm trên máy này':'Saved on this device only. Data is on this device','Hiện dữ liệu chỉ lưu trên máy này. Kết nối Google Sheets để không sợ mất và xem được trên máy tính. Dữ liệu đang có sẽ được đẩy lên Sheets.':"Right now your data is only on this device. Connect Google Sheets so you don't lose it and can see it on a computer. Existing data will be uploaded to Sheets.",
+  'Khi app ngân hàng báo có giao dịch, điện thoại tự gửi nội dung thông báo về Google Sheets. Bông đọc số tiền, tiền vào hay ra, nội dung, rồi ghi vào sổ và tự đoán danh mục, ví. Giao dịch tự ghi có nhãn':'When your bank app sends a notification, your phone forwards it to Google Sheets. Bông reads the amount, whether money came in or out and the note, logs it and guesses the category and wallet. Auto-logged entries have the tag',
+  'Dán một thông báo ngân hàng, ví dụ: TK 0123|GD: -45,000VND 02/12 12:10|SD: 5,430,000VND|ND: TRA SUA':'Paste a bank notification, e.g. TK 0123|GD: -45,000VND 02/12 12:10|SD: 5,430,000VND|ND: TRA SUA','Hoàn thành rồi! 🎉':'Completed! 🎉',
+  // trợ giúp
+  'Chính sách quyền riêng tư':'Privacy policy','Điều khoản sử dụng':'Terms of use','Chạm vào từng mục để xem cách dùng.':'Tap a topic to see how it works.'
+});
+const ENDAY={'Thứ Hai':'Monday','Thứ Ba':'Tuesday','Thứ Tư':'Wednesday','Thứ Năm':'Thursday','Thứ Sáu':'Friday','Thứ Bảy':'Saturday','Chủ nhật':'Sunday','thứ hai':'Monday','thứ ba':'Tuesday','thứ tư':'Wednesday','thứ năm':'Thursday','thứ sáu':'Friday','thứ bảy':'Saturday','chủ nhật':'Sunday'};
+const ENPART={'sáng sớm':'early morning','buổi sáng':'morning','buổi chiều':'afternoon','chiều tối':'early evening','buổi tối':'evening'};
+const ENFLAME={'lửa cam':'orange flame','lửa hồng':'pink flame','lửa tím':'purple flame','lửa xanh':'blue flame','lửa ngọc':'teal flame','lửa vàng':'gold flame','lửa cầu vồng':'rainbow flame'};
+const ENKIND={'Cho vay':'Lent','Đi vay':'Borrowed','Cho mượn':'Lent','Mượn':'Borrowed','Ứng trước cho':'Advanced to','Được ứng trước':'Got an advance'};
+const ENNO={'trà sữa':'milk tea','mua sắm':'shopping','tiêu gì':'spending','giải trí':'entertainment','cafe':'coffee'};
+const ENC={'Nền':'Background','Màu nhạt':'Light','Màu chính':'Main','Màu nhấn':'Accent','Nhấn nhạt':'Light accent'};
+const DAYRX='(Thứ Hai|Thứ Ba|Thứ Tư|Thứ Năm|Thứ Sáu|Thứ Bảy|Chủ nhật)';
+ENRX.push(
+  [new RegExp('^'+DAYRX+' (\\d+–\\d+h): (.+?)( · (\\d+) khoản)?$'),(m,d,h,v,x,n)=>`${ENDAY[d]} ${h}: ${v==='chưa chi'?'nothing spent':v}${n?' · '+n+' entries':''}`],
+  [new RegExp('^'+DAYRX+' (sáng sớm|buổi sáng|buổi chiều|chiều tối|buổi tối) (\\d+–\\d+h)$'),(m,d,p,h)=>`${ENDAY[d]} ${ENPART[p]} ${h}`],
+  [/^là lúc cậu chi nhiều nhất \((.+) trong (\d+) ngày, (\d+) khoản\)\.$/,'is when you spend the most ($1 in $2 days, $3 entries).'],
+  [/^(.+) (\S+ ₫), đang tính$/,'$1 $2, included'],
+  [/^So cùng kỳ \((.+?)\) (.+): tổng (.+)$/,'Same days ($1) of $2: total $3'],
+  [/^(▲|▼) (.+) so với tháng trước$/,'$1 $2 vs last month'],
+  [/^· giảm (.+)$/,'· down $1'],[/^· tăng (.+)$/,'· up $1'],
+  [/^khoảng (.+)$/,'about $1'],[/^dư khoảng (.+)$/,'about $1 left'],[/^Đã chi (.+)$/,'Spent $1'],[/^Ngân sách (.+)$/,'Budget $1'],
+  [/^Để vừa ngân sách, (\d+) ngày còn lại mỗi ngày tiêu tối đa$/,'To stay on budget, for the remaining $1 days spend at most'],
+  [/^\. Đã tính cả (.+) khoản định kỳ sắp tới\.(?: Mới đầu tháng nên em dựa thêm vào mức chi các tháng trước \(~(.+)\/ngày)?/,(m,a,b)=>`. Includes ${a} of upcoming recurring items.`+(b?` It's early in the month, so I also used your previous months (~${b}/day`:'')],
+  [/^Mới đầu tháng nên em dựa thêm vào mức chi các tháng trước \(~(.+)\/ngày\)\.?$/,"It's early in the month, so I also used your previous months (~$1/day)."],
+  [/^Ghi một khoản (hôm nay để giữ lửa|để nhóm lửa) · (?:còn (\d+) ngày tới (lửa [^·]+?)|mốc cao nhất rồi)((?: · .*)?)$/,(m,a,n,f,rest)=>(a.startsWith('hôm')?'Log something today to keep the flame':'Log something to light the flame')+' · '+(n?`${n} day${n>1?'s':''} to ${ENFLAME[f]||f}`:'top milestone reached')+rest.replace(/ · (\d+) thử thách/,' · $1 challenges')],
+  [/^(\d+)% · (.+)\/ngày$/,'$1% · $2/day'],[/^Còn (\d+) ngày · (.+)\/ngày$/,'$1 days left · $2/day'],
+  [/^(.+): nạp, rút, chuyển tiền$/,'$1: top up, withdraw, move'],
+  [/^(.*(?:Cậu trả |trả cậu ).*)$/,(m,x)=>x.replace(/Cậu trả /g,'You owe ').replace(/ trả cậu /g,' owes you ').replace(/\(quá hạn\)/g,'(overdue)')],
+  [/^Quá hạn (\d+) ngày$/,'Overdue by $1 days'],[/^Hạn (.+)$/,'Due $1'],[/^còn lại \/ (.+)$/,'left / $1'],
+  [/^(Cho vay|Đi vay|Cho mượn|Mượn|Ứng trước cho|Được ứng trước)( · (.+))?$/,(m,k,x,r)=>ENKIND[k]+(r?' · '+r.replace(/^lãi /,'interest '):'')],
+  [/^(\d+) hoá đơn · (\d+) người$/,'$1 bills · $2 people'],[/^Được trả lại (.+)$/,'You get back $1'],[/^Phải trả thêm (.+)$/,'You still owe $1'],
+  [/^(🧋 )?(\d+) ngày không (trà sữa|mua sắm|tiêu gì|giải trí|cafe)$/,(m,e,n,w)=>`${e||''}${n} days without ${ENNO[w]}`],
+  [/^Không chi danh mục (.+)$/,'No spending on $1'],
+  [/^Tuần 1 bỏ 10k, tuần 2 bỏ 20k… cuối năm có (.+)$/,'Week 1 save 10k, week 2 save 20k… $1 by year end'],
+  [/^Bật · (\d+)%$/,'On · $1%'],[/^Sổ chi tiêu · (\d+) giao dịch$/,'Sổ chi tiêu · $1 transactions'],
+  [/^Hiện có (\d+) giao dịch, (\d+) dòng dữ liệu\.$/,'Currently $1 transactions, $2 rows of data.'],
+  [/^(Nền|Màu nhạt|Màu chính|Màu nhấn|Nhấn nhạt) (#\w+) — (sao chép|khoá)$/,(m,a,c,x)=>`${ENC[a]} ${c} — ${x==='khoá'?'lock':'copy'}`],
+  [/^(.+) \(chưa mở khoá\)$/,(m,x)=>(EN[x]||x)+' (locked)'],
+  [/^Tổng chi tháng (\d+)$/,'Total spent in month $1'],[/^Tháng (\d+)$/,'Month $1'],[/^(\d+) khoản chi$/,'$1 expenses'],[/^~(.+)\/ngày$/,'~$1/day'],
+  [new RegExp('^'+DAYRX+' là ngày tốn nhất$'),(m,d)=>`${ENDAY[d]} is your priciest day`],[/^mỗi (thứ \S+|chủ nhật)$/,(m,d)=>'every '+(ENDAY[d]||d)],
+  [/^Còn dư (.+) so với ngân sách$/,'$1 under budget'],[/^Vượt (.+) so với ngân sách$/,'$1 over budget'],[/^Danh hiệu tháng (\d+)$/,'Title for month $1'],
+  [/^(.+) đã chi$/,'$1 spent'],[/^(\d+) khoản$/,'$1 entries'],[/^(\d+) ngày nghỉ tiêu$/,'$1 no-spend days'],[/^(\d+) ngày có ghi$/,'$1 days logged'],
+  [/^(\d+) thay đổi chưa lên Google\. Chạm để đồng bộ\.$/,'$1 changes not on Google yet. Tap to sync.'],
+  [/^(\d+) thay đổi đang chờ\. Chạm Đồng bộ để gửi lên và lấy bản mới nhất$/,'$1 changes pending. Tap Sync to send them and get the latest'],
+  [/^(\d+) thay đổi sẽ được gửi ngay$/,'$1 changes will be sent shortly'],
+  [/^Nhận từ (.+)$/,'From $1'],[/^Chuyển sang (.+)$/,'Moved to $1'],[/^Đã chuyển (.+) sang (.+)$/,'Moved $1 to $2'],[/^Đã nạp (.+) vào (.+)$/,'Added $1 to $2'],[/^Đã rút (.+) khỏi (.+)$/,'Withdrew $1 from $2'],[/^Đã chỉnh số dư (.+) thành (.+)$/,'Set $1 balance to $2'],
+  [/^Đã bỏ (.+) vào hũ 🫙( · lấy từ (.+))?$/,(m,a,x,w)=>`Added ${a} to the jar 🫙${w?' · from '+w:''}`],
+  [/^Đã phục hồi (\d+) giao dịch ✓$/,'Restored $1 transactions ✓']
+);
+
 /* ===== 99-start.js ===== */
 /* ---------- khởi động ---------- */
 let afterLogin=null;   // v3.3: việc cần làm tiếp sau khi đăng nhập Google lại (vd mở màn xoá dữ liệu)
@@ -2489,10 +2663,14 @@ function start(){
   if(gc&&gc.ok&&(!cfg||cfg.mode!=='google'))return gSetup();
   if(gc&&!gc.ok&&(!cfg||cfg.mode!=='google'))setTimeout(()=>toast(gc.error==='access_denied'?'Cậu chưa cho phép quyền nên chưa đăng nhập được':'Đăng nhập Google chưa thành công, thử lại nhé'),600);
   if(gc){if(gc.ok&&cfg&&cfg.mode==='google'&&LS.get('ct_gafter','')==='wipe')afterLogin='wipe';LS.del('ct_gafter')}
-  if(cfg&&cfg.mode==='google'&&gOn()&&!gc&&!gTok()&&navigator.onLine&&Date.now()-LS.get('ct_gbounce',0)>120000)return gAuth(true);
+  // v3.4: Google đòi xác nhận sau khi người dùng chạm đồng bộ → mở màn chọn tài khoản
+  const tap=LS.get('ct_gtap',0);LS.del('ct_gtap');
+  if(gc&&!gc.ok&&cfg&&cfg.mode==='google'&&tap&&Date.now()-tap<120000&&/required|consent/.test(gc.error||''))return gAuth(false);
+  // v3.4: mở app là hiện ngay dữ liệu trên máy. Chỉ tự chuyển qua Google khi còn thay đổi chưa gửi lên.
+  if(cfg&&cfg.mode==='google'&&gOn()&&!gc&&!gTok()&&Q.length&&navigator.onLine&&Date.now()-LS.get('ct_gbounce',0)>120000)return gAuth(true);
   if(!cfg){G={step:'welcome',buf:'',first:'',err:''};return gate()}
   ensureRecurring();
-  if(pin&&cfg.mode!=='demo'){G={step:'unlock',buf:'',first:'',err:''};gate()}else{document.body.classList.remove('gated');render();sync();postLogin()}
+  if(pin&&cfg.mode!=='demo'){G={step:'unlock',buf:'',first:'',err:''};gate();sync()}else{document.body.classList.remove('gated');render();sync();postLogin()}
 }
 start();
 }

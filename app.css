@@ -1,4 +1,4 @@
-/* Sổ chi tiêu v3.3. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
+/* Sổ chi tiêu v3.5. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
 /* ===== 00-base.css ===== */
 /*
 VOICE: dễ thương nhưng gọn gàng, như một cuốn sổ chi tiêu pastel
@@ -1039,3 +1039,12 @@ body.noico .lirow .ri{display:none}
 .wipe{text-align:center}.wipe .ico,.wipe>i{font-size:40px;display:block;margin:4px auto 6px}
 .wipe p{margin:6px 0}
 .chk{display:flex;gap:10px;align-items:center;font-weight:700;margin:12px 2px}.chk input{width:20px;height:20px;accent-color:var(--danger)}
+.paids{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.dot.idle,.u08-dot.idle{background:#9aa0b8}
+.banner.soft{background:var(--card);border:1.5px dashed var(--line,#d8d4e8)}
+.wml{display:flex;flex-direction:column;gap:2px}
+.wm{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line,#eee)}
+.wm>div{flex:1;min-width:0}.wm b{display:block;font-size:14px}.wm small{color:var(--muted);font-size:12px}
+.wm .num{font-weight:800}.wm .pos{color:var(--good,#2fae74)}.wm .neg{color:var(--danger)}
+.bkc{margin:0 0 12px}.bkc>b{font-size:16px}.bkc .btn{margin-top:8px}
+.bkpick{display:flex;align-items:center;justify-content:center;cursor:pointer}

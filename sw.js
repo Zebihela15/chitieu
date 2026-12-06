@@ -1,6 +1,6 @@
 // Lưu sẵn giao diện để mở được khi mất mạng. Không đụng tới request gửi lên Google Sheets.
-const CACHE = 'chitieu-v3.3';
-const CORE = ['./', './index.html', './app.css?v=3.3', './app.js?v=3.3', './boot.js?v=3.3', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'chitieu-v3.5';
+const CORE = ['./', './index.html', './app.css?v=3.5', './app.js?v=3.5', './boot.js?v=3.5', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -12,19 +12,27 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const font = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !font) return;
+  const put = (key, r) => { if (r && r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); } return r; };
   if (url.pathname.endsWith('/config.js')) {
     // config.js do người cài tự sửa: lấy bản mới nhất, mất mạng thì dùng bản đã lưu
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put('./config.js', c)); return r; }).catch(() => caches.match('./config.js')));
+    e.respondWith(fetch(req).then(r => put('./config.js', r)).catch(() => caches.match('./config.js')));
     return;
   }
+  // Trang của app (./ hoặc index.html): mạng trước, mất mạng dùng bản đã lưu
+  const scope = new URL(self.registration.scope).pathname;
+  const isApp = url.pathname === scope || url.pathname === scope + 'index.html';
+  if (isApp && (req.mode === 'navigate' || url.pathname.endsWith('.html'))) {
+    e.respondWith(fetch(req).then(r => put('./index.html', r)).catch(() => caches.match('./index.html')));
+    return;
+  }
+  // Trang khác (privacy, terms, xoá dữ liệu…): lưu theo đúng đường dẫn, không bao giờ đè lên app
   if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
-    // Mạng trước để luôn có bản mới; mất mạng thì dùng bản đã lưu
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put('./index.html', c)); return r; })
-      .catch(() => caches.match('./index.html')));
+    const key = url.origin + url.pathname;
+    e.respondWith(fetch(req).then(r => put(key, r)).catch(() => caches.match(key)));
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
-    if (r.ok || r.type === 'opaque') { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); }
+    if (r.ok || (font && r.type === 'opaque')) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); }
     return r;
   })));
 });
