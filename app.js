@@ -664,7 +664,7 @@ function gate(){
     ${G.step==='old'?'<button class="btn red" data-act="gCancel">Huỷ</button>':''}`}
   g.innerHTML=`<div class="gw">${h}</div>`;
 }
-function unlockDone(){G={step:'',buf:'',first:'',err:''};document.body.classList.remove('gated');$('#gate').innerHTML='';render();sync();if(typeof postLogin==='function')postLogin()}
+function unlockDone(){G={step:'',buf:'',first:'',err:''};document.body.classList.remove('gated');$('#gate').innerHTML='';render();sync();if(typeof postLogin==='function')postLogin();if(typeof muAutoStart==='function')muAutoStart()}
 
 /* ===== 07-views.js ===== */
 /* ---------- hiển thị chính ---------- */
@@ -2655,19 +2655,22 @@ ENRX.push(
 );
 Object.assign(EN,{'Nhạc':'Music','Trung tâm nhạc':'Music center','Tìm bài, album theo mùa, nghe khi ghi chép':'Search songs, seasonal albums, listen while logging','Đang phát':'Playing','Tạm dừng':'Paused','Chưa phát bài nào':'Nothing playing','Thêm bài hoặc chọn trong Nghe nhanh':'Add songs or pick from Quick picks','Tìm bài, nghệ sĩ, dán link YouTube':'Search songs, artists, paste a YouTube link','＋ Thêm file nhạc':'＋ Add music files','Nghe nhanh':'Quick picks','Thư viện':'Library','Album mùa':'Seasonal albums','Hàng đợi':'Queue','Trong thư viện':'In your library','Link YouTube':'YouTube link','Thêm và phát bài từ link này':'Add and play this link','Thêm API key để tìm trên YouTube':'Add an API key to search YouTube','Hoặc dán link YouTube vào ô tìm':'Or paste a YouTube link in the search box','Đang tìm…':'Searching…','Không thấy bài nào':'No songs found','Không thấy bài nào trên YouTube':'Nothing found on YouTube','Tìm trên YouTube':'Search YouTube','Đã có API key':'API key added','Cần YouTube API key':'Needs a YouTube API key','Xoá hàng đợi':'Clear queue','Phát tiếp theo':'Play next','Thêm vào album mùa':'Add to seasonal album','Mở trên YouTube':'Open on YouTube','Xoá khỏi thư viện':'Remove from library','▶ Phát tất cả':'▶ Play all','Phát ngẫu nhiên':'Shuffle','＋ Thêm bài từ thư viện':'＋ Add from library','Chọn bài':'Choose songs','Lưu album':'Save album','Đã thêm':'Added','✓ Đã thêm':'✓ Added','Thêm':'Add','Sẽ phát tiếp theo':'Playing next','Đã thêm vào thư viện':'Added to library','Lưu':'Save','Xoá key':'Remove key','Thư viện còn trống. Thêm file nhạc trên máy hoặc tìm bài trên YouTube ở ô phía trên.':'Your library is empty. Add music files from this device or search YouTube above.','Hàng đợi trống. Bấm phát một bài hoặc một album để bắt đầu.':'The queue is empty. Play a song or an album to start.','Album còn trống. Bấm “Thêm bài” để chọn từ thư viện.':'This album is empty. Tap “Add” to pick from your library.','Đồng bộ':'Sync','Dữ liệu trên máy':'Data on this device','Bài trước':'Previous','Bài tiếp':'Next','Phát':'Play','Âm lượng':'Volume'});
 ENRX.push([/^Phát nhạc (.+)$/,'Play $1 music'],[/^(\d+) bài$/,'$1 songs'],[/^(\d+) bài · đang mùa$/,'$1 songs · this season'],[/^Đã thêm (\d+) bài vào thư viện$/,'Added $1 songs to the library'],[/^Lần gần nhất: (.+)$/,'Last: $1']);
+Object.assign(EN,{'Tự phát khi mở app':'Autoplay when opening the app','Nhạc mùa hoặc Nghe nhanh, ưu tiên file nhạc trên máy':'Seasonal music or Quick picks, music files first','Trình duyệt chỉ cho phát tiếng sau lần chạm đầu tiên, nên nhạc bắt đầu khi cậu chạm vào app. Trên iPhone, âm lượng theo nút bấm của máy.':'Browsers only allow sound after your first tap, so music starts when you touch the app. On iPhone, volume follows the device buttons.','Dán link YouTube vào ô tìm để thêm bài':'Paste a YouTube link in the search box to add a song'});
 
 /* ===== 27-music.js ===== */
 /* ===== v4.1: Âm nhạc — thư viện chung (file nhạc của cậu + bài YouTube), hàng đợi, album theo mùa =====
    File nhạc nằm trong IndexedDB trên máy (không đồng bộ lên Sheets). Bài YouTube phát bằng trình phát chính thức
    của YouTube, khung video luôn hiện trên màn hình (tối thiểu 200×200) theo điều khoản của YouTube. */
 const MSEAS=[['tet','Tết','🧧'],['valentine','Valentine','💝'],['phunu','8/3 · 20/10','🌹'],['xuan','Mùa xuân','🌸'],['he','Mùa hè','🏖️'],['trungthu','Trung thu','🏮'],['thu','Mùa thu','🍁'],['halloween','Halloween','🎃'],['noel','Giáng sinh','🎄'],['dong','Mùa đông','❄️']];
-const MUDEF=()=>({tracks:[],albums:{},q:[],qi:-1,sh:false,rp:'all',vol:.8,recent:[],ytKey:''});
+const MUDEF=()=>({tracks:[],albums:{},q:[],qi:-1,sh:false,rp:'all',vol:.8,recent:[],ytKey:'',auto:true,autoVol:.25});
 let MU=Object.assign(MUDEF(),LS.get('ct_music',{}));
 const muSave=()=>LS.set('ct_music',MU);
 const muT=id=>MU.tracks.find(t=>t.id===id);
 const muNorm=s=>bankNorm(s).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const mfmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
-const ytKey=()=>String(MU.ytKey||(window.SO_CONFIG&&window.SO_CONFIG.youtubeKey)||'').trim();
+const cfgYtKey=()=>String((window.SO_CONFIG&&window.SO_CONFIG.youtubeKey)||'').trim();   // key có sẵn trong config.js: ai dùng app cũng tìm được
+const ytKey=()=>String(MU.ytKey||cfgYtKey()).trim();
+const ytErr=c=>({quota:'Hết lượt tìm YouTube hôm nay. Mai thử lại, hoặc dán link bài hát.',ref:'Key đang chặn trang này. Trong Google Cloud › Credentials › key › Website restrictions, thêm: '+location.origin+location.pathname.replace(/[^/]*$/,'')+'*',off:'Dự án Google Cloud chưa bật YouTube Data API v3.',key:'API key không đúng hoặc đã bị xoá.'}[c]||'Chưa tìm được trên YouTube, kiểm tra mạng nhé.');
 const muSeason=()=>season()||autoSeason(true);
 /* ---- lưu file nhạc trong IndexedDB ---- */
 let idbP=null;
@@ -2761,11 +2764,17 @@ function muLocal(q){const n=muNorm(q);if(!n)return [];const w=n.split(' ');retur
 const ytCache=new Map();
 async function muYtSearch(q){const k=muNorm(q);if(ytCache.has(k))return ytCache.get(k);const key=ytKey();if(!key)return null;
   const u=`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&videoEmbeddable=true&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`;
-  const r=await fetch(u),j=await r.json().catch(()=>({}));
-  if(!r.ok){const re=(j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason)||'';throw new Error(/quota/i.test(re)?'quota':/key|forbidden|denied/i.test(re+(j.error&&j.error.message||''))?'key':'yt')}
+  const r=await fetch(u,{referrerPolicy:'no-referrer-when-downgrade'}),j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=j.error||{},all=JSON.stringify(e);throw new Error(/quota/i.test(all)?'quota':/REFERRER|referer/i.test(all)?'ref':/SERVICE_DISABLED|has not been used|is disabled/i.test(all)?'off':/key|forbidden|denied|invalid/i.test(all)?'key':'yt')}
   const tx=document.createElement('textarea'),dec=s=>{tx.innerHTML=s;return tx.value};
   const out=(j.items||[]).filter(i=>i.id&&i.id.videoId).map(i=>({ytId:i.id.videoId,title:dec(i.snippet.title),artist:dec(i.snippet.channelTitle)}));
   ytCache.set(k,out);if(ytCache.size>40)ytCache.delete(ytCache.keys().next().value);return out}
+/* ---- tự phát khi mở app: chờ lần chạm đầu tiên (trình duyệt cấm tự phát có tiếng), âm lượng nhỏ ---- */
+let muAutoDone=false;
+function muAutoStart(){if(muAutoDone||!MU.auto||MP.cur||!MU.tracks.length||!cfg||document.body.classList.contains('gated'))return false;muAutoDone=true;
+  const s=muSeason(),al=(MU.albums[s]||[]).filter(muT),list=al.length?al:muPicks(),files=list.filter(id=>muT(id).src==='file'),pool=files.length?files:list;if(!pool.length)return false;
+  const first=pool[Math.floor(Math.random()*pool.length)];muVol(MU.autoVol);muPlayId(first,{queue:pool});return true}
+{const go=e=>{if(muAutoDone){document.removeEventListener('pointerdown',go,true);return}if(e&&e.target&&e.target.closest&&e.target.closest('#di,.mu,#muCard,#gate')){if(!e.target.closest('#gate'))muAutoDone=true;return}if(muAutoStart())document.removeEventListener('pointerdown',go,true)};document.addEventListener('pointerdown',go,true)}
 
 /* ===== 28-music-ui.js ===== */
 /* ===== v4.1: Trung tâm nhạc ===== */
@@ -2799,7 +2808,8 @@ function musicSheet(){openSheet({title:'Nhạc',html:()=>{const s=muSeason(),sn=
   <div class="mu-adds"><label class="btn ghost mu-addf">＋ Thêm file nhạc<input type="file" id="muFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden></label></div>
   ${picks.length?`<div class="ct mu-h">Nghe nhanh</div>${al.length?`<button class="mu-seas" data-act="muPlayAlb" data-k="${s}"><span>${sn?sn[2]:'🎵'}</span><b>Phát nhạc ${esc(sn?sn[1]:'mùa này')}</b><small>${al.length} bài</small></button>`:''}<div class="mu-picks">${picks.map(t=>`<button class="mu-pk ${MP.cur&&MP.cur.id===t.id?'is-on':''}" data-act="muPlay" data-id="${esc(t.id)}" data-ctx="picks"><span class="mu-pa">${muArt(t)}</span><b>${esc(t.title)}</b></button>`).join('')}</div>`:''}
   ${tabs}<div class="mu-list">${body}</div>
-  <div class="mu-foot"><button class="mu-keyrow" data-act="muKey"><span class="mu-ra mu-rk">${MI.yt}</span><span class="mu-rt"><b>Tìm trên YouTube</b><small>${ytKey()?'Đã có API key':'Cần YouTube API key'}</small></span><span class="mu-chev">›</span></button>
+  <div class="mu-foot"><div class="mu-auto card"><div class="mu-ah"><span class="mu-rt"><b>Tự phát khi mở app</b><small>Nhạc mùa hoặc Nghe nhanh, ưu tiên file nhạc trên máy</small></span><button class="tg2 ${MU.auto?'on':''}" data-act="muAutoTg" role="switch" aria-checked="${!!MU.auto}" aria-label="Tự phát khi mở app"><i></i></button></div>
+  ${MU.auto?`<label class="mu-vol"><span class="mu-al">Âm lượng</span><input type="range" min="5" max="80" value="${Math.round(MU.autoVol*100)}" id="muAutoVol" aria-label="Âm lượng khi tự phát"><b id="muAutoV">${Math.round(MU.autoVol*100)}%</b></label><p class="note">Trình duyệt chỉ cho phát tiếng sau lần chạm đầu tiên, nên nhạc bắt đầu khi cậu chạm vào app. Trên iPhone, âm lượng theo nút bấm của máy.</p>`:''}</div>
   <p class="note">Bài YouTube phát bằng trình phát của YouTube, khung video luôn hiện khi đang phát. Dùng tính năng YouTube nghĩa là cậu đồng ý với <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Điều khoản dịch vụ của YouTube</a> và <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>. File nhạc chỉ lưu trên máy này, không đồng bộ.</p></div></div>`},
   bind:()=>{muBind();ytPlace();const q=$('#muQ');if(q&&ui.mq)muSearchNow(ui.mq)}})}
 /* vẽ lại phần đang phát mà không dựng lại cả màn (giữ chữ đang gõ trong ô tìm) */
@@ -2817,7 +2827,7 @@ function muBindGlass(){const sk=$('#muSk'),v=$('#muVol');if(v)v.oninput=()=>muVo
   sk.addEventListener('pointerup',end);sk.addEventListener('pointercancel',end);sk.addEventListener('lostpointercapture',end);
   sk.addEventListener('keydown',e=>{if(!MP.cur)return;const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,PageUp:30,PageDown:-30}[e.key];let t=MP.t;if(e.key==='Home')t=0;else if(e.key==='End')t=Math.max(0,MP.dur-1);else if(d)t=Math.max(0,Math.min(MP.dur-1,t+d));else return;e.preventDefault();muSeek(t)})}
 let muQT=0;
-function muBind(){muBindGlass();const q=$('#muQ'),f=$('#muFile');
+function muBind(){muBindGlass();const q=$('#muQ'),f=$('#muFile'),av=$('#muAutoVol');if(av)av.oninput=()=>{MU.autoVol=av.value/100;$('#muAutoV').textContent=av.value+'%';muSave()};
   if(q)q.oninput=()=>{ui.mq=q.value;clearTimeout(muQT);muSearchNow(q.value,true)};
   if(f)f.onchange=async()=>{const n=await muAddFiles([...f.files]);f.value='';if(n){snd('save');toast('Đã thêm '+n+' bài vào thư viện');ui.mtab='lib';refreshSheet()}else toast('Không có file nhạc nào hợp lệ')}}
 function muResRow(t,html){return html}
@@ -2825,12 +2835,12 @@ async function muSearchNow(v,typing){const box=$('#muRes');if(!box)return;v=Stri
   const yid=ytIdFrom(v),loc=muLocal(v);
   let h='';if(yid)h+=`<div class="mu-rh">Link YouTube</div><button class="mu-rr" data-act="muYtLink" data-y="${esc(yid)}"><span class="mu-ra"><img src="${ytThumb(yid)}" alt="" referrerpolicy="no-referrer"></span><span class="mu-rt"><b>Thêm và phát bài từ link này</b><small>${esc(yid)}</small></span></button>`;
   if(loc.length)h+=`<div class="mu-rh">Trong thư viện</div>`+loc.map(t=>`<button class="mu-rr" data-act="muPlay" data-id="${esc(t.id)}" data-ctx="lib"><span class="mu-ra">${muArt(t)}</span><span class="mu-rt"><b>${esc(t.title)}</b><small>${esc(t.artist||'')}</small></span></button>`).join('');
-  const yth=!yid&&v.length>=2?(ytKey()?`<div class="mu-rh">YouTube</div><div id="muYt"><p class="note mu-rl">Đang tìm…</p></div>`:`<div class="mu-rh">YouTube</div><button class="mu-rr mu-rk" data-act="muKey"><span class="mu-ra">${MI.yt}</span><span class="mu-rt"><b>Thêm API key để tìm trên YouTube</b><small>Hoặc dán link YouTube vào ô tìm</small></span></button>`):'';
+  const yth=!yid&&v.length>=2?(ytKey()?`<div class="mu-rh">YouTube</div><div id="muYt"><p class="note mu-rl">Đang tìm…</p></div>`:`<p class="note mu-rl">Dán link YouTube vào ô tìm để thêm bài</p>`):'';
   box.innerHTML=h+yth||'<p class="note mu-rl">Không thấy bài nào</p>';box.classList.add('is-open');
   if(!yid&&v.length>=2&&ytKey()){clearTimeout(muQT);muQT=setTimeout(async()=>{const el=$('#muYt');if(!el||ui.mq.trim()!==v)return;
     try{const r=await muYtSearch(v);if(!$('#muYt')||ui.mq.trim()!==v)return;
       $('#muYt').innerHTML=r&&r.length?r.map(x=>{const inLib=MU.tracks.some(t=>t.src==='yt'&&t.ytId===x.ytId);return `<div class="mu-rr2"><button class="mu-rr" data-act="muYtPlay" data-y="${esc(x.ytId)}" data-t="${esc(x.title)}" data-a="${esc(x.artist)}"><span class="mu-ra"><img src="${ytThumb(x.ytId)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="mu-rt"><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></span></button><button class="mu-ib ${inLib?'is-fav':''}" data-act="muYtAdd" data-y="${esc(x.ytId)}" data-t="${esc(x.title)}" data-a="${esc(x.artist)}" aria-label="${inLib?'Đã có trong thư viện':'Thêm vào thư viện'}">${inLib?'✓':'＋'}</button></div>`}).join(''):'<p class="note mu-rl">Không thấy bài nào trên YouTube</p>'}
-    catch(e){const m={quota:'Hết lượt tìm YouTube hôm nay. Mai thử lại, hoặc dán link bài hát.',key:'API key không dùng được. Kiểm tra lại key trong mục Tìm trên YouTube.'}[e.message]||'Chưa tìm được trên YouTube, kiểm tra mạng nhé.';const el2=$('#muYt');if(el2)el2.innerHTML=`<p class="note mu-rl">${m}</p>`}},typing?400:0)}}
+    catch(e){const m=ytErr(e.message);const el2=$('#muYt');if(el2)el2.innerHTML=`<p class="note mu-rl">${m}</p>`}},typing?400:0)}}
 function muAlbSheet(k){const n=MSEAS.find(x=>x[0]===k)||[k,k,'🎵'];openSheet({title:n[2]+' '+n[1],html:()=>{const ids=(MU.albums[k]||[]).filter(muT);
   return `${ids.length?`<div class="mu-abtn"><button class="btn" data-act="muPlayAlb" data-k="${k}">▶ Phát tất cả</button><button class="btn ghost" data-act="muPlayAlb" data-k="${k}" data-sh="1">Phát ngẫu nhiên</button></div>`:''}
   <div class="mu-list">${ids.length?ids.map(id=>`<div class="mu-qrow">${muRow(muT(id),'alb:'+k)}<button class="mu-ib mu-qx" data-act="muAlbX" data-k="${k}" data-id="${esc(id)}" aria-label="Bỏ khỏi album">✕</button></div>`).join(''):`<p class="note mu-empty">Album còn trống. Bấm “Thêm bài” để chọn từ thư viện.</p>`}</div>
@@ -2867,8 +2877,9 @@ Object.assign(A,{
   muYtPlay(el){const t=muAddYt(el.dataset.y,el.dataset.t,el.dataset.a);muPlayId(t.id);muPaint()},
   muYtAdd(el){if(MU.tracks.some(t=>t.src==='yt'&&t.ytId===el.dataset.y))return;muAddYt(el.dataset.y,el.dataset.t,el.dataset.a);el.textContent='✓';el.classList.add('is-fav');snd('pop');toast('Đã thêm vào thư viện')},
   muKey:muKeySheet,
+  muAutoTg(){MU.auto=!MU.auto;muSave();snd('tap');refreshSheet()},
   async muKeySave(){const k=$('#ytK').value.trim(),er=$('#ytKe');if(!k){er.textContent='Chưa nhập key';return}if(!/^AIza[\w-]{30,}$/.test(k)){er.textContent='Key YouTube thường bắt đầu bằng AIza…, kiểm tra lại nhé';return}MU.ytKey=k;muSave();ytCache.clear();
-    try{await muYtSearch('test music');snd('save');toast('Đã lưu key, tìm thử được rồi');popSheet()}catch(e){MU.ytKey='';muSave();er.textContent=e.message==='quota'?'Key đúng nhưng hôm nay đã hết lượt tìm.':'Key chưa dùng được. Kiểm tra đã bật YouTube Data API v3 và cho phép tên miền của app chưa.'}},
+    try{await muYtSearch('test music');snd('save');toast('Đã lưu key, tìm thử được rồi');popSheet()}catch(e){if(e.message==='quota'){snd('save');toast('Đã lưu key (hôm nay đã hết lượt tìm)');popSheet();return}MU.ytKey='';muSave();er.textContent=ytErr(e.message)}},
   muKeyDel(){MU.ytKey='';muSave();ytCache.clear();popSheet()},
   ytFloatX(){if(MP.yt)try{MP.yt.pauseVideo()}catch(e){}const h=$('#ytHost');if(h)h.className='ythost'}
 });
