@@ -4,14 +4,17 @@ const CORE = ['./', './index.html', './app.css?v=4.1', './app.js?v=4.1', './boot
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
+// Khi cập nhật: xoá bộ nhớ của bản cũ, giữ lại nhạc nền đã tải (chitieu-bgm)
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'chitieu-bgm').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
   const font = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !font) return;
+  // Nhạc nền: app tự lưu vào bộ nhớ riêng 'chitieu-bgm', service worker không đụng vào
+  if (url.pathname.includes('/music/')) return;
   const put = (key, r) => { if (r && r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); } return r; };
   if (url.pathname.endsWith('/config.js')) {
     // config.js do người cài tự sửa: lấy bản mới nhất, mất mạng thì dùng bản đã lưu

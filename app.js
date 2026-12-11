@@ -9,7 +9,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 /* ---------- phiên bản ---------- */
 const APPV={v:'4.1',name:'Giai Điệu',date:'12/12/2026'};
 const CHANGES=[
- ['4.1','Giai Điệu','12/12/2026',['Thêm Trung tâm nhạc (tab Tiện ích hoặc chạm Dynamic Island): thêm file nhạc trên máy hoặc tìm bài trên YouTube, kết quả hiện ngay khi đang gõ','Nghe nhanh: nhạc theo mùa, bài nghe gần đây, bài yêu thích, chạm một lần là phát','Album cho từng mùa do cậu tự chọn bài, đến mùa là có nút Phát nhạc mùa','Phát/tạm dừng, chuyển bài, ngẫu nhiên, lặp, yêu thích, hàng đợi, âm lượng, điều khiển từ màn hình khoá với file nhạc','Dynamic Island ở đầu màn hình: bài đang phát, tình trạng đồng bộ, thông báo của app. Chạm để mở rộng, vuốt ngang để đổi','Gỡ khung trang trí theo mùa của bản 4.0']],
+ ['4.1','Giai Điệu','12/12/2026',['Thêm Trung tâm nhạc (tab Tiện ích hoặc chạm Dynamic Island): thêm file nhạc trên máy hoặc tìm bài trên YouTube, kết quả hiện ngay khi đang gõ','Nghe nhanh: nhạc theo mùa, bài nghe gần đây, bài yêu thích, chạm một lần là phát','Album cho từng mùa do cậu tự chọn bài, đến mùa là có nút Phát nhạc mùa','Phát/tạm dừng, chuyển bài, ngẫu nhiên, lặp, yêu thích, hàng đợi, âm lượng, điều khiển từ màn hình khoá với file nhạc','Dynamic Island ở đầu màn hình: bài đang phát, tình trạng đồng bộ, thông báo của app. Chạm để mở rộng, vuốt ngang để đổi','Cài đặt › Âm thanh & nhạc nền: 4 kiểu hiệu ứng âm thanh, nhạc nền tự phát khi mở app, tự tạm dừng khi ẩn app, nghe được khi không có mạng','Bông trả lời thông minh không cần Apps Script khi app có sẵn khoá Gemini','Gỡ khung trang trí theo mùa của bản 4.0']],
  ['3.5','Hai Ví','06/12/2026',['Nạp, rút, chuyển ví và chỉnh số dư giờ là từng dòng riêng trong Lịch sử ví, xoá được để hoàn tác. Biểu đồ tài sản các tháng trước không còn bị nhảy số, hai máy cùng chuyển tiền không ghi đè nhau','Sao lưu & phục hồi toàn bộ dữ liệu bằng một file (Cài đặt › Sao lưu & phục hồi)','Đăng nhập Google: mở app là hiện ngay dữ liệu trên máy, chạm Đồng bộ khi cần. Có thay đổi chưa gửi thì app tự gửi lên','Gõ nhanh hiểu đúng “trà sữa 45k 10/11” và “45k 2 ly”; bỏ qua ngày không có thật như 29/02','Ô nhập tiền hiểu “1.500k” là 1,5 triệu','Bỏ vào hũ bằng nút nhanh giờ trừ tiền ở ví, tổng tài sản không còn tăng ảo','Chia bill: đánh dấu đã trả theo từng người nhận, không còn đánh dấu nhầm phần nợ người khác','Đang khoá PIN vẫn đồng bộ ngầm; đồng bộ Google đọc bảng tính ít hơn một lần','Sửa lỗi mở trang Chính sách rồi mất mạng thì lần sau app hiện nhầm trang đó','Đọc được ngày trong thông báo ngân hàng không ghi năm','Bổ sung tiếng Anh cho nhiều màn, có hướng dẫn tiếng Anh riêng','Cho phép phóng to màn hình, icon Android không bị cắt góc']],
  ['3.3','Khoá Bạc','06/12/2026',['Thêm nút Xoá dữ liệu trên Google (Cài đặt › Tài khoản Google): xoá vĩnh viễn bảng tính trong Drive và gỡ quyền của app, có thể xoá luôn dữ liệu trên máy','Đăng xuất giờ gỡ luôn quyền Google của app','Mã đăng nhập Google chỉ giữ trong phiên, đóng app là mất','Chặn mã chạy từ nguồn lạ trên trang app','Thêm trang hướng dẫn xoá dữ liệu và mục Xoá dữ liệu trong Trợ giúp']],
  ['3.2','Kẹo Ngọt','06/12/2026',['Thêm âm thanh “Kẹo ngọt”: ting khi lưu, cha-ching khi có tiền vào, tiếng xoá, lỗi, đồng bộ xong, ăn mừng; Bông có giọng píp píp riêng. Chỉnh trong Cài đặt › Âm thanh','Icon trong Cài đặt đổi sang kiểu nét đen trắng, đồng bộ với thanh menu','Wrapped tháng trước xem xong sẽ ẩn khỏi trang chủ (vẫn xem lại được trong Thống kê)']],
@@ -664,7 +664,7 @@ function gate(){
     ${G.step==='old'?'<button class="btn red" data-act="gCancel">Huỷ</button>':''}`}
   g.innerHTML=`<div class="gw">${h}</div>`;
 }
-function unlockDone(){G={step:'',buf:'',first:'',err:''};document.body.classList.remove('gated');$('#gate').innerHTML='';render();sync();if(typeof postLogin==='function')postLogin();if(typeof muAutoStart==='function')muAutoStart()}
+function unlockDone(){G={step:'',buf:'',first:'',err:''};document.body.classList.remove('gated');$('#gate').innerHTML='';render();sync();if(typeof postLogin==='function')postLogin();if(typeof bgmAuto==='function')bgmAuto()}
 
 /* ===== 07-views.js ===== */
 /* ---------- hiển thị chính ---------- */
@@ -737,7 +737,7 @@ function vHist(){
 function vSet(){
   const st=cloud()?(status==='ok'?'Đã đồng bộ':stLabel()):'Chỉ trên máy';
   const r=(act,ic,t,em,cl='')=>`<button class="row ${cl}" data-act="${act}"><i class="ri li">${liSvg(act)}</i><span>${t}</span><em>${em||''}</em></button>`;
-  return `<div class="grp"><h3>Chung</h3>${u48Html()}${u47Html()}${r('noicoTg','🔣','Hiện icon trước chữ',noico?'Tắt':'Bật')}${r('cuteTg','🧸','Icon danh mục',cuteIco?'Dễ thương':'Emoji')}${r('soundOpen','','Âm thanh',sndOn?'Bật · '+Math.round(sndVol*100)+'%':'Tắt')}${r('kwfxTg','✨','Hiệu ứng icon danh mục',kwFx?'Bật':'Tắt')}${r('profile','🙂','Hồ sơ',esc(PROF.name||''))}${r('palette','🖌️','Bảng màu app',PAL?'Tuỳ chỉnh':'Mặc định')}</div><div class="grp"><h3>Quản lý</h3>${r('setCats','🏷️','Danh mục',S.categories.length)}${r('setWals','👛','Ví & tài khoản',S.wallets.length)}${r('budget','🎯','Ngân sách',budget('')?fmtS(budget('')):'')}${r('setRec','🔁','Khoản định kỳ',S.recurring.length)}${r('layout','🧩','Tuỳ chỉnh giao diện','Ẩn/hiện, sắp xếp')}${r('units','🍜','Đơn vị quy đổi',UNITS.map(u=>u.e).join(' '))}${r('bunny','🐰','Trò chuyện với Bông','')}${r('remind','📧','Nhắc ghi chép qua email','')}${r('bankOpen','🏦','Tự ghi từ ngân hàng',(S.transactions.some(t=>String(t.src||'').startsWith('bank'))?'Đang chạy':'Chưa cài'))}${r('wardrobe','👗','Tủ đồ của Bông','')}${r('themeOpen','🎨','Giao diện theo mùa',SEASONS[season()][1]+(themePref==='auto'?' · tự động':''))}${r('chatClear','🐰','Xoá lịch sử chat với Bông',chat.length?chat.length+' tin':'')}</div>
+  return `<div class="grp"><h3>Chung</h3>${u48Html()}${u47Html()}${r('noicoTg','🔣','Hiện icon trước chữ',noico?'Tắt':'Bật')}${r('cuteTg','🧸','Icon danh mục',cuteIco?'Dễ thương':'Emoji')}${r('soundOpen','','Âm thanh & nhạc nền',sndOn?'Bật · '+Math.round(sndVol*100)+'%':'Tắt')}${r('kwfxTg','✨','Hiệu ứng icon danh mục',kwFx?'Bật':'Tắt')}${r('profile','🙂','Hồ sơ',esc(PROF.name||''))}${r('palette','🖌️','Bảng màu app',PAL?'Tuỳ chỉnh':'Mặc định')}</div><div class="grp"><h3>Quản lý</h3>${r('setCats','🏷️','Danh mục',S.categories.length)}${r('setWals','👛','Ví & tài khoản',S.wallets.length)}${r('budget','🎯','Ngân sách',budget('')?fmtS(budget('')):'')}${r('setRec','🔁','Khoản định kỳ',S.recurring.length)}${r('layout','🧩','Tuỳ chỉnh giao diện','Ẩn/hiện, sắp xếp')}${r('units','🍜','Đơn vị quy đổi',UNITS.map(u=>u.e).join(' '))}${r('bunny','🐰','Trò chuyện với Bông','')}${r('remind','📧','Nhắc ghi chép qua email','')}${r('bankOpen','🏦','Tự ghi từ ngân hàng',(S.transactions.some(t=>String(t.src||'').startsWith('bank'))?'Đang chạy':'Chưa cài'))}${r('wardrobe','👗','Tủ đồ của Bông','')}${r('themeOpen','🎨','Giao diện theo mùa',SEASONS[season()][1]+(themePref==='auto'?' · tự động':''))}${r('chatClear','🐰','Xoá lịch sử chat với Bông',chat.length?chat.length+' tin':'')}</div>
   <div class="grp"><h3>Dữ liệu</h3>${r('setConn','☁️',cfg.mode==='google'?'Tài khoản Google':'Google Sheets',st)}${cloud()?r('stat','🔄','Đồng bộ',syncAgo()):''}${r('backup','💾','Sao lưu & phục hồi',LS.get('ct_lastbk',0)?ago(LS.get('ct_lastbk',0)):'Chưa sao lưu')}${r('csv','📄','Xuất CSV','')}</div>
   <div class="grp"><h3>Bảo mật</h3>${cfg.mode==='demo'?'':r('setPin','🔑',pin?'Đổi mã PIN':'Tạo mã PIN','')+(pin?r('lockNow','🔒','Khoá ngay',''):'')}
   ${cfg.mode==='demo'?r('exitDemo','🚪','Thoát xem thử, bắt đầu dùng thật','','danger'):r('reset','🗑️','Đặt lại app trên máy này','','danger')}${r('whatsNew','🆕','Phiên bản','v'+APPV.v+' · '+APPV.name)}</div>
@@ -1251,12 +1251,13 @@ function localBrain(text){const low=text.toLowerCase(),q=parseQuick(text);
   if(q.amount)return{reply:'Em soạn sẵn rồi nè, cậu bấm Lưu nha 🐰',actions:[{kind:'add_tx',type:q.type,amount:q.amount,category:cat(q.categoryId).name,date:q.date,note:q.note}]};
   if(/nợ/.test(low)){const o=S.debts.filter(d=>!d.closed&&d.dir==='in');return{reply:o.length?'Đang nợ cậu nè:\n'+o.map(d=>`• ${d.person}: ${fmt(remainOf(d))}`).join('\n'):'Hiện chưa ai nợ cậu hết 🎈'}}
   const m=ymOf(today()),bc={};txIn(m).filter(t=>t.type==='expense').forEach(t=>{const n=cat(t.categoryId).name;bc[n]=(bc[n]||0)+t.amount});const top=Object.entries(bc).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  return{reply:(top.length?`Tháng này cậu chi nhiều nhất cho **${top[0][0]}** (${fmt(top[0][1])})${top[1]?`, sau đó là ${top[1][0]} (${fmtS(top[1][1])})`:''}. Dự báo cuối tháng khoảng ${fmtS(forecast().proj)} nha.`:'Tháng này chưa có khoản chi nào nè.')+'\n\n(Em đang ở chế độ đơn giản. Kết nối Google Sheets và thêm khoá Gemini để em hiểu cậu hơn nha 💗)'}}
+  return{reply:(top.length?`Tháng này cậu chi nhiều nhất cho **${top[0][0]}** (${fmt(top[0][1])})${top[1]?`, sau đó là ${top[1][0]} (${fmtS(top[1][1])})`:''}. Dự báo cuối tháng khoảng ${fmtS(forecast().proj)} nha.`:'Tháng này chưa có khoản chi nào nè.')+'\n\n(Em đang ở chế độ đơn giản. Thêm khoá Gemini (geminiKey trong config.js) để em hiểu cậu hơn nha 💗)'}}
 async function sendChat(text){text=String(text||'').trim();if(!text||aiBusy)return;
   chat.push({role:'me',text});aiBusy=true;saveChat();drawChat();const my=++chatTok;pbGen(true);const sr=$('#sugRow');if(sr&&!pbSugOn)sr.hidden=true;
   let res;
-  try{if(cfg.mode==='sheet'){const r=await api({action:'ai',model:pbModel,messages:chat.slice(-12).map(m=>({role:m.role,text:m.text})),context:aiContext()});
-      if(!r.ok)throw new Error(r.error);res=r}else{await new Promise(r=>setTimeout(r,500));res=localBrain(text)}}
+  try{const msgs=chat.slice(-12).map(m=>({role:m.role,text:m.text}));
+    if(cfg.mode==='sheet'){let r=await api({action:'ai',model:pbModel,messages:msgs,context:aiContext()});if(!r.ok&&r.error==='nokey'&&cfgGemKey())r=await gemChat(msgs,aiContext(),pbModel);if(!r.ok)throw new Error(r.error);res=r}
+    else if(cfgGemKey()){res=await gemChat(msgs,aiContext(),pbModel)}else{await new Promise(r=>setTimeout(r,500));res=localBrain(text)}}
   catch(e){const msg=String(e.message||e);res={reply:msg==='nokey'?'Em chưa có khoá Gemini nên chưa trả lời thông minh được 🥺 Cậu dán khoá vào dòng GEMINI_API_KEY trong Code.gs rồi triển khai lại nha. Trong lúc chờ, em vẫn ghi giúp được nè:\n\n'+localBrain(text).reply:msg==='offline'?'Mất mạng rồi cậu ơi 📡 Có mạng lại em trả lời liền nha.':'Em chưa trả lời được 🥺\n'+errText(msg),actions:msg==='nokey'?localBrain(text).actions:[]}}
   if(my!==chatTok)return;aiBusy=false;pbGen(false);snd('bongReply');chat.push({role:'bot',text:String(res.reply||'…'),actions:(res.actions||[]).filter(a=>a&&a.kind).map(a=>({...a,st:''}))});saveChat();drawChat()}
 function runAction(a){
@@ -2662,7 +2663,7 @@ Object.assign(EN,{'Tự phát khi mở app':'Autoplay when opening the app','Nh�
    File nhạc nằm trong IndexedDB trên máy (không đồng bộ lên Sheets). Bài YouTube phát bằng trình phát chính thức
    của YouTube, khung video luôn hiện trên màn hình (tối thiểu 200×200) theo điều khoản của YouTube. */
 const MSEAS=[['tet','Tết','🧧'],['valentine','Valentine','💝'],['phunu','8/3 · 20/10','🌹'],['xuan','Mùa xuân','🌸'],['he','Mùa hè','🏖️'],['trungthu','Trung thu','🏮'],['thu','Mùa thu','🍁'],['halloween','Halloween','🎃'],['noel','Giáng sinh','🎄'],['dong','Mùa đông','❄️']];
-const MUDEF=()=>({tracks:[],albums:{},q:[],qi:-1,sh:false,rp:'all',vol:.8,recent:[],ytKey:'',auto:true,autoVol:.25});
+const MUDEF=()=>({tracks:[],albums:{},q:[],qi:-1,sh:false,rp:'all',vol:.8,recent:[],ytKey:''});
 let MU=Object.assign(MUDEF(),LS.get('ct_music',{}));
 const muSave=()=>LS.set('ct_music',MU);
 const muT=id=>MU.tracks.find(t=>t.id===id);
@@ -2682,16 +2683,16 @@ function ytIdFrom(s){s=String(s||'').trim();const m=s.match(/(?:youtu\.be\/|yout
 const ytThumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 /* ---- ảnh bìa cho file nhạc: hoàng hôn kiểu khung #474, đổi màu theo bài ---- */
 function muHue(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return h}
-function muArt(t,cls=''){if(t&&t.src==='yt')return `<img class="${cls}" src="${ytThumb(t.ytId)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+function muArt(t,cls=''){if(t&&t.src==='bgm')return `<span class="mu-emo ${cls}">${esc(t.icon||'🎵')}</span>`;if(t&&t.src==='yt')return `<img class="${cls}" src="${ytThumb(t.ytId)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
   const h=t?muHue(t.id):0,u='a'+(t?t.id:'x').replace(/\W/g,'').slice(-8);
   return `<svg class="${cls}" viewBox="0 0 64 64" style="filter:hue-rotate(${h}deg)"><defs><linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3FC8"/><stop offset=".45" stop-color="#E9508A"/><stop offset=".8" stop-color="#FF9A5C"/></linearGradient><linearGradient id="${u}u" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset="1" stop-color="#FFB25E"/></linearGradient><linearGradient id="${u}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A8F"/><stop offset="1" stop-color="#1D1550"/></linearGradient><clipPath id="${u}c"><rect x="0" y="0" width="64" height="27"/><rect x="0" y="29" width="64" height="2.6"/><rect x="0" y="33.4" width="64" height="2"/><rect x="0" y="37" width="64" height="1.4"/></clipPath></defs><rect width="64" height="64" fill="url(#${u}s)"/><circle cx="10" cy="11" r=".8" fill="#fff" opacity=".8"/><circle cx="50" cy="8" r=".6" fill="#fff" opacity=".7"/><circle cx="32" cy="39" r="15" fill="url(#${u}u)" clip-path="url(#${u}c)"/><path d="M0 40h64v24H0Z" fill="url(#${u}e)"/><path d="M18 43.5h28M22 47h20M26 50.5h12M29 54h6" stroke="#FFB774" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg>`}
 /* ---- trình phát: một <audio> cho file, một trình phát YouTube cho bài YouTube ---- */
 const MP={cur:null,playing:false,t:0,dur:0,url:'',yt:null,ytReady:false,ytWant:null,poll:0};
 const MA=new Audio();MA.preload='metadata';
-MA.addEventListener('timeupdate',()=>{if(MP.cur&&MP.cur.src==='file'){MP.t=MA.currentTime;MP.dur=MA.duration||MP.cur.dur||0;muTick()}});
+MA.addEventListener('timeupdate',()=>{if(MP.cur&&MP.cur.src!=='yt'){MP.t=MA.currentTime;MP.dur=MA.duration||MP.cur.dur||0;muTick()}});
 MA.addEventListener('loadedmetadata',()=>{const t=MP.cur;if(t&&t.src==='file'&&MA.duration&&isFinite(MA.duration)&&!t.dur){t.dur=Math.round(MA.duration);muSave()}});
 MA.addEventListener('ended',()=>muEnded());
-MA.addEventListener('play',()=>{if(!MA.src.startsWith('data:'))muState(true)});MA.addEventListener('pause',()=>{if(MP.cur&&MP.cur.src==='file')muState(false)});
+MA.addEventListener('play',()=>{if(!MA.src.startsWith('data:'))muState(true)});MA.addEventListener('pause',()=>{if(MP.cur&&MP.cur.src!=='yt')muState(false)});
 MA.addEventListener('error',()=>{if(MP.cur&&MP.cur.src==='file'&&MA.src&&!MA.src.startsWith('data:')){toast('Không phát được file này');muState(false)}});
 function muState(on){MP.playing=on;try{navigator.audioSession&&(navigator.audioSession.type=on?'playback':'ambient')}catch(e){}
   if('mediaSession' in navigator)navigator.mediaSession.playbackState=on?'playing':'paused';muPaint();if(typeof diSync==='function')diSync()}
@@ -2726,22 +2727,23 @@ async function muPlayId(id,opts={}){const t=muT(id);if(!t)return;if(t.src==='fil
   if(opts.queue){MU.q=opts.queue.slice();MU.qi=MU.q.indexOf(id)}else if(!MU.q.includes(id)){MU.q.splice(MU.qi+1,0,id);MU.qi=MU.qi+1}else MU.qi=MU.q.indexOf(id);
   MU.recent=[id,...MU.recent.filter(x=>x!==id)].slice(0,30);t.plays=(t.plays||0)+1;t.last=Date.now();muSave();
   const prev=MP.cur;MP.cur=t;MP.t=0;MP.dur=t.dur||0;
-  if(prev&&prev.src!==t.src){if(prev.src==='file')MA.pause();else if(MP.yt)try{MP.yt.pauseVideo()}catch(e){}}
+  if(prev&&prev.src!==t.src){if(prev.src!=='yt')MA.pause();else if(MP.yt)try{MP.yt.pauseVideo()}catch(e){}}MA.loop=false;
   muMeta(t);muPaint();if(typeof diSync==='function')diSync(true);
   if(t.src==='file'){const blob=await idbGet(t.id).catch(()=>null);if(!blob){toast('Không thấy file trên máy này. Thêm lại file nhé');return}
     if(MP.url)URL.revokeObjectURL(MP.url);MP.url=URL.createObjectURL(blob);MA.src=MP.url;MA.volume=MU.vol;MA.play().catch(()=>muState(false));ytPlace()}
   else{try{const p=await ytEnsure();p.loadVideoById(t.ytId);ytPlace()}catch(e){toast('Chưa tải được YouTube, kiểm tra mạng nhé')}}}
-function muToggle(){const t=MP.cur;if(!t){const first=muPicks()[0];if(first)muPlayId(first);return}
+function muToggle(){const t=MP.cur;if(!t){const first=muPicks()[0];if(first)muPlayId(first);else if(typeof bgmPlay==='function')bgmPlay();return}
+  if(t.src==='bgm'){if(MA.paused)MA.play().catch(()=>{});else MA.pause();return}
   if(t.src==='file'){if(MA.paused){if(!MA.src)return muPlayId(t.id);MA.play().catch(()=>{})}else MA.pause()}
   else if(MP.yt){try{MP.playing?MP.yt.pauseVideo():MP.yt.playVideo()}catch(e){}}else muPlayId(t.id)}
 function muOrder(){return MU.q.filter(id=>muT(id))}
-function muNext(auto){const q=muOrder();if(!q.length)return;let i=q.indexOf(MP.cur&&MP.cur.id);
+function muNext(auto){if(MP.cur&&MP.cur.src==='bgm')return bgmStep(1);const q=muOrder();if(!q.length)return;let i=q.indexOf(MP.cur&&MP.cur.id);
   if(MU.sh&&q.length>1){let j;do j=Math.floor(Math.random()*q.length);while(j===i);i=j}else{i++;if(i>=q.length){if(auto&&MU.rp==='off'){muState(false);return}i=0}}
   muPlayId(q[i])}
-function muPrev(){if(MP.t>4){muSeek(0);return}const q=muOrder();if(!q.length)return;let i=q.indexOf(MP.cur&&MP.cur.id)-1;if(i<0)i=q.length-1;muPlayId(q[i])}
+function muPrev(){if(MP.t>4){muSeek(0);return}if(MP.cur&&MP.cur.src==='bgm')return bgmStep(-1);const q=muOrder();if(!q.length)return;let i=q.indexOf(MP.cur&&MP.cur.id)-1;if(i<0)i=q.length-1;muPlayId(q[i])}
 function muEnded(){if(MU.rp==='one'&&MP.cur){muSeek(0);MP.cur.src==='file'?MA.play():MP.yt&&MP.yt.playVideo();return}muNext(true)}
-function muSeek(s){const t=MP.cur;if(!t)return;MP.t=s;if(t.src==='file'){try{MA.currentTime=s}catch(e){}}else if(MP.yt)try{MP.yt.seekTo(s,true)}catch(e){}muTick()}
-function muVol(v){MU.vol=Math.max(0,Math.min(1,v));MA.volume=MU.vol;if(MP.yt)try{MP.yt.setVolume(Math.round(MU.vol*100))}catch(e){}muSave()}
+function muSeek(s){const t=MP.cur;if(!t)return;MP.t=s;if(t.src!=='yt'){try{MA.currentTime=s}catch(e){}}else if(MP.yt)try{MP.yt.seekTo(s,true)}catch(e){}muTick()}
+function muVol(v){v=Math.max(0,Math.min(1,v));if(MP.cur&&MP.cur.src==='bgm'){BG.vol=v;bgmSave();MA.volume=v;return}MU.vol=v;MA.volume=MU.vol;if(MP.yt)try{MP.yt.setVolume(Math.round(MU.vol*100))}catch(e){}muSave()}
 function muMeta(t){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title||'Bài hát',artist:t.artist||'',album:'Sổ chi tiêu',artwork:t.src==='yt'?[{src:ytThumb(t.ytId),sizes:'320x180',type:'image/jpeg'}]:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
   [['play',()=>muToggle()],['pause',()=>muToggle()],['nexttrack',()=>muNext()],['previoustrack',()=>muPrev()],['seekto',d=>muSeek(d.seekTime)]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}})}catch(e){}}
 function muFav(id){const t=muT(id);if(!t)return;t.fav=!t.fav;muSave();snd(t.fav?'pop':'tap')}
@@ -2769,12 +2771,6 @@ async function muYtSearch(q){const k=muNorm(q);if(ytCache.has(k))return ytCache.
   const tx=document.createElement('textarea'),dec=s=>{tx.innerHTML=s;return tx.value};
   const out=(j.items||[]).filter(i=>i.id&&i.id.videoId).map(i=>({ytId:i.id.videoId,title:dec(i.snippet.title),artist:dec(i.snippet.channelTitle)}));
   ytCache.set(k,out);if(ytCache.size>40)ytCache.delete(ytCache.keys().next().value);return out}
-/* ---- tự phát khi mở app: chờ lần chạm đầu tiên (trình duyệt cấm tự phát có tiếng), âm lượng nhỏ ---- */
-let muAutoDone=false;
-function muAutoStart(){if(muAutoDone||!MU.auto||MP.cur||!MU.tracks.length||!cfg||document.body.classList.contains('gated'))return false;muAutoDone=true;
-  const s=muSeason(),al=(MU.albums[s]||[]).filter(muT),list=al.length?al:muPicks(),files=list.filter(id=>muT(id).src==='file'),pool=files.length?files:list;if(!pool.length)return false;
-  const first=pool[Math.floor(Math.random()*pool.length)];muVol(MU.autoVol);muPlayId(first,{queue:pool});return true}
-{const go=e=>{if(muAutoDone){document.removeEventListener('pointerdown',go,true);return}if(e&&e.target&&e.target.closest&&e.target.closest('#di,.mu,#muCard,#gate')){if(!e.target.closest('#gate'))muAutoDone=true;return}if(muAutoStart())document.removeEventListener('pointerdown',go,true)};document.addEventListener('pointerdown',go,true)}
 
 /* ===== 28-music-ui.js ===== */
 /* ===== v4.1: Trung tâm nhạc ===== */
@@ -2808,8 +2804,7 @@ function musicSheet(){openSheet({title:'Nhạc',html:()=>{const s=muSeason(),sn=
   <div class="mu-adds"><label class="btn ghost mu-addf">＋ Thêm file nhạc<input type="file" id="muFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden></label></div>
   ${picks.length?`<div class="ct mu-h">Nghe nhanh</div>${al.length?`<button class="mu-seas" data-act="muPlayAlb" data-k="${s}"><span>${sn?sn[2]:'🎵'}</span><b>Phát nhạc ${esc(sn?sn[1]:'mùa này')}</b><small>${al.length} bài</small></button>`:''}<div class="mu-picks">${picks.map(t=>`<button class="mu-pk ${MP.cur&&MP.cur.id===t.id?'is-on':''}" data-act="muPlay" data-id="${esc(t.id)}" data-ctx="picks"><span class="mu-pa">${muArt(t)}</span><b>${esc(t.title)}</b></button>`).join('')}</div>`:''}
   ${tabs}<div class="mu-list">${body}</div>
-  <div class="mu-foot"><div class="mu-auto card"><div class="mu-ah"><span class="mu-rt"><b>Tự phát khi mở app</b><small>Nhạc mùa hoặc Nghe nhanh, ưu tiên file nhạc trên máy</small></span><button class="tg2 ${MU.auto?'on':''}" data-act="muAutoTg" role="switch" aria-checked="${!!MU.auto}" aria-label="Tự phát khi mở app"><i></i></button></div>
-  ${MU.auto?`<label class="mu-vol"><span class="mu-al">Âm lượng</span><input type="range" min="5" max="80" value="${Math.round(MU.autoVol*100)}" id="muAutoVol" aria-label="Âm lượng khi tự phát"><b id="muAutoV">${Math.round(MU.autoVol*100)}%</b></label><p class="note">Trình duyệt chỉ cho phát tiếng sau lần chạm đầu tiên, nên nhạc bắt đầu khi cậu chạm vào app. Trên iPhone, âm lượng theo nút bấm của máy.</p>`:''}</div>
+  <div class="mu-foot"><button class="mu-keyrow" data-act="soundOpen"><span class="mu-ra mu-rk"><span class="mu-emo">🎶</span></span><span class="mu-rt"><b>Nhạc nền của app</b><small>${bgmOn()?esc((bgmCur()||{}).ten||"Đang bật"):"Đang tắt"} · chỉnh trong Âm thanh & nhạc nền</small></span><span class="mu-chev">›</span></button>
   <p class="note">Bài YouTube phát bằng trình phát của YouTube, khung video luôn hiện khi đang phát. Dùng tính năng YouTube nghĩa là cậu đồng ý với <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Điều khoản dịch vụ của YouTube</a> và <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>. File nhạc chỉ lưu trên máy này, không đồng bộ.</p></div></div>`},
   bind:()=>{muBind();ytPlace();const q=$('#muQ');if(q&&ui.mq)muSearchNow(ui.mq)}})}
 /* vẽ lại phần đang phát mà không dựng lại cả màn (giữ chữ đang gõ trong ô tìm) */
@@ -2827,7 +2822,7 @@ function muBindGlass(){const sk=$('#muSk'),v=$('#muVol');if(v)v.oninput=()=>muVo
   sk.addEventListener('pointerup',end);sk.addEventListener('pointercancel',end);sk.addEventListener('lostpointercapture',end);
   sk.addEventListener('keydown',e=>{if(!MP.cur)return;const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,PageUp:30,PageDown:-30}[e.key];let t=MP.t;if(e.key==='Home')t=0;else if(e.key==='End')t=Math.max(0,MP.dur-1);else if(d)t=Math.max(0,Math.min(MP.dur-1,t+d));else return;e.preventDefault();muSeek(t)})}
 let muQT=0;
-function muBind(){muBindGlass();const q=$('#muQ'),f=$('#muFile'),av=$('#muAutoVol');if(av)av.oninput=()=>{MU.autoVol=av.value/100;$('#muAutoV').textContent=av.value+'%';muSave()};
+function muBind(){muBindGlass();const q=$('#muQ'),f=$('#muFile');
   if(q)q.oninput=()=>{ui.mq=q.value;clearTimeout(muQT);muSearchNow(q.value,true)};
   if(f)f.onchange=async()=>{const n=await muAddFiles([...f.files]);f.value='';if(n){snd('save');toast('Đã thêm '+n+' bài vào thư viện');ui.mtab='lib';refreshSheet()}else toast('Không có file nhạc nào hợp lệ')}}
 function muResRow(t,html){return html}
@@ -2877,7 +2872,6 @@ Object.assign(A,{
   muYtPlay(el){const t=muAddYt(el.dataset.y,el.dataset.t,el.dataset.a);muPlayId(t.id);muPaint()},
   muYtAdd(el){if(MU.tracks.some(t=>t.src==='yt'&&t.ytId===el.dataset.y))return;muAddYt(el.dataset.y,el.dataset.t,el.dataset.a);el.textContent='✓';el.classList.add('is-fav');snd('pop');toast('Đã thêm vào thư viện')},
   muKey:muKeySheet,
-  muAutoTg(){MU.auto=!MU.auto;muSave();snd('tap');refreshSheet()},
   async muKeySave(){const k=$('#ytK').value.trim(),er=$('#ytKe');if(!k){er.textContent='Chưa nhập key';return}if(!/^AIza[\w-]{30,}$/.test(k)){er.textContent='Key YouTube thường bắt đầu bằng AIza…, kiểm tra lại nhé';return}MU.ytKey=k;muSave();ytCache.clear();
     try{await muYtSearch('test music');snd('save');toast('Đã lưu key, tìm thử được rồi');popSheet()}catch(e){if(e.message==='quota'){snd('save');toast('Đã lưu key (hôm nay đã hết lượt tìm)');popSheet();return}MU.ytKey='';muSave();er.textContent=ytErr(e.message)}},
   muKeyDel(){MU.ytKey='';muSave();ytCache.clear();popSheet()},
@@ -2945,6 +2939,132 @@ function diWire(root){const at=root.querySelector('.u459-at'),isl=root.querySele
 {const _s=setStatus;setStatus=function(){const r=_s.apply(this,arguments);try{diPaintSync();diRender(false)}catch(e){}return r}}
 /* gắn đảo khi đã vào app (không hiện ở màn chào/PIN) */
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(cfg){diMount();const d=$('#sdot'),t=$('#stxt');if(d){d.className='dot '+status;t.textContent=stLabel()}diSync()}}catch(e){}return x}}
+
+/* ===== 30-bgm.js ===== */
+/* ===== v4.1: Nhạc nền của app + nhiều kiểu hiệu ứng âm thanh, gộp chung trong Cài đặt › Âm thanh & nhạc nền =====
+   Nhạc nền là file mp3 đặt trong thư mục music/ cạnh index.html, liệt kê trong music/danh-sach.json.
+   Lần đầu phát thì tải về và lưu trong bộ nhớ riêng (chitieu-bgm) để lần sau nghe được khi không có mạng. */
+const BGDEF={on:true,idx:0,vol:.35,all:false};
+let BG=Object.assign({},BGDEF,LS.get('ct_bgm',{}));
+const bgmSave=()=>LS.set('ct_bgm',BG);
+let BGL=LS.get('ct_bgmlist',[]),bgmTried=false;
+const bgmOn=()=>!!BG.on&&BGL.length>0;
+const bgmCur=()=>BGL[Math.min(BG.idx,BGL.length-1)]||null;
+const bgmUrl=f=>'music/'+String(f).split('/').map(encodeURIComponent).join('/');
+async function bgmLoadList(){if(bgmTried)return BGL;bgmTried=true;if(location.protocol==='file:'||/googleusercontent|script\.google/.test(location.host))return BGL;
+  try{const r=await fetch('music/danh-sach.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json(),arr=(Array.isArray(j)?j:(j.baiHat||j.songs||[])).map(x=>typeof x==='string'?{file:x}:x).filter(x=>x&&x.file);
+    BGL=arr.map(x=>({file:String(x.file),ten:String(x.ten||x.name||String(x.file).replace(/\.[^.]+$/,'').replace(/[-_]/g,' ')),icon:String(x.icon||'🎵')}));LS.set('ct_bgmlist',BGL);if(BG.idx>=BGL.length)BG.idx=0}catch(e){}return BGL}
+async function bgmBlob(url){let c=null;try{c=await caches.open('chitieu-bgm');const hit=await c.match(url);if(hit)return hit.blob()}catch(e){}
+  const r=await fetch(url);if(!r.ok)throw new Error('bgm404');if(c)try{await c.put(url,r.clone())}catch(e){}return r.blob()}
+async function bgmPlay(i){if(!BGL.length)await bgmLoadList();if(!BGL.length)return false;if(typeof i==='number'){BG.idx=(i+BGL.length)%BGL.length;bgmSave()}
+  const s=bgmCur();if(!s)return false;maUnlock();
+  if(MP.cur&&MP.cur.src==='yt'&&MP.yt)try{MP.yt.pauseVideo()}catch(e){}
+  MP.cur={id:'bgm:'+s.file,src:'bgm',title:s.ten,artist:'Nhạc nền',icon:s.icon,dur:0};MP.t=0;MP.dur=0;muMeta(MP.cur);muPaint();if(typeof diSync==='function')diSync(true);
+  try{const b=await bgmBlob(bgmUrl(s.file));if(!MP.cur||MP.cur.src!=='bgm')return false;if(MP.url)URL.revokeObjectURL(MP.url);MP.url=URL.createObjectURL(b);MA.src=MP.url;MA.loop=!BG.all;MA.volume=BG.vol;await MA.play();return true}
+  catch(e){if(e&&e.message==='bgm404')toast('Không thấy file '+s.file+' trong thư mục music');muState(false);return false}}
+function bgmStep(d){return bgmPlay(BG.idx+d)}
+function bgmStop(){if(MP.cur&&MP.cur.src==='bgm'){MA.pause();MA.removeAttribute('src');MP.cur=null;muState(false);muPaint();if(typeof diSync==='function')diSync()}}
+/* phát lần lượt: hết bài thì sang bài sau */
+{const _e=muEnded;muEnded=function(){if(MP.cur&&MP.cur.src==='bgm'){if(BG.all)bgmStep(1);return}return _e.apply(this,arguments)}}
+/* tự tạm dừng nhạc nền khi ẩn app, quay lại thì phát tiếp (nhạc cậu tự chọn trong Trung tâm nhạc thì vẫn phát) */
+let bgmHid=false;
+document.addEventListener('visibilitychange',()=>{if(!MP.cur||MP.cur.src!=='bgm')return;if(document.hidden){if(!MA.paused){bgmHid=true;MA.pause()}}else if(bgmHid){bgmHid=false;MA.play().catch(()=>{})}});
+/* tự phát khi mở app: chờ lần chạm đầu tiên (trình duyệt cấm tự phát có tiếng) */
+let bgmAutoDone=false;
+function bgmAuto(){if(bgmAutoDone||!BG.on||MP.cur||!cfg||document.body.classList.contains('gated'))return false;if(!BGL.length){bgmLoadList();return false}bgmAutoDone=true;bgmPlay();return true}
+{const go=e=>{if(bgmAutoDone){document.removeEventListener('pointerdown',go,true);return}const t=e&&e.target;if(t&&t.closest&&t.closest('#gate'))return;if(t&&t.closest&&t.closest('#di,.mu,#muCard,[data-act=soundOpen],#sheet')){bgmAutoDone=true;return}if(bgmAuto())document.removeEventListener('pointerdown',go,true)};document.addEventListener('pointerdown',go,true)}
+setTimeout(bgmLoadList,1200);
+/* ---- các kiểu hiệu ứng âm thanh ---- */
+const coin=(f,t0,g)=>{tone(f,t0,.45,{g});tone(f*2.76,t0,.3,{g:g*.45});tone(f*5.4,t0,.14,{g:g*.22})};
+const wood=(f,t0,g)=>{tone(f,t0,.07,{type:'triangle',g,f2:f*.72});hiss(t0,.03,g*.35,f*2.2)};
+const bub=(f,t0,g)=>tone(f,t0,.1,{g,f2:f*2.3,bend:.55});
+const chime=(f,t0,g)=>{tone(f,t0,.7,{g,att:.02});tone(f*2,t0+.01,.5,{g:g*.25,att:.02})};
+const SNDP={
+  keo:{name:'Kẹo ngọt',icon:'🍬',s:SND},
+  xu:{name:'Xu kim loại leng keng',icon:'🪙',s:{tap:()=>coin(2400,0,.06),save:()=>{coin(1568,0,.18);coin(2093,.08,.16)},income:()=>{[1319,1568,2093,2637].forEach((f,i)=>coin(f,i*.06,.14));hiss(.28,.3,.05,8000)},
+    del:()=>{coin(880,0,.14);tone(500,.05,.2,{g:.12,f2:200,type:'triangle'})},err:()=>{coin(392,0,.16);coin(370,.12,.14)},sync:()=>coin(2637,0,.1),win:()=>{[1047,1319,1568,2093,2637,3136].forEach((f,i)=>coin(f,i*.07,.13))},unlock:()=>{coin(1760,0,.12);coin(2349,.07,.12)},pop:()=>coin(1976,0,.1)}},
+  go:{name:'Gõ gỗ & bong bóng',icon:'🫧',s:{tap:()=>wood(700,0,.16),save:()=>{bub(600,0,.22);bub(900,.08,.2)},income:()=>{[500,700,950,1250].forEach((f,i)=>bub(f,i*.07,.18))},del:()=>{wood(420,0,.22);wood(300,.07,.18)},err:()=>{wood(260,0,.25);wood(220,.1,.22)},
+    sync:()=>bub(1100,0,.12),win:()=>{[500,650,800,1000,1250,1500].forEach((f,i)=>bub(f,i*.08,.17))},unlock:()=>{wood(900,0,.14);bub(1000,.06,.14)},pop:()=>bub(800,0,.16)}},
+  mem:{name:'Chuông gió nhẹ nhàng',icon:'🎐',s:{tap:()=>tone(1200,0,.08,{g:.06}),save:()=>{chime(1047,0,.12);chime(1568,.12,.1)},income:()=>{[784,1047,1319,1568].forEach((f,i)=>chime(f,i*.12,.09))},del:()=>chime(523,0,.12),err:()=>{chime(330,0,.13);chime(311,.15,.12)},
+    sync:()=>chime(1760,0,.07),win:()=>{[659,784,1047,1319,1568,2093].forEach((f,i)=>chime(f,i*.11,.09))},unlock:()=>chime(1319,0,.1),pop:()=>chime(1175,0,.08)}}};
+let sndPack=LS.get('ct_sndpack','keo');if(!SNDP[sndPack])sndPack='keo';
+snd=function(k){if(!sndOn)return;try{const p=SNDP[sndPack].s,f=(k==='bong'||k==='bongReply')?SND[k]:(p[k]||SND[k]);f&&f();if(BUZZ[k]&&navigator.vibrate)navigator.vibrate(BUZZ[k])}catch(e){}};
+/* ---- màn Âm thanh & nhạc nền ---- */
+function soundSheet2(){openSheet({title:'Âm thanh & nhạc nền',html:()=>{const web=!(location.protocol==='file:'||/googleusercontent|script\.google/.test(location.host));
+  return `<div class="card sndc sfx2"><div class="sfh"><span class="sfi">🎵</span><b>Hiệu ứng & Nhạc nền</b></div>
+  <div class="sfrow"><span class="mu-rt"><b>Hiệu ứng âm thanh</b><small>Phát âm thanh khi ghi chép, lưu, đồng bộ</small></span><button class="tg2 ${sndOn?'on':''}" data-act="sndTg" role="switch" aria-checked="${sndOn}" aria-label="Hiệu ứng âm thanh"><i></i></button></div>
+  <label class="sfl">Kiểu âm thanh</label><select class="inp sfsel" id="sndPack" ${sndOn?'':'disabled'}>${Object.entries(SNDP).map(([k,p])=>`<option value="${k}" ${k===sndPack?'selected':''}>${p.icon} ${esc(p.name)}</option>`).join('')}</select>
+  <div class="sndv sfvol ${sndOn?'':'off'}"><span>Âm lượng hiệu ứng</span><input type="range" min="0" max="100" step="5" value="${Math.round(sndVol*100)}" id="sndVol" aria-label="Âm lượng hiệu ứng"></div>
+  <div class="sndg">${[['save','Lưu'],['income','Tiền vào'],['del','Xoá'],['win','Ăn mừng'],['bong','Bông'],['tap','Bấm phím']].map(([k,t])=>`<button data-act="sndTry" data-k="${k}">${t}</button>`).join('')}</div>
+  <div class="sfsep"></div>
+  <div class="sfrow"><span class="mu-rt"><b>Nhạc nền</b><small>Tự phát khi mở app, tự tạm dừng khi ẩn app, nghe được khi không có mạng</small></span><button class="tg2 ${BG.on?'on':''}" data-act="bgmTg" role="switch" aria-checked="${!!BG.on}" aria-label="Nhạc nền" ${web?'':'disabled'}><i></i></button></div>
+  ${!web?`<p class="note">Nhạc nền chỉ có ở bản web (GitHub Pages), bản Apps Script không chứa được file nhạc.</p>`:BGL.length?`<label class="sfl">Chọn bản nhạc nền</label><select class="inp sfsel" id="bgmSel" ${BG.on?'':'disabled'}>${BGL.map((s,i)=>`<option value="${i}" ${i===BG.idx?'selected':''}>${esc(s.icon)} ${esc(s.ten)}</option>`).join('')}</select>
+  <div class="sfrow sm"><span class="mu-rt"><b>Phát lần lượt tất cả</b><small>Tắt thì lặp lại bài đang chọn</small></span><button class="tg2 ${BG.all?'on':''}" data-act="bgmAll" role="switch" aria-checked="${!!BG.all}" aria-label="Phát lần lượt tất cả"><i></i></button></div>
+  <div class="sndv sfvol ${BG.on?'':'off'}"><span>Âm lượng nhạc nền</span><input type="range" min="0" max="100" step="5" value="${Math.round(BG.vol*100)}" id="bgmVol" aria-label="Âm lượng nhạc nền"></div>`:`<p class="note">Chưa có bản nhạc nền nào. Đặt file mp3 vào thư mục <b>music/</b> và liệt kê trong <b>music/danh-sach.json</b> (xem HUONG-DAN.md › Nhạc nền).</p>`}</div>
+  <p class="note">Trên iPhone, gạt nút im lặng là tắt hiệu ứng âm thanh; âm lượng nhạc nền theo nút bấm của máy. Android có thêm rung nhẹ khi lưu.</p>`},
+  bind:()=>{const r=$('#sndVol'),p=$('#sndPack'),bs=$('#bgmSel'),bv=$('#bgmVol');
+    if(r){r.oninput=()=>{sndVol=r.value/100;LS.set('ct_sndvol',sndVol)};r.onchange=()=>snd('save')}
+    if(p)p.onchange=()=>{sndPack=p.value;LS.set('ct_sndpack',sndPack);snd('save')};
+    if(bs)bs.onchange=()=>{BG.idx=+bs.value;bgmSave();if(BG.on)bgmPlay()};
+    if(bv)bv.oninput=()=>{BG.vol=bv.value/100;bgmSave();if(MP.cur&&MP.cur.src==='bgm')MA.volume=BG.vol};
+    if(!bgmTried||!BGL.length)bgmLoadList().then(l=>{if(l.length&&$('#sheet .sfx2')&&!$('#bgmSel'))refreshSheet()})}})}
+Object.assign(A,{soundOpen:soundSheet2,
+  bgmTg(){BG.on=!BG.on;bgmSave();snd('tap');if(BG.on){bgmAutoDone=true;if(!MP.cur||MP.cur.src==='bgm')bgmPlay()}else bgmStop();refreshSheet()},
+  bgmAll(){BG.all=!BG.all;bgmSave();if(MP.cur&&MP.cur.src==='bgm')MA.loop=!BG.all;refreshSheet()}});
+
+/* ===== 31-gemini.js ===== */
+/* ===== v4.1: Bông gọi Gemini trực tiếp bằng key trong config.js (geminiKey) =====
+   Dùng khi không có Apps Script (đăng nhập Google / chỉ trên máy), hoặc Apps Script chưa có khoá.
+   Lời dặn của Bông được lấy nguyên từ Code.gs lúc build. */
+const BONG_PROMPT = [
+  'Bạn là "Bông", một chú thỏ bông trắng má hồng, trợ lý chi tiêu trong app "Sổ chi tiêu" của một người dùng duy nhất.',
+  'Luôn xưng "em", gọi người dùng là "cậu". Giọng dễ thương, ấm áp, ngắn gọn (thường 1-4 câu), dùng emoji vừa phải như 🐰💗✨.',
+  'Trả lời bằng tiếng Việt, viết số tiền kiểu 45.000đ, 1,2tr. NGOẠI LỆ: nếu DỮ LIỆU có ngonNgu = "en" thì trả lời bằng tiếng Anh (xưng I, gọi you, vẫn dễ thương). Nếu có tenNguoiDung thì thỉnh thoảng gọi tên cho thân mật. Có thể dùng **in đậm** cho ý chính.',
+  'Chỉ dựa vào DỮ LIỆU được cung cấp, không bịa số liệu. Thiếu dữ liệu thì nói thật.',
+  'Khi cậu nhắc chi tiêu vượt ngân sách thì nhắc nhẹ nhàng, không phán xét. Không đưa lời khuyên đầu tư cụ thể (cổ phiếu, crypto…).',
+  '',
+  'GHI DỮ LIỆU: khi người dùng muốn ghi khoản chi/thu, ghi nợ, ghi trả nợ, hoặc chia hoá đơn nhóm, hãy thêm phần tử vào "actions". App sẽ hiện thẻ để người dùng bấm Lưu, em KHÔNG tự lưu, nên trong reply hãy mời cậu kiểm tra và bấm Lưu.',
+  '- add_tx: type ("expense" hoặc "income"), amount (số nguyên VND), category (đúng 1 tên trong danhMucChi/danhMucThu), wallet (tên ví, có thể bỏ trống), date (YYYY-MM-DD, mặc định hôm nay; "hôm qua" = trừ 1 ngày), note (mô tả ngắn).',
+  '- add_debt: person, dir ("in" nếu người đó nợ cậu, tức cậu cho vay/cho mượn/ứng trước cho họ; "out" nếu cậu nợ họ), debtKind ("vay" | "muon" | "ung"), amount (tiền gốc), interest (tiền lãi bằng VND nếu có; nếu người dùng nói theo % thì tự đổi ra tiền), due (YYYY-MM-DD nếu có hạn, tính từ hôm nay), note.',
+  '- add_payment: person, amount (trả một phần hoặc toàn bộ khoản nợ đang mở).',
+  '- add_bill: title, amount (tổng hoá đơn), group (tên nhóm có sẵn nếu khớp, hoặc tên mới), members (danh sách tên, dùng "Tôi" cho người dùng), payer (người trả tiền, "Tôi" nếu cậu trả), shares (chỉ khi chia không đều: [{name, amount}]).',
+  '- add_saving: goal (tên hũ trong huTietKiem), amount (số dương = bỏ vào hũ, số âm = rút ra), note.',
+  'Một tin nhắn có thể có nhiều actions. Nếu chỉ hỏi đáp thì actions là mảng rỗng. Thiếu thông tin quan trọng (ví dụ số tiền) thì hỏi lại, đừng đoán.'
+].join('\n');
+
+const BONG_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    reply: { type: 'STRING' },
+    actions: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          kind: { type: 'STRING', enum: ['add_tx', 'add_debt', 'add_payment', 'add_bill', 'add_saving'] },
+          type: { type: 'STRING' }, amount: { type: 'NUMBER' }, category: { type: 'STRING' }, wallet: { type: 'STRING' },
+          date: { type: 'STRING' }, note: { type: 'STRING' }, person: { type: 'STRING' }, dir: { type: 'STRING' },
+          debtKind: { type: 'STRING' }, due: { type: 'STRING' }, group: { type: 'STRING' }, title: { type: 'STRING' },
+          payer: { type: 'STRING' }, goal: { type: 'STRING' }, interest: { type: 'NUMBER' }, members: { type: 'ARRAY', items: { type: 'STRING' } },
+          shares: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, amount: { type: 'NUMBER' } } } }
+        },
+        required: ['kind']
+      }
+    }
+  },
+  required: ['reply', 'actions']
+};
+const cfgGemKey=()=>String((window.SO_CONFIG&&window.SO_CONFIG.geminiKey)||'').trim();
+async function gemChat(messages,context,pref){const key=cfgGemKey();if(!key)throw new Error('nokey');if(!navigator.onLine)throw new Error('offline');
+  const contents=messages.slice(-12).map(m=>({role:m.role==='bot'?'model':'user',parts:[{text:String(m.text||'').slice(0,2000)}]}));
+  const body={systemInstruction:{parts:[{text:BONG_PROMPT+'\n\nDỮ LIỆU HIỆN TẠI (JSON):\n'+JSON.stringify(context||{})}]},contents,generationConfig:{responseMimeType:'application/json',responseSchema:BONG_SCHEMA}};
+  const models=pref==='lite'?['gemini-flash-lite-latest','gemini-flash-latest']:['gemini-flash-latest','gemini-flash-lite-latest'];let res,txt='';
+  for(let i=0;i<models.length;i++){res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body),referrerPolicy:'no-referrer-when-downgrade'});
+    txt=await res.text();if(res.status===400&&body.generationConfig.responseSchema){delete body.generationConfig.responseSchema;i--;continue}if(![429,500,503,504,404].includes(res.status))break}
+  if(res.status===429||res.status===503)throw new Error('Gemini đang quá tải, cậu thử lại sau ít phút nha');
+  if(!res.ok){let m='Gemini lỗi '+res.status;try{const e=JSON.parse(txt).error;m=/referer|REFERRER/i.test(JSON.stringify(e))?'Khoá Gemini đang chặn trang này. Trong Google Cloud › Credentials › khoá Gemini › Website restrictions, thêm '+location.origin+location.pathname.replace(/[^/]*$/,'')+'*':m+': '+e.message}catch(er){}throw new Error(m)}
+  let text='';try{text=JSON.parse(txt).candidates[0].content.parts.filter(p=>p.text&&!p.thought).map(p=>p.text).join('')}catch(e){throw new Error('Gemini không trả lời')}
+  try{const o=JSON.parse(text.replace(/^\s*```(?:json)?/i,'').replace(/```\s*$/,''));return{ok:true,reply:String(o.reply||''),actions:Array.isArray(o.actions)?o.actions:[]}}catch(e){return{ok:true,reply:text,actions:[]}}}
 
 /* ===== 99-start.js ===== */
 /* ---------- khởi động ---------- */

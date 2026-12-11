@@ -1249,3 +1249,18 @@ body.has-di header{margin-top:44px}
 .u459-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mu-keyrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 8px;border:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow);text-align:left;cursor:pointer;color:var(--ink);margin-bottom:10px}.mu-keyrow .mu-ra svg{width:26px;height:26px}
 .mu-auto{padding:14px;margin-bottom:10px}.mu-ah{display:flex;align-items:center;gap:12px}.mu-auto .mu-vol{margin-top:10px}.mu-al{font-size:13px;font-weight:700;color:var(--mute)}.mu-auto .mu-vol b{min-width:38px;text-align:right;font-size:13px}
+/* --- Âm thanh & nhạc nền --- */
+.sfx2{padding:18px 18px 14px}
+.sfh{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:6px;border-bottom:1.5px dashed var(--line)}
+.sfh b{font-size:17px}.sfi{font-size:22px}
+.sfrow{display:flex;align-items:center;gap:12px;padding:10px 0}
+.sfrow .mu-rt b{font-size:15.5px}.sfrow .mu-rt small{white-space:normal}
+.sfrow.sm .mu-rt b{font-size:14px}
+.sfl{display:block;font-size:13.5px;font-weight:800;color:var(--mute);margin:6px 2px 8px}
+.sfsel{height:52px;font-size:16px;font-weight:700;border-radius:16px}
+.sfvol{margin:12px 0 4px;padding:10px 14px;border-radius:16px;background:var(--field)}
+.sfx2 .sndg{margin-top:10px}
+.sfsep{border-top:1.5px dashed var(--line);margin:16px 0 4px}
+.mu-emo{display:grid;place-items:center;width:100%;height:100%;font-size:26px;background:linear-gradient(140deg,#7B4DD8,#F2508C 60%,#FF8A5B)}
+.u459-art .mu-emo{font-size:13px}.u459-art.is-lg .mu-emo{font-size:28px}.u474-art .mu-emo{font-size:32px}
+.sfvol input{accent-color:var(--pink2,#f27c9b)}
