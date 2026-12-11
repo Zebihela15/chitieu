@@ -1,4 +1,4 @@
-/* Sổ chi tiêu v3.5. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
+/* Sổ chi tiêu v4.1. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
 {
 /* ===== 00-core.js ===== */
 /* ---------- tiện ích ---------- */
@@ -7,8 +7,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 /* ---------- phiên bản ---------- */
-const APPV={v:'3.5',name:'Hai Ví',date:'06/12/2026'};
+const APPV={v:'4.1',name:'Giai Điệu',date:'12/12/2026'};
 const CHANGES=[
+ ['4.1','Giai Điệu','12/12/2026',['Thêm Trung tâm nhạc (tab Tiện ích hoặc chạm Dynamic Island): thêm file nhạc trên máy hoặc tìm bài trên YouTube, kết quả hiện ngay khi đang gõ','Nghe nhanh: nhạc theo mùa, bài nghe gần đây, bài yêu thích, chạm một lần là phát','Album cho từng mùa do cậu tự chọn bài, đến mùa là có nút Phát nhạc mùa','Phát/tạm dừng, chuyển bài, ngẫu nhiên, lặp, yêu thích, hàng đợi, âm lượng, điều khiển từ màn hình khoá với file nhạc','Dynamic Island ở đầu màn hình: bài đang phát, tình trạng đồng bộ, thông báo của app. Chạm để mở rộng, vuốt ngang để đổi','Gỡ khung trang trí theo mùa của bản 4.0']],
  ['3.5','Hai Ví','06/12/2026',['Nạp, rút, chuyển ví và chỉnh số dư giờ là từng dòng riêng trong Lịch sử ví, xoá được để hoàn tác. Biểu đồ tài sản các tháng trước không còn bị nhảy số, hai máy cùng chuyển tiền không ghi đè nhau','Sao lưu & phục hồi toàn bộ dữ liệu bằng một file (Cài đặt › Sao lưu & phục hồi)','Đăng nhập Google: mở app là hiện ngay dữ liệu trên máy, chạm Đồng bộ khi cần. Có thay đổi chưa gửi thì app tự gửi lên','Gõ nhanh hiểu đúng “trà sữa 45k 10/11” và “45k 2 ly”; bỏ qua ngày không có thật như 29/02','Ô nhập tiền hiểu “1.500k” là 1,5 triệu','Bỏ vào hũ bằng nút nhanh giờ trừ tiền ở ví, tổng tài sản không còn tăng ảo','Chia bill: đánh dấu đã trả theo từng người nhận, không còn đánh dấu nhầm phần nợ người khác','Đang khoá PIN vẫn đồng bộ ngầm; đồng bộ Google đọc bảng tính ít hơn một lần','Sửa lỗi mở trang Chính sách rồi mất mạng thì lần sau app hiện nhầm trang đó','Đọc được ngày trong thông báo ngân hàng không ghi năm','Bổ sung tiếng Anh cho nhiều màn, có hướng dẫn tiếng Anh riêng','Cho phép phóng to màn hình, icon Android không bị cắt góc']],
  ['3.3','Khoá Bạc','06/12/2026',['Thêm nút Xoá dữ liệu trên Google (Cài đặt › Tài khoản Google): xoá vĩnh viễn bảng tính trong Drive và gỡ quyền của app, có thể xoá luôn dữ liệu trên máy','Đăng xuất giờ gỡ luôn quyền Google của app','Mã đăng nhập Google chỉ giữ trong phiên, đóng app là mất','Chặn mã chạy từ nguồn lạ trên trang app','Thêm trang hướng dẫn xoá dữ liệu và mục Xoá dữ liệu trong Trợ giúp']],
  ['3.2','Kẹo Ngọt','06/12/2026',['Thêm âm thanh “Kẹo ngọt”: ting khi lưu, cha-ching khi có tiền vào, tiếng xoá, lỗi, đồng bộ xong, ăn mừng; Bông có giọng píp píp riêng. Chỉnh trong Cài đặt › Âm thanh','Icon trong Cài đặt đổi sang kiểu nét đen trắng, đồng bộ với thanh menu','Wrapped tháng trước xem xong sẽ ẩn khỏi trang chủ (vẫn xem lại được trong Thống kê)']],
@@ -747,7 +748,7 @@ function render(){
   if(!cfg)return;
   const titles={home:'',stats:'',hist:'',set:'Cài đặt'};
   const head=ui.tab==='set'?`<div class="hi">Cài đặt</div>`:ui.tab==='debt'?`<div class="hi">Tiện ích</div>`:`<div class="mon"><button class="ib" data-act="mon" data-d="-1" aria-label="Tháng trước">‹</button><b>${monLabel(ui.month)}</b><button class="ib" data-act="mon" data-d="1" aria-label="Tháng sau">›</button></div>`;
-  $('#app').innerHTML=`<header>${head}<div style="display:flex;gap:8px;align-items:center"><button class="sync" data-act="stat"><i class="dot ${status}" id="sdot"></i><span id="stxt">${stLabel()}</span></button>${acctHtml()}</div></header><main class="view">${{home:vHome,stats:vStats,hist:vHist,set:vSet,debt:vDebt}[ui.tab]()}${seasonFoot(season())}</main>`;
+  $('#app').innerHTML=`<header>${head}<div style="display:flex;gap:8px;align-items:center">${acctHtml()}</div></header><main class="view">${{home:vHome,stats:vStats,hist:vHist,set:vSet,debt:vDebt}[ui.tab]()}${seasonFoot(season())}</main>`;
   $$('#nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===ui.tab));
   if(ui.tab==='stats'){mountBar();mountDonut();drawWorth()}
   clearTimeout(window.__bt);window.__bt=setTimeout(checkBadges,400);
@@ -1096,7 +1097,7 @@ const remainOf=d=>Math.max(0,d.amount+(Number(d.interest)||0)-paidOf(d));
 const daysTo=s=>s?Math.round((new Date(s+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5):null;
 function dueChip(d){if(d.closed||!d.due)return '';const n=daysTo(d.due),cl=n<0?'over':n<=3?'soon':'';
   return `<span class="due ${cl}">${n<0?`Quá hạn ${-n} ngày`:n===0?'Hạn hôm nay':n===1?'Hạn ngày mai':'Hạn '+d.due.slice(8,10)+'/'+d.due.slice(5,7)}</span>`}
-function vDebt(){return `<div class="seg four">${[['debt','Sổ nợ'],['split','Chia bill'],['goal','Hũ'],['ch','Thử thách']].map(([k,t])=>`<button class="${ui.dtab===k?'on':''}" data-act="dtab" data-t="${k}">${t}</button>`).join('')}</div>`+(ui.dtab==='split'?vSplit():ui.dtab==='goal'?vGoals():ui.dtab==='ch'?vChallenges():vDebts())}
+function vDebt(){return muCardHtml()+`<div class="seg four">${[['debt','Sổ nợ'],['split','Chia bill'],['goal','Hũ'],['ch','Thử thách']].map(([k,t])=>`<button class="${ui.dtab===k?'on':''}" data-act="dtab" data-t="${k}">${t}</button>`).join('')}</div>`+(ui.dtab==='split'?vSplit():ui.dtab==='goal'?vGoals():ui.dtab==='ch'?vChallenges():vDebts())}
 function vDebts(){
   const open=S.debts.filter(d=>!d.closed),sum=dir=>open.filter(d=>d.dir===dir).reduce((s,d)=>s+remainOf(d),0);
   const list=S.debts.filter(d=>ui.dfilter==='done'?d.closed:!d.closed).sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:(b.createdAt||0)-(a.createdAt||0));
@@ -1647,6 +1648,7 @@ const GUIDE=[
  ['Đồng bộ và dùng nhiều máy',`<p>Chấm màu cạnh chữ trạng thái: <b>xanh</b> là đã lưu lên Google Sheets, <b>vàng</b> là đang chờ gửi, <b>đỏ</b> là có lỗi, <b>xám</b> là chưa kết nối Google trong lần mở app này. Chạm vào để xem lần đồng bộ gần nhất, số thay đổi đang chờ và cách xử lý.</p><p>Khi dùng đăng nhập Google, mở app là thấy ngay dữ liệu trên máy. Chạm <b>Đồng bộ</b> để lấy bản mới nhất. Nếu còn thay đổi chưa gửi, app tự chuyển qua Google 1–2 giây để gửi lên.</p><p>Mất mạng vẫn ghi bình thường, có mạng lại app tự gửi lên. Nếu hai máy cùng sửa một khoản, app giữ bản gửi sau và báo trong màn Tình trạng đồng bộ.</p>`],
  ['Tuỳ chỉnh giao diện',`<p>Nhấn giữ một khối ở trang chủ hoặc Thống kê để kéo đổi chỗ hay ẩn đi. Menu tài khoản có Bảng màu (12 bảng có sẵn, tự chọn từng màu hoặc chọn 1 màu để app phối), chế độ tối, giao diện theo mùa, tiếng Anh, icon danh mục dễ thương hoặc emoji.</p>`],
  ['Bảo mật và sao lưu',`<p>Cài đặt › Bảo mật để đổi PIN hoặc khoá ngay. App tự khoá khi rời đi quá 1 phút, vẫn đồng bộ ngầm khi đang khoá.</p><p>Cài đặt › <b>Sao lưu & phục hồi</b>: tải một file chứa toàn bộ dữ liệu (giao dịch, ví, hũ, nợ, chia bill, ngân sách, cài đặt giao diện). Đổi máy hay lỡ xoá thì chọn file đó để phục hồi. Nên sao lưu định kỳ nếu chỉ lưu trên máy. Xuất CSV chỉ chứa giao dịch, dùng để mở bằng Excel.</p><p>Quên PIN: xoá dữ liệu trang của app trong cài đặt trình duyệt, mở lại app và đăng nhập Google (hoặc kết nối lại Apps Script). Dữ liệu trên Google Sheets vẫn còn nguyên.</p>`],
+ ['Nghe nhạc',`<p>Chạm vào pill đen ở đầu màn hình (Dynamic Island) hoặc vào Tiện ích › <b>Trung tâm nhạc</b>.</p><ul><li><b>Thêm file nhạc</b> trên máy: phát được khi tắt màn hình, không cần mạng. Đặt tên file kiểu “Nghệ sĩ - Tên bài”.</li><li><b>YouTube</b>: dán link vào ô tìm, hoặc thêm API key để tìm thẳng. Khung video luôn hiện khi đang phát; ra trang khác thì thu thành ô nhỏ ở góc.</li><li><b>Nghe nhanh</b>: nhạc mùa, bài gần đây, bài yêu thích. <b>Album mùa</b>: tự chọn bài cho từng mùa.</li></ul><p>Pill đen cũng hiện tình trạng đồng bộ và các thông báo. Chạm để mở rộng, vuốt ngang để đổi giữa nhạc và đồng bộ.</p>`],
  ['Xoá dữ liệu',`<p>Cài đặt › Tài khoản Google › <b>Xoá dữ liệu trên Google</b>: app xoá vĩnh viễn bảng tính “Sổ chi tiêu” trong Drive và gỡ quyền của app. Có thể chọn xoá luôn dữ liệu trên máy.</p><p>Chỉ muốn xoá trên máy này: Cài đặt › Đặt lại app trên máy này.</p><p>Đăng xuất cũng gỡ quyền Google, nhưng giữ nguyên bảng tính và dữ liệu trên máy.</p>`]];
 const GUIDE_EN=[
  ['Getting started',`<p>The first time you open the app you have 3 choices:</p><ul><li><b>Sign in with Google</b>: the app creates a “Sổ chi tiêu” spreadsheet in your Drive and keeps everything there. Switch phones or open it on a computer, sign in with the same account and your data is back.</li><li><b>Connect via Apps Script</b>: for people who install Code.gs themselves to get Bông (Gemini), receipt photos, email reminders and bank auto-logging.</li><li><b>This device only</b>: no account needed, but deleting the app or changing phones loses your data.</li></ul><p>Then create a 4–6 digit PIN to lock the app.</p>`],
@@ -1663,6 +1665,7 @@ const GUIDE_EN=[
  ['Sync and multiple devices',`<p>The dot next to the status: <b>green</b> saved to Google Sheets, <b>yellow</b> waiting to send, <b>red</b> error, <b>grey</b> not connected to Google yet this session. Tap it to see the last sync, pending changes and how to fix problems.</p><p>With Google sign-in, the app opens straight to the data on this device. Tap <b>Sync</b> to get the latest copy. If there are unsent changes, the app hops to Google for a second or two to send them.</p><p>Offline you can keep logging; the app sends everything when you’re back online. If two devices edit the same entry, the later one wins and the Sync screen tells you.</p>`],
  ['Customise the look',`<p>Press and hold a block on Home or Stats to move or hide it. The account menu has Colour palettes (12 presets, pick each colour or let the app match one colour), dark mode, seasonal themes, English, cute category icons or emoji.</p>`],
  ['Security and backup',`<p>Settings › Security to change the PIN or lock now. The app locks itself after you leave for more than a minute and keeps syncing while locked.</p><p>Settings › <b>Backup & restore</b>: download one file with all your data (transactions, wallets, jars, debts, split bills, budgets, look settings). If you change phones or delete something by mistake, pick that file to restore. Back up regularly if you only keep data on this device. CSV export only has transactions and is meant for Excel.</p><p>Forgot your PIN: clear the app’s site data in your browser settings, reopen the app and sign in with Google (or reconnect Apps Script). Your Google Sheets data is untouched.</p>`],
+ ['Listening to music',`<p>Tap the black pill at the top (Dynamic Island) or go to Tools › <b>Music center</b>.</p><ul><li><b>Add music files</b> from your device: they keep playing with the screen off and work offline. Name files “Artist - Title”.</li><li><b>YouTube</b>: paste a link in the search box, or add an API key to search directly. The video stays visible while playing; on other pages it shrinks to a small box in the corner.</li><li><b>Quick picks</b>: seasonal music, recently played, favourites. <b>Seasonal albums</b>: pick songs for each season.</li></ul><p>The pill also shows sync status and app notifications. Tap to expand, swipe sideways to switch between music and sync.</p>`],
  ['Delete your data',`<p>Settings › Google account › <b>Delete data on Google</b>: the app permanently deletes the “Sổ chi tiêu” spreadsheet from Drive and removes its access. You can also delete the data on this device at the same time.</p><p>Only this device: Settings › Reset app on this device.</p><p>Signing out also removes Google access but keeps the spreadsheet and the data on this device.</p>`]];
 function helpSheet(){const G=lang==='en'?GUIDE_EN:GUIDE;openSheet({title:'Trợ giúp',html:()=>`<div class="guide"><p class="note" style="margin-top:0">Chạm vào từng mục để xem cách dùng.</p>${G.map(([t,h],i)=>`<details${i===0?' open':''}><summary>${t}</summary>${h}</details>`).join('')}${GAS?'':'<p class="legal"><a href="privacy.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a> · <a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a> · <a href="xoa-du-lieu.html'+(lang==='en'?'#en':'')+'" target="_blank" rel="noopener">Xoá dữ liệu</a></p>'}</div>`})}
 
@@ -2650,6 +2653,287 @@ ENRX.push(
   [/^Đã bỏ (.+) vào hũ 🫙( · lấy từ (.+))?$/,(m,a,x,w)=>`Added ${a} to the jar 🫙${w?' · from '+w:''}`],
   [/^Đã phục hồi (\d+) giao dịch ✓$/,'Restored $1 transactions ✓']
 );
+Object.assign(EN,{'Nhạc':'Music','Trung tâm nhạc':'Music center','Tìm bài, album theo mùa, nghe khi ghi chép':'Search songs, seasonal albums, listen while logging','Đang phát':'Playing','Tạm dừng':'Paused','Chưa phát bài nào':'Nothing playing','Thêm bài hoặc chọn trong Nghe nhanh':'Add songs or pick from Quick picks','Tìm bài, nghệ sĩ, dán link YouTube':'Search songs, artists, paste a YouTube link','＋ Thêm file nhạc':'＋ Add music files','Nghe nhanh':'Quick picks','Thư viện':'Library','Album mùa':'Seasonal albums','Hàng đợi':'Queue','Trong thư viện':'In your library','Link YouTube':'YouTube link','Thêm và phát bài từ link này':'Add and play this link','Thêm API key để tìm trên YouTube':'Add an API key to search YouTube','Hoặc dán link YouTube vào ô tìm':'Or paste a YouTube link in the search box','Đang tìm…':'Searching…','Không thấy bài nào':'No songs found','Không thấy bài nào trên YouTube':'Nothing found on YouTube','Tìm trên YouTube':'Search YouTube','Đã có API key':'API key added','Cần YouTube API key':'Needs a YouTube API key','Xoá hàng đợi':'Clear queue','Phát tiếp theo':'Play next','Thêm vào album mùa':'Add to seasonal album','Mở trên YouTube':'Open on YouTube','Xoá khỏi thư viện':'Remove from library','▶ Phát tất cả':'▶ Play all','Phát ngẫu nhiên':'Shuffle','＋ Thêm bài từ thư viện':'＋ Add from library','Chọn bài':'Choose songs','Lưu album':'Save album','Đã thêm':'Added','✓ Đã thêm':'✓ Added','Thêm':'Add','Sẽ phát tiếp theo':'Playing next','Đã thêm vào thư viện':'Added to library','Lưu':'Save','Xoá key':'Remove key','Thư viện còn trống. Thêm file nhạc trên máy hoặc tìm bài trên YouTube ở ô phía trên.':'Your library is empty. Add music files from this device or search YouTube above.','Hàng đợi trống. Bấm phát một bài hoặc một album để bắt đầu.':'The queue is empty. Play a song or an album to start.','Album còn trống. Bấm “Thêm bài” để chọn từ thư viện.':'This album is empty. Tap “Add” to pick from your library.','Đồng bộ':'Sync','Dữ liệu trên máy':'Data on this device','Bài trước':'Previous','Bài tiếp':'Next','Phát':'Play','Âm lượng':'Volume'});
+ENRX.push([/^Phát nhạc (.+)$/,'Play $1 music'],[/^(\d+) bài$/,'$1 songs'],[/^(\d+) bài · đang mùa$/,'$1 songs · this season'],[/^Đã thêm (\d+) bài vào thư viện$/,'Added $1 songs to the library'],[/^Lần gần nhất: (.+)$/,'Last: $1']);
+
+/* ===== 27-music.js ===== */
+/* ===== v4.1: Âm nhạc — thư viện chung (file nhạc của cậu + bài YouTube), hàng đợi, album theo mùa =====
+   File nhạc nằm trong IndexedDB trên máy (không đồng bộ lên Sheets). Bài YouTube phát bằng trình phát chính thức
+   của YouTube, khung video luôn hiện trên màn hình (tối thiểu 200×200) theo điều khoản của YouTube. */
+const MSEAS=[['tet','Tết','🧧'],['valentine','Valentine','💝'],['phunu','8/3 · 20/10','🌹'],['xuan','Mùa xuân','🌸'],['he','Mùa hè','🏖️'],['trungthu','Trung thu','🏮'],['thu','Mùa thu','🍁'],['halloween','Halloween','🎃'],['noel','Giáng sinh','🎄'],['dong','Mùa đông','❄️']];
+const MUDEF=()=>({tracks:[],albums:{},q:[],qi:-1,sh:false,rp:'all',vol:.8,recent:[],ytKey:''});
+let MU=Object.assign(MUDEF(),LS.get('ct_music',{}));
+const muSave=()=>LS.set('ct_music',MU);
+const muT=id=>MU.tracks.find(t=>t.id===id);
+const muNorm=s=>bankNorm(s).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const mfmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
+const ytKey=()=>String(MU.ytKey||(window.SO_CONFIG&&window.SO_CONFIG.youtubeKey)||'').trim();
+const muSeason=()=>season()||autoSeason(true);
+/* ---- lưu file nhạc trong IndexedDB ---- */
+let idbP=null;
+function idb(){return idbP||(idbP=new Promise((ok,no)=>{try{const r=indexedDB.open('sochitieu-music',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))}
+const idbDo=(mode,f)=>idb().then(db=>new Promise((ok,no)=>{const tx=db.transaction('files',mode),st=tx.objectStore('files'),r=f(st);tx.oncomplete=()=>ok(r&&r.result);tx.onerror=()=>no(tx.error)}));
+const idbPut=(k,v)=>idbDo('readwrite',s=>s.put(v,k)),idbGet=k=>idbDo('readonly',s=>s.get(k)),idbDel=k=>idbDo('readwrite',s=>s.delete(k));
+/* ---- nhận link YouTube ---- */
+function ytIdFrom(s){s=String(s||'').trim();const m=s.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|music\.youtube\.com\/watch\?(?:.*&)?v=)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(s)?s:'')}
+const ytThumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+/* ---- ảnh bìa cho file nhạc: hoàng hôn kiểu khung #474, đổi màu theo bài ---- */
+function muHue(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return h}
+function muArt(t,cls=''){if(t&&t.src==='yt')return `<img class="${cls}" src="${ytThumb(t.ytId)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+  const h=t?muHue(t.id):0,u='a'+(t?t.id:'x').replace(/\W/g,'').slice(-8);
+  return `<svg class="${cls}" viewBox="0 0 64 64" style="filter:hue-rotate(${h}deg)"><defs><linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3FC8"/><stop offset=".45" stop-color="#E9508A"/><stop offset=".8" stop-color="#FF9A5C"/></linearGradient><linearGradient id="${u}u" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset="1" stop-color="#FFB25E"/></linearGradient><linearGradient id="${u}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A8F"/><stop offset="1" stop-color="#1D1550"/></linearGradient><clipPath id="${u}c"><rect x="0" y="0" width="64" height="27"/><rect x="0" y="29" width="64" height="2.6"/><rect x="0" y="33.4" width="64" height="2"/><rect x="0" y="37" width="64" height="1.4"/></clipPath></defs><rect width="64" height="64" fill="url(#${u}s)"/><circle cx="10" cy="11" r=".8" fill="#fff" opacity=".8"/><circle cx="50" cy="8" r=".6" fill="#fff" opacity=".7"/><circle cx="32" cy="39" r="15" fill="url(#${u}u)" clip-path="url(#${u}c)"/><path d="M0 40h64v24H0Z" fill="url(#${u}e)"/><path d="M18 43.5h28M22 47h20M26 50.5h12M29 54h6" stroke="#FFB774" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg>`}
+/* ---- trình phát: một <audio> cho file, một trình phát YouTube cho bài YouTube ---- */
+const MP={cur:null,playing:false,t:0,dur:0,url:'',yt:null,ytReady:false,ytWant:null,poll:0};
+const MA=new Audio();MA.preload='metadata';
+MA.addEventListener('timeupdate',()=>{if(MP.cur&&MP.cur.src==='file'){MP.t=MA.currentTime;MP.dur=MA.duration||MP.cur.dur||0;muTick()}});
+MA.addEventListener('loadedmetadata',()=>{const t=MP.cur;if(t&&t.src==='file'&&MA.duration&&isFinite(MA.duration)&&!t.dur){t.dur=Math.round(MA.duration);muSave()}});
+MA.addEventListener('ended',()=>muEnded());
+MA.addEventListener('play',()=>{if(!MA.src.startsWith('data:'))muState(true)});MA.addEventListener('pause',()=>{if(MP.cur&&MP.cur.src==='file')muState(false)});
+MA.addEventListener('error',()=>{if(MP.cur&&MP.cur.src==='file'&&MA.src&&!MA.src.startsWith('data:')){toast('Không phát được file này');muState(false)}});
+function muState(on){MP.playing=on;try{navigator.audioSession&&(navigator.audioSession.type=on?'playback':'ambient')}catch(e){}
+  if('mediaSession' in navigator)navigator.mediaSession.playbackState=on?'playing':'paused';muPaint();if(typeof diSync==='function')diSync()}
+function muTick(){muPaintTime();if(typeof diTime==='function')diTime()}
+/* YouTube IFrame API — tải khi cần lần đầu */
+let ytApiP=null;
+function ytApi(){return ytApiP||(ytApiP=new Promise((ok,no)=>{if(window.YT&&window.YT.Player)return ok();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();ok()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytApiP=null;no(new Error('ytload'))};document.head.appendChild(s)}))}
+function ytHost(){let h=$('#ytHost');if(!h){h=document.createElement('div');h.id='ytHost';h.className='ythost';h.innerHTML=`<div class="ythost-bar"><span>▶ YouTube</span><button class="ythost-x" data-act="ytFloatX" aria-label="Dừng và đóng video">✕</button></div><div class="ythost-v"><div id="ytFrame"></div></div>`;document.body.appendChild(h);ytDrag(h)}return h}
+async function ytEnsure(){if(MP.yt&&MP.ytReady)return MP.yt;await ytApi();ytHost();return new Promise(ok=>{MP.yt=new YT.Player('ytFrame',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1,origin:location.origin},events:{
+    onReady:()=>{MP.ytReady=true;try{MP.yt.setVolume(Math.round(MU.vol*100))}catch(e){}ok(MP.yt)},
+    onStateChange:e=>{const S=YT.PlayerState;if(e.data===S.PLAYING){muState(true);ytPoll(true);const c=MP.cur;if(c&&c.src==='yt'){const d=MP.yt.getVideoData&&MP.yt.getVideoData();let ch=false;if(d&&d.title&&(!c.title||c.title==='Video YouTube')){c.title=d.title;c.artist=d.author||c.artist;ch=true}const du=Math.round(MP.yt.getDuration()||0);if(du&&!c.dur){c.dur=du;ch=true}if(ch){muSave();muPaint()}}}
+      else if(e.data===S.PAUSED){muState(false);ytPoll(false)}else if(e.data===S.ENDED){ytPoll(false);muEnded()}ytPlace()},
+    onError:()=>{toast('Video này không cho phát trong app khác, thử bài khác nhé');muState(false)}}})})}
+function ytPoll(on){clearInterval(MP.poll);if(on)MP.poll=setInterval(()=>{if(!MP.yt||!MP.cur||MP.cur.src!=='yt')return;try{MP.t=MP.yt.getCurrentTime()||0;MP.dur=MP.yt.getDuration()||MP.cur.dur||0}catch(e){}muTick()},500)}
+/* khung video: nằm đúng chỗ trong Trung tâm nhạc, hoặc nổi ở góc khi đang ở trang khác (luôn ≥ 200×200) */
+let ytRaf=0;
+function ytPlace(){const h=$('#ytHost');if(!h)return;const isYt=MP.cur&&MP.cur.src==='yt',stage=document.querySelector('#sheetBody .mu-stage');
+  cancelAnimationFrame(ytRaf);
+  if(!isYt){h.className='ythost';return}
+  if(stage&&document.body.classList.contains('sh')){h.className='ythost is-stage';const f=()=>{const st=document.querySelector('#sheetBody .mu-stage');if(!st||!document.body.classList.contains('sh')){ytPlace();return}const r=st.getBoundingClientRect(),sb=$('#sheetBody').getBoundingClientRect();
+      h.style.left=r.left+'px';h.style.top=r.top+'px';h.style.width=r.width+'px';h.style.height=r.height+'px';h.style.clipPath=`inset(${Math.max(0,sb.top-r.top)}px 0 ${Math.max(0,r.bottom-sb.bottom)}px 0)`;ytRaf=requestAnimationFrame(f)};f();return}
+  h.style.clipPath='';if(!MP.playing&&!h.classList.contains('is-float')){h.className='ythost';return}
+  if(!h.classList.contains('is-float')){h.className='ythost is-float';h.style.width='';h.style.height='';const p=LS.get('ct_ytpos',null);h.style.left=(p?Math.min(innerWidth-212,Math.max(4,p[0])):innerWidth-216)+'px';h.style.top=(p?Math.min(innerHeight-260,Math.max(4,p[1])):innerHeight-360)+'px'}}
+function ytDrag(h){let d=null;const bar=h.querySelector('.ythost-bar');bar.addEventListener('pointerdown',e=>{if(!h.classList.contains('is-float')||e.target.closest('button'))return;d={x:e.clientX-h.offsetLeft,y:e.clientY-h.offsetTop};bar.setPointerCapture(e.pointerId)});
+  bar.addEventListener('pointermove',e=>{if(!d)return;h.style.left=Math.min(innerWidth-212,Math.max(4,e.clientX-d.x))+'px';h.style.top=Math.min(innerHeight-250,Math.max(4,e.clientY-d.y))+'px'});
+  bar.addEventListener('pointerup',()=>{if(d)LS.set('ct_ytpos',[h.offsetLeft,h.offsetTop]);d=null})}
+/* ---- điều khiển chung ---- */
+/* iPhone chỉ cho phát tiếng ngay trong cú chạm: phát một đoạn im lặng ngay lúc chạm để "mở khoá" <audio> */
+let maUnlocked=false;const MSIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==';
+function maUnlock(){if(maUnlocked)return;maUnlocked=true;try{MA.src=MSIL;const p=MA.play();p&&p.catch(()=>{maUnlocked=false})}catch(e){maUnlocked=false}}
+async function muPlayId(id,opts={}){const t=muT(id);if(!t)return;if(t.src==='file')maUnlock();
+  if(opts.queue){MU.q=opts.queue.slice();MU.qi=MU.q.indexOf(id)}else if(!MU.q.includes(id)){MU.q.splice(MU.qi+1,0,id);MU.qi=MU.qi+1}else MU.qi=MU.q.indexOf(id);
+  MU.recent=[id,...MU.recent.filter(x=>x!==id)].slice(0,30);t.plays=(t.plays||0)+1;t.last=Date.now();muSave();
+  const prev=MP.cur;MP.cur=t;MP.t=0;MP.dur=t.dur||0;
+  if(prev&&prev.src!==t.src){if(prev.src==='file')MA.pause();else if(MP.yt)try{MP.yt.pauseVideo()}catch(e){}}
+  muMeta(t);muPaint();if(typeof diSync==='function')diSync(true);
+  if(t.src==='file'){const blob=await idbGet(t.id).catch(()=>null);if(!blob){toast('Không thấy file trên máy này. Thêm lại file nhé');return}
+    if(MP.url)URL.revokeObjectURL(MP.url);MP.url=URL.createObjectURL(blob);MA.src=MP.url;MA.volume=MU.vol;MA.play().catch(()=>muState(false));ytPlace()}
+  else{try{const p=await ytEnsure();p.loadVideoById(t.ytId);ytPlace()}catch(e){toast('Chưa tải được YouTube, kiểm tra mạng nhé')}}}
+function muToggle(){const t=MP.cur;if(!t){const first=muPicks()[0];if(first)muPlayId(first);return}
+  if(t.src==='file'){if(MA.paused){if(!MA.src)return muPlayId(t.id);MA.play().catch(()=>{})}else MA.pause()}
+  else if(MP.yt){try{MP.playing?MP.yt.pauseVideo():MP.yt.playVideo()}catch(e){}}else muPlayId(t.id)}
+function muOrder(){return MU.q.filter(id=>muT(id))}
+function muNext(auto){const q=muOrder();if(!q.length)return;let i=q.indexOf(MP.cur&&MP.cur.id);
+  if(MU.sh&&q.length>1){let j;do j=Math.floor(Math.random()*q.length);while(j===i);i=j}else{i++;if(i>=q.length){if(auto&&MU.rp==='off'){muState(false);return}i=0}}
+  muPlayId(q[i])}
+function muPrev(){if(MP.t>4){muSeek(0);return}const q=muOrder();if(!q.length)return;let i=q.indexOf(MP.cur&&MP.cur.id)-1;if(i<0)i=q.length-1;muPlayId(q[i])}
+function muEnded(){if(MU.rp==='one'&&MP.cur){muSeek(0);MP.cur.src==='file'?MA.play():MP.yt&&MP.yt.playVideo();return}muNext(true)}
+function muSeek(s){const t=MP.cur;if(!t)return;MP.t=s;if(t.src==='file'){try{MA.currentTime=s}catch(e){}}else if(MP.yt)try{MP.yt.seekTo(s,true)}catch(e){}muTick()}
+function muVol(v){MU.vol=Math.max(0,Math.min(1,v));MA.volume=MU.vol;if(MP.yt)try{MP.yt.setVolume(Math.round(MU.vol*100))}catch(e){}muSave()}
+function muMeta(t){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title||'Bài hát',artist:t.artist||'',album:'Sổ chi tiêu',artwork:t.src==='yt'?[{src:ytThumb(t.ytId),sizes:'320x180',type:'image/jpeg'}]:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+  [['play',()=>muToggle()],['pause',()=>muToggle()],['nexttrack',()=>muNext()],['previoustrack',()=>muPrev()],['seekto',d=>muSeek(d.seekTime)]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}})}catch(e){}}
+function muFav(id){const t=muT(id);if(!t)return;t.fav=!t.fav;muSave();snd(t.fav?'pop':'tap')}
+function muRemove(id){const t=muT(id);if(!t)return;if(MP.cur&&MP.cur.id===id){MA.pause();MA.removeAttribute('src');if(MP.yt)try{MP.yt.stopVideo()}catch(e){}MP.cur=null;muState(false);ytPlace()}
+  MU.tracks=MU.tracks.filter(x=>x.id!==id);MU.q=MU.q.filter(x=>x!==id);MU.recent=MU.recent.filter(x=>x!==id);for(const k in MU.albums)MU.albums[k]=MU.albums[k].filter(x=>x!==id);
+  if(t.src==='file')idbDel(id).catch(()=>{});muSave()}
+/* Quick Picks: nhạc mùa (nếu có) → yêu thích → nghe gần đây → nghe nhiều */
+function muPicks(){const s=muSeason(),al=(MU.albums[s]||[]).filter(muT),fav=MU.tracks.filter(t=>t.fav).map(t=>t.id),rec=MU.recent.filter(muT),most=[...MU.tracks].sort((a,b)=>(b.plays||0)-(a.plays||0)).map(t=>t.id);
+  return [...new Set([...al,...rec,...fav,...most])]}
+/* ---- thêm bài ---- */
+async function muAddFiles(files){let n=0;for(const f of files){if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|ogg|flac|opus)$/i.test(f.name))continue;
+  const id='f'+uid(),base=f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ').trim(),m=base.match(/^(.+?)\s+-\s+(.+)$/);
+  try{await idbPut(id,f)}catch(e){toast('Máy hết chỗ hoặc trình duyệt chặn lưu file');break}
+  MU.tracks.push({id,src:'file',title:m?m[2]:base,artist:m?m[1]:'',dur:0,size:f.size,added:Date.now(),fav:false,plays:0});n++}
+  muSave();return n}
+function muAddYt(ytId,title,artist){let t=MU.tracks.find(x=>x.src==='yt'&&x.ytId===ytId);if(t)return t;
+  t={id:'y'+ytId,src:'yt',ytId,title:title||'Video YouTube',artist:artist||'YouTube',dur:0,added:Date.now(),fav:false,plays:0};MU.tracks.push(t);muSave();return t}
+/* ---- tìm kiếm: thư viện lọc ngay, YouTube sau 400ms (có lưu tạm để đỡ tốn lượt) ---- */
+function muLocal(q){const n=muNorm(q);if(!n)return [];const w=n.split(' ');return MU.tracks.filter(t=>{const s=muNorm(t.title+' '+t.artist);return w.every(x=>s.includes(x))}).slice(0,8)}
+const ytCache=new Map();
+async function muYtSearch(q){const k=muNorm(q);if(ytCache.has(k))return ytCache.get(k);const key=ytKey();if(!key)return null;
+  const u=`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&videoEmbeddable=true&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`;
+  const r=await fetch(u),j=await r.json().catch(()=>({}));
+  if(!r.ok){const re=(j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason)||'';throw new Error(/quota/i.test(re)?'quota':/key|forbidden|denied/i.test(re+(j.error&&j.error.message||''))?'key':'yt')}
+  const tx=document.createElement('textarea'),dec=s=>{tx.innerHTML=s;return tx.value};
+  const out=(j.items||[]).filter(i=>i.id&&i.id.videoId).map(i=>({ytId:i.id.videoId,title:dec(i.snippet.title),artist:dec(i.snippet.channelTitle)}));
+  ytCache.set(k,out);if(ytCache.size>40)ytCache.delete(ytCache.keys().next().value);return out}
+
+/* ===== 28-music-ui.js ===== */
+/* ===== v4.1: Trung tâm nhạc ===== */
+ui.mtab=ui.mtab||'lib';ui.mq='';
+const MI={shuf:'<svg viewBox="0 0 24 24"><path d="M16 4h4v4M20 4l-6.5 6.5M4 20l6-6M16 20h4v-4M20 20 4 4"/></svg>',prev:'<svg viewBox="0 0 24 24"><path class="f" d="M6 5h2.4v14H6zM19 5.8v12.4c0 .7-.8 1.1-1.3.7L9.6 12.7a.9.9 0 0 1 0-1.4l8.1-6.2c.5-.4 1.3 0 1.3.7Z"/></svg>',next:'<svg viewBox="0 0 24 24"><path class="f" d="M15.6 5H18v14h-2.4zM5 5.8v12.4c0 .7.8 1.1 1.3.7l8.1-6.2a.9.9 0 0 0 0-1.4L6.3 5.1C5.8 4.7 5 5.1 5 5.8Z"/></svg>',
+  rep:'<svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/></svg>',heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-8.6-9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.6 11C19 15.6 12 20 12 20Z"/></svg>',vol:'<svg viewBox="0 0 24 24"><path class="f" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',more:'<svg viewBox="0 0 24 24"><circle class="f" cx="5" cy="12" r="1.8"/><circle class="f" cx="12" cy="12" r="1.8"/><circle class="f" cx="19" cy="12" r="1.8"/></svg>',
+  search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',yt:'<svg viewBox="0 0 24 24"><rect class="f" x="2" y="5" width="20" height="14" rx="4" fill="#ff3b30"/><path class="f" d="M10 9v6l5-3z" fill="#fff"/></svg>'};
+const EQ='<span class="u474-eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+function muRow(t,ctx=''){const on=MP.cur&&MP.cur.id===t.id;
+  return `<div class="mu-row ${on?'is-on':''}" data-id="${esc(t.id)}"><button class="mu-rp" data-act="muPlay" data-id="${esc(t.id)}" data-ctx="${ctx}"><span class="mu-ra">${muArt(t)}</span><span class="mu-rt"><b>${esc(t.title)}</b><small>${t.src==='yt'?'<i class="mu-yt">YouTube</i> ':''}${esc(t.artist||'')}${t.dur?' · '+mfmt(t.dur):''}</small></span>${on&&MP.playing?`<span class="mu-req">${EQ}</span>`:''}</button>
+  <button class="mu-ib ${t.fav?'is-fav':''}" data-act="muFav" data-id="${esc(t.id)}" aria-label="${t.fav?'Bỏ yêu thích':'Yêu thích'}" aria-pressed="${!!t.fav}">${MI.heart}</button><button class="mu-ib" data-act="muMore" data-id="${esc(t.id)}" aria-label="Thêm tuỳ chọn">${MI.more}</button></div>`}
+function muGlass(){const t=MP.cur,p=MP.dur?MP.t/MP.dur:0;
+  return `<!-- Lucian UX/UI Prompt #474 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#474 -->
+<div class="ux u474 ${MP.playing?'is-play':''}" id="muGl"><i class="u474-gl" aria-hidden="true"></i><section class="u474-c" aria-labelledby="u474-t">
+  <div class="u474-top"><div class="u474-art" aria-hidden="true">${muArt(t)}</div>
+    <div class="u474-tx"><h3 class="u474-tt" id="u474-t"><span id="muTt">${esc(t?t.title:'Chưa phát bài nào')}</span>${EQ}</h3><p class="u474-ar" id="muAr">${esc(t?(t.artist||(t.src==='yt'?'YouTube':'')):'Thêm bài hoặc chọn trong Nghe nhanh')}</p></div>
+    <button type="button" class="u474-pl" data-act="muToggle" aria-label="${MP.playing?'Tạm dừng':'Phát'}"><span class="u474-ic" aria-hidden="true"><i></i><i></i></span></button></div>
+  <div class="u474-sk" id="muSk" role="slider" tabindex="0" aria-label="Vị trí phát" aria-valuemin="0" aria-valuemax="${Math.round(MP.dur)}" aria-valuenow="${Math.round(MP.t)}" style="--u474-p:${p.toFixed(4)}"><div class="u474-tr"><i class="u474-fi"></i></div><i class="u474-th"></i></div>
+  <div class="u474-tm" aria-hidden="true"><span id="muEl">${mfmt(MP.t)}</span><span id="muRe">-${mfmt(MP.dur-MP.t)}</span></div>
+  <div class="mu-ctl"><button class="mu-cb ${MU.sh?'is-on':''}" data-act="muShuf" aria-label="Phát ngẫu nhiên" aria-pressed="${MU.sh}">${MI.shuf}</button><button class="mu-cb" data-act="muPrev" aria-label="Bài trước">${MI.prev}</button><button class="mu-cb" data-act="muNext" aria-label="Bài tiếp">${MI.next}</button><button class="mu-cb ${MU.rp!=='off'?'is-on':''}" data-act="muRep" aria-label="Lặp lại: ${MU.rp==='one'?'một bài':MU.rp==='all'?'cả danh sách':'tắt'}">${MI.rep}${MU.rp==='one'?'<i class="mu-one">1</i>':''}</button><button class="mu-cb ${t&&t.fav?'is-fav':''}" data-act="muFavCur" aria-label="Yêu thích bài đang phát" ${t?'':'disabled'}>${MI.heart}</button></div>
+  <label class="mu-vol"><span aria-hidden="true">${MI.vol}</span><input type="range" min="0" max="100" value="${Math.round(MU.vol*100)}" id="muVol" aria-label="Âm lượng"></label>
+</section></div>`}
+function musicSheet(){openSheet({title:'Nhạc',html:()=>{const s=muSeason(),sn=MSEAS.find(x=>x[0]===s),al=(MU.albums[s]||[]).filter(muT),picks=muPicks().slice(0,6).map(muT).filter(Boolean),isYt=MP.cur&&MP.cur.src==='yt';
+  const tabs=`<div class="seg mu-seg">${[['lib','Thư viện'],['alb','Album mùa'],['q','Hàng đợi']].map(([k,l])=>`<button class="${ui.mtab===k?'on':''}" data-act="muTab" data-t="${k}">${l}</button>`).join('')}</div>`;
+  let body='';
+  if(ui.mtab==='lib')body=MU.tracks.length?[...MU.tracks].reverse().map(t=>muRow(t,'lib')).join(''):`<p class="note mu-empty">Thư viện còn trống. Thêm file nhạc trên máy hoặc tìm bài trên YouTube ở ô phía trên.</p>`;
+  else if(ui.mtab==='alb')body=`<div class="mu-albs">${MSEAS.map(([k,n,e])=>{const c=(MU.albums[k]||[]).filter(muT).length;return `<button class="mu-alb ${k===s?'is-now':''}" data-act="muAlb" data-k="${k}"><span class="mu-ae">${e}</span><b>${n}</b><small>${c} bài${k===s?' · đang mùa':''}</small></button>`}).join('')}</div>`;
+  else{const q=muOrder();body=q.length?q.map((id,i)=>{const t=muT(id);return `<div class="mu-qrow">${muRow(t,'q')}<button class="mu-ib mu-qx" data-act="muQx" data-i="${i}" aria-label="Bỏ khỏi hàng đợi">✕</button></div>`}).join('')+`<button class="btn ghost" data-act="muQclear">Xoá hàng đợi</button>`:`<p class="note mu-empty">Hàng đợi trống. Bấm phát một bài hoặc một album để bắt đầu.</p>`}
+  return `<div class="mu">${muGlass()}${isYt?'<div class="mu-stage" aria-label="Khung video YouTube"></div>':''}
+  <div class="mu-search"><span class="mu-si" aria-hidden="true">${MI.search}</span><input id="muQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Tìm bài, nghệ sĩ, dán link YouTube" value="${esc(ui.mq)}" aria-label="Tìm bài hát"><div id="muRes" class="mu-res" role="listbox"></div></div>
+  <div class="mu-adds"><label class="btn ghost mu-addf">＋ Thêm file nhạc<input type="file" id="muFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden></label></div>
+  ${picks.length?`<div class="ct mu-h">Nghe nhanh</div>${al.length?`<button class="mu-seas" data-act="muPlayAlb" data-k="${s}"><span>${sn?sn[2]:'🎵'}</span><b>Phát nhạc ${esc(sn?sn[1]:'mùa này')}</b><small>${al.length} bài</small></button>`:''}<div class="mu-picks">${picks.map(t=>`<button class="mu-pk ${MP.cur&&MP.cur.id===t.id?'is-on':''}" data-act="muPlay" data-id="${esc(t.id)}" data-ctx="picks"><span class="mu-pa">${muArt(t)}</span><b>${esc(t.title)}</b></button>`).join('')}</div>`:''}
+  ${tabs}<div class="mu-list">${body}</div>
+  <div class="mu-foot"><button class="mu-keyrow" data-act="muKey"><span class="mu-ra mu-rk">${MI.yt}</span><span class="mu-rt"><b>Tìm trên YouTube</b><small>${ytKey()?'Đã có API key':'Cần YouTube API key'}</small></span><span class="mu-chev">›</span></button>
+  <p class="note">Bài YouTube phát bằng trình phát của YouTube, khung video luôn hiện khi đang phát. Dùng tính năng YouTube nghĩa là cậu đồng ý với <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Điều khoản dịch vụ của YouTube</a> và <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>. File nhạc chỉ lưu trên máy này, không đồng bộ.</p></div></div>`},
+  bind:()=>{muBind();ytPlace();const q=$('#muQ');if(q&&ui.mq)muSearchNow(ui.mq)}})}
+/* vẽ lại phần đang phát mà không dựng lại cả màn (giữ chữ đang gõ trong ô tìm) */
+function muPaint(){const g=$('#muGl');if(g){g.outerHTML=muGlass();muBindGlass()}
+  document.querySelectorAll('.mu-row').forEach(r=>{const on=MP.cur&&MP.cur.id===r.dataset.id;r.classList.toggle('is-on',on);const e=r.querySelector('.mu-req');if(on&&MP.playing&&!e)r.querySelector('.mu-rp').insertAdjacentHTML('beforeend',`<span class="mu-req">${EQ}</span>`);else if((!on||!MP.playing)&&e)e.remove()});
+  document.querySelectorAll('.mu-pk').forEach(b=>b.classList.toggle('is-on',!!(MP.cur&&MP.cur.id===b.dataset.id)));
+  const needStage=MP.cur&&MP.cur.src==='yt',st=document.querySelector('#sheetBody .mu-stage');if(g&&needStage&&!st)$('#muGl').insertAdjacentHTML('afterend','<div class="mu-stage" aria-label="Khung video YouTube"></div>');if(st&&!needStage)st.remove();
+  ytPlace();if(typeof muCard==='function')muCard()}
+function muPaintTime(){const sk=$('#muSk');if(!sk||sk.classList.contains('is-drag'))return;const p=MP.dur?MP.t/MP.dur:0;sk.style.setProperty('--u474-p',Math.min(1,p).toFixed(4));sk.setAttribute('aria-valuenow',Math.round(MP.t));sk.setAttribute('aria-valuemax',Math.round(MP.dur));sk.setAttribute('aria-valuetext',mfmt(MP.t)+' / '+mfmt(MP.dur));$('#muEl').textContent=mfmt(MP.t);$('#muRe').textContent='-'+mfmt(MP.dur-MP.t)}
+function muBindGlass(){const sk=$('#muSk'),v=$('#muVol');if(v)v.oninput=()=>muVol(v.value/100);if(!sk)return;let drag=false;
+  const seek=x=>{const r=sk.getBoundingClientRect(),p=Math.max(0,Math.min(1,(x-r.left)/r.width));sk.style.setProperty('--u474-p',p.toFixed(4));$('#muEl').textContent=mfmt(p*MP.dur);$('#muRe').textContent='-'+mfmt(MP.dur-p*MP.dur);return p};
+  sk.addEventListener('pointerdown',e=>{if(e.button!==0||!MP.cur||!MP.dur)return;drag=true;sk.classList.add('is-drag');try{sk.setPointerCapture(e.pointerId)}catch(er){}seek(e.clientX);e.preventDefault()});
+  sk.addEventListener('pointermove',e=>{if(drag)seek(e.clientX)});
+  const end=e=>{if(!drag)return;drag=false;sk.classList.remove('is-drag');const p=parseFloat(sk.style.getPropertyValue('--u474-p'))||0;muSeek(p*MP.dur)};
+  sk.addEventListener('pointerup',end);sk.addEventListener('pointercancel',end);sk.addEventListener('lostpointercapture',end);
+  sk.addEventListener('keydown',e=>{if(!MP.cur)return;const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,PageUp:30,PageDown:-30}[e.key];let t=MP.t;if(e.key==='Home')t=0;else if(e.key==='End')t=Math.max(0,MP.dur-1);else if(d)t=Math.max(0,Math.min(MP.dur-1,t+d));else return;e.preventDefault();muSeek(t)})}
+let muQT=0;
+function muBind(){muBindGlass();const q=$('#muQ'),f=$('#muFile');
+  if(q)q.oninput=()=>{ui.mq=q.value;clearTimeout(muQT);muSearchNow(q.value,true)};
+  if(f)f.onchange=async()=>{const n=await muAddFiles([...f.files]);f.value='';if(n){snd('save');toast('Đã thêm '+n+' bài vào thư viện');ui.mtab='lib';refreshSheet()}else toast('Không có file nhạc nào hợp lệ')}}
+function muResRow(t,html){return html}
+async function muSearchNow(v,typing){const box=$('#muRes');if(!box)return;v=String(v||'').trim();if(!v){box.innerHTML='';box.classList.remove('is-open');return}
+  const yid=ytIdFrom(v),loc=muLocal(v);
+  let h='';if(yid)h+=`<div class="mu-rh">Link YouTube</div><button class="mu-rr" data-act="muYtLink" data-y="${esc(yid)}"><span class="mu-ra"><img src="${ytThumb(yid)}" alt="" referrerpolicy="no-referrer"></span><span class="mu-rt"><b>Thêm và phát bài từ link này</b><small>${esc(yid)}</small></span></button>`;
+  if(loc.length)h+=`<div class="mu-rh">Trong thư viện</div>`+loc.map(t=>`<button class="mu-rr" data-act="muPlay" data-id="${esc(t.id)}" data-ctx="lib"><span class="mu-ra">${muArt(t)}</span><span class="mu-rt"><b>${esc(t.title)}</b><small>${esc(t.artist||'')}</small></span></button>`).join('');
+  const yth=!yid&&v.length>=2?(ytKey()?`<div class="mu-rh">YouTube</div><div id="muYt"><p class="note mu-rl">Đang tìm…</p></div>`:`<div class="mu-rh">YouTube</div><button class="mu-rr mu-rk" data-act="muKey"><span class="mu-ra">${MI.yt}</span><span class="mu-rt"><b>Thêm API key để tìm trên YouTube</b><small>Hoặc dán link YouTube vào ô tìm</small></span></button>`):'';
+  box.innerHTML=h+yth||'<p class="note mu-rl">Không thấy bài nào</p>';box.classList.add('is-open');
+  if(!yid&&v.length>=2&&ytKey()){clearTimeout(muQT);muQT=setTimeout(async()=>{const el=$('#muYt');if(!el||ui.mq.trim()!==v)return;
+    try{const r=await muYtSearch(v);if(!$('#muYt')||ui.mq.trim()!==v)return;
+      $('#muYt').innerHTML=r&&r.length?r.map(x=>{const inLib=MU.tracks.some(t=>t.src==='yt'&&t.ytId===x.ytId);return `<div class="mu-rr2"><button class="mu-rr" data-act="muYtPlay" data-y="${esc(x.ytId)}" data-t="${esc(x.title)}" data-a="${esc(x.artist)}"><span class="mu-ra"><img src="${ytThumb(x.ytId)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="mu-rt"><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></span></button><button class="mu-ib ${inLib?'is-fav':''}" data-act="muYtAdd" data-y="${esc(x.ytId)}" data-t="${esc(x.title)}" data-a="${esc(x.artist)}" aria-label="${inLib?'Đã có trong thư viện':'Thêm vào thư viện'}">${inLib?'✓':'＋'}</button></div>`}).join(''):'<p class="note mu-rl">Không thấy bài nào trên YouTube</p>'}
+    catch(e){const m={quota:'Hết lượt tìm YouTube hôm nay. Mai thử lại, hoặc dán link bài hát.',key:'API key không dùng được. Kiểm tra lại key trong mục Tìm trên YouTube.'}[e.message]||'Chưa tìm được trên YouTube, kiểm tra mạng nhé.';const el2=$('#muYt');if(el2)el2.innerHTML=`<p class="note mu-rl">${m}</p>`}},typing?400:0)}}
+function muAlbSheet(k){const n=MSEAS.find(x=>x[0]===k)||[k,k,'🎵'];openSheet({title:n[2]+' '+n[1],html:()=>{const ids=(MU.albums[k]||[]).filter(muT);
+  return `${ids.length?`<div class="mu-abtn"><button class="btn" data-act="muPlayAlb" data-k="${k}">▶ Phát tất cả</button><button class="btn ghost" data-act="muPlayAlb" data-k="${k}" data-sh="1">Phát ngẫu nhiên</button></div>`:''}
+  <div class="mu-list">${ids.length?ids.map(id=>`<div class="mu-qrow">${muRow(muT(id),'alb:'+k)}<button class="mu-ib mu-qx" data-act="muAlbX" data-k="${k}" data-id="${esc(id)}" aria-label="Bỏ khỏi album">✕</button></div>`).join(''):`<p class="note mu-empty">Album còn trống. Bấm “Thêm bài” để chọn từ thư viện.</p>`}</div>
+  <button class="btn ghost" data-act="muAlbPick" data-k="${k}">＋ Thêm bài từ thư viện</button>`},bind:muBind})}
+function muAlbPick(k){const sel=new Set(MU.albums[k]||[]);openSheet({title:'Chọn bài',html:()=>MU.tracks.length?`<div class="mu-pick">${[...MU.tracks].reverse().map(t=>`<label class="mu-chk"><input type="checkbox" value="${esc(t.id)}" ${sel.has(t.id)?'checked':''}><span class="mu-ra">${muArt(t)}</span><span class="mu-rt"><b>${esc(t.title)}</b><small>${esc(t.artist||'')}</small></span></label>`).join('')}</div><button class="btn" data-act="muAlbSave" data-k="${k}">Lưu album</button>`:`<p class="note mu-empty">Thư viện còn trống, thêm bài trước nhé.</p>`})}
+function muMoreSheet(id){const t=muT(id);if(!t)return;openSheet({title:t.title,html:()=>`<div class="list">
+  <button class="row" data-act="muQadd" data-id="${esc(id)}"><span class="rt"><b>Phát tiếp theo</b></span></button>
+  <div class="ct" style="margin:12px 2px 6px">Thêm vào album mùa</div><div class="mu-albs sm">${MSEAS.map(([k,n,e])=>{const on=(MU.albums[k]||[]).includes(id);return `<button class="mu-alb ${on?'is-in':''}" data-act="muToAlb" data-k="${k}" data-id="${esc(id)}"><span class="mu-ae">${e}</span><b>${n}</b><small>${on?'✓ Đã thêm':'Thêm'}</small></button>`}).join('')}</div>
+  ${t.src==='yt'?`<a class="row" href="https://www.youtube.com/watch?v=${esc(t.ytId)}" target="_blank" rel="noopener"><span class="rt"><b>Mở trên YouTube</b></span></a>`:''}
+  <button class="row" data-act="muDel" data-id="${esc(id)}" style="color:var(--danger)"><span class="rt"><b>Xoá khỏi thư viện</b></span></button></div>`})}
+function muKeySheet(){openSheet({title:'Tìm trên YouTube',html:()=>`<p class="note">Dán YouTube API key để tìm bài ngay trong ô tìm kiếm. Key miễn phí, tạo trong Google Cloud (xem HUONG-DAN.md › Âm nhạc). Mỗi ngày tìm được khoảng 100 lần.</p>
+  <input class="inp" id="ytK" placeholder="AIza…" value="${esc(MU.ytKey||'')}" autocomplete="off" spellcheck="false">${window.SO_CONFIG&&window.SO_CONFIG.youtubeKey?'<p class="note">Đang có key trong config.js. Key nhập ở đây sẽ được ưu tiên.</p>':''}
+  <div class="err" id="ytKe"></div><button class="btn" data-act="muKeySave">Lưu</button>${MU.ytKey?'<button class="btn ghost" data-act="muKeyDel">Xoá key</button>':''}`})}
+/* thẻ nhạc nhỏ ở đầu tab Tiện ích */
+function muCardHtml(){const t=MP.cur;return `<button class="mu-card" data-act="musicOpen" id="muCard"><span class="mu-ca">${t?muArt(t):'<span class="mu-cn">🎵</span>'}</span><span class="mu-rt"><b>${t?esc(t.title):'Trung tâm nhạc'}</b><small>${t?(MP.playing?'Đang phát':'Tạm dừng')+(t.artist?' · '+esc(t.artist):''):'Tìm bài, album theo mùa, nghe khi ghi chép'}</small></span>${t&&MP.playing?`<span class="mu-req">${EQ}</span>`:'<span class="mu-chev">›</span>'}</button>`}
+function muCard(){const c=$('#muCard');if(c)c.outerHTML=muCardHtml()}
+Object.assign(A,{
+  musicOpen:musicSheet,muToggle:()=>{snd('tap');muToggle()},muNext:()=>muNext(),muPrev:()=>muPrev(),
+  muShuf(){MU.sh=!MU.sh;muSave();muPaint()},muRep(){MU.rp={off:'all',all:'one',one:'off'}[MU.rp];muSave();muPaint()},
+  muFavCur(){if(MP.cur){muFav(MP.cur.id);muPaint();document.querySelectorAll(`.mu-row[data-id="${MP.cur.id}"] [data-act=muFav]`).forEach(b=>b.classList.toggle('is-fav',!!MP.cur.fav))}},
+  muFav(el){muFav(el.dataset.id);const t=muT(el.dataset.id);el.classList.toggle('is-fav',!!t.fav);el.setAttribute('aria-pressed',!!t.fav);if(MP.cur&&MP.cur.id===t.id)muPaint()},
+  muPlay(el){const id=el.dataset.id,c=el.dataset.ctx||'';const queue=c==='lib'?[...MU.tracks].reverse().map(t=>t.id):c==='picks'?muPicks():c.startsWith('alb:')?(MU.albums[c.slice(4)]||[]).filter(muT):null;muPlayId(id,queue?{queue}:{})},
+  muTab(el){ui.mtab=el.dataset.t;refreshSheet()},muMore(el){muMoreSheet(el.dataset.id)},
+  muQx(el){const q=muOrder(),id=q[+el.dataset.i];MU.q=q.filter((x,i)=>i!==+el.dataset.i);MU.qi=MU.q.indexOf(MP.cur&&MP.cur.id);muSave();refreshSheet();if(!id)return},
+  muQclear(){MU.q=MP.cur?[MP.cur.id]:[];MU.qi=MP.cur?0:-1;muSave();refreshSheet()},
+  muQadd(el){const id=el.dataset.id;MU.q=MU.q.filter(x=>x!==id);const i=MU.q.indexOf(MP.cur&&MP.cur.id);MU.q.splice(i+1,0,id);MU.qi=MU.q.indexOf(MP.cur&&MP.cur.id);muSave();popSheet();toast('Sẽ phát tiếp theo')},
+  muToAlb(el){const k=el.dataset.k,id=el.dataset.id,a=MU.albums[k]=MU.albums[k]||[];const i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);muSave();snd('tap');refreshSheet()},
+  muDel(el){const id=el.dataset.id;ask('Xoá bài này khỏi thư viện?'+(muT(id)&&muT(id).src==='file'?'<br><small>File nhạc trên máy cũng bị xoá.</small>':''),'Xoá',()=>{muRemove(id);snd('del');popSheet();popSheet();refreshSheet()})},
+  muAlb(el){muAlbSheet(el.dataset.k)},muAlbPick(el){muAlbPick(el.dataset.k)},
+  muAlbSave(el){const k=el.dataset.k;MU.albums[k]=[...document.querySelectorAll('.mu-pick input:checked')].map(i=>i.value);muSave();snd('save');popSheet()},
+  muAlbX(el){const k=el.dataset.k;MU.albums[k]=(MU.albums[k]||[]).filter(x=>x!==el.dataset.id);muSave();refreshSheet()},
+  muPlayAlb(el){const k=el.dataset.k,ids=(MU.albums[k]||[]).filter(muT);if(!ids.length)return toast('Album còn trống');if(el.dataset.sh){MU.sh=true;muSave()}const first=el.dataset.sh?ids[Math.floor(Math.random()*ids.length)]:ids[0];muPlayId(first,{queue:ids})},
+  muYtLink(el){const t=muAddYt(el.dataset.y);ui.mq='';muPlayId(t.id);refreshSheet()},
+  muYtPlay(el){const t=muAddYt(el.dataset.y,el.dataset.t,el.dataset.a);muPlayId(t.id);muPaint()},
+  muYtAdd(el){if(MU.tracks.some(t=>t.src==='yt'&&t.ytId===el.dataset.y))return;muAddYt(el.dataset.y,el.dataset.t,el.dataset.a);el.textContent='✓';el.classList.add('is-fav');snd('pop');toast('Đã thêm vào thư viện')},
+  muKey:muKeySheet,
+  async muKeySave(){const k=$('#ytK').value.trim(),er=$('#ytKe');if(!k){er.textContent='Chưa nhập key';return}if(!/^AIza[\w-]{30,}$/.test(k)){er.textContent='Key YouTube thường bắt đầu bằng AIza…, kiểm tra lại nhé';return}MU.ytKey=k;muSave();ytCache.clear();
+    try{await muYtSearch('test music');snd('save');toast('Đã lưu key, tìm thử được rồi');popSheet()}catch(e){MU.ytKey='';muSave();er.textContent=e.message==='quota'?'Key đúng nhưng hôm nay đã hết lượt tìm.':'Key chưa dùng được. Kiểm tra đã bật YouTube Data API v3 và cho phép tên miền của app chưa.'}},
+  muKeyDel(){MU.ytKey='';muSave();ytCache.clear();popSheet()},
+  ytFloatX(){if(MP.yt)try{MP.yt.pauseVideo()}catch(e){}const h=$('#ytHost');if(h)h.className='ythost'}
+});
+/* đóng/mở màn khác thì khung video YouTube tự chuyển chỗ */
+{const _cs=closeSheet;closeSheet=function(){_cs.apply(this,arguments);setTimeout(ytPlace,0)}}
+{const _ss=showSheet;showSheet=function(){_ss.apply(this,arguments);setTimeout(ytPlace,0)}}
+
+/* ===== 29-island.js ===== */
+/* ===== v4.1: Dynamic Island — pill đen ở đầu màn hình: nhạc đang phát, đồng bộ, thông báo =====
+   Port từ Lucian UX/UI Prompt #459 (MIT). Chạm để mở rộng, vuốt ngang để đổi hoạt động. */
+const DIS={c:[206,36,18],sc:[150,36,18],me:[316,160,46],se:[316,84,42]};
+const DI={act:'sync',ex:false,note:null,noteT:0,down:null,swiped:false};
+const diActs=()=>[...(MP.cur?['music']:[]),'sync'];
+function diMount(){if($('#di'))return;const r=document.createElement('div');r.id='di';r.className='ux u459';
+  r.innerHTML=`<!-- Lucian UX/UI Prompt #459 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#459 -->
+<div class="u459-at"><div class="u459-i">
+  <button type="button" class="u459-tap" aria-expanded="false"></button>
+  <div class="u459-v u459-cp u459-scp" data-v="sc"><i class="dot" id="sdot"></i><span class="u459-sl" id="stxt"></span></div>
+  <div class="u459-v u459-xp" data-v="se"><div class="u459-who"><span class="u459-sic" aria-hidden="true">☁️</span><span class="u459-wt"><small id="diSs">Đồng bộ</small><b id="diSb"></b></span></div>
+    <div class="u459-bs"><button type="button" class="u459-cb is-gry" data-a="syncNow" aria-label="Đồng bộ ngay"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="u459-st" d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></button><button type="button" class="u459-cb is-org" data-a="stat" aria-label="Xem chi tiết đồng bộ"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="u459-st" d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="u459-v u459-cp" data-v="mc"><span class="u459-art" aria-hidden="true"></span><span class="u459-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="u459-v u459-mx" data-v="me">
+    <div class="u459-mt"><button type="button" class="u459-open" data-a="open" aria-label="Mở Trung tâm nhạc"><span class="u459-art is-lg" aria-hidden="true"></span><span class="u459-mi"><b class="u459-song"></b><small class="u459-artist"></small></span></button><span class="u459-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <div class="u459-pg" aria-hidden="true"><small class="u459-p0">0:00</small><span class="u459-bar"><i></i></span><small class="u459-p1">-0:00</small></div>
+    <div class="u459-ctl"><button type="button" data-a="prev" aria-label="Bài trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="u459-fl" d="M3.5 6.6v10.8c0 .6.6.9 1.1.6l7.4-5.2v4.6c0 .6.6.9 1.1.6l7.6-5.4c.4-.3.4-.9 0-1.2L13.1 6c-.5-.3-1.1 0-1.1.6v4.6L4.6 6c-.5-.3-1.1 0-1.1.6Z"/></svg></button><button type="button" data-a="play" class="is-big" aria-label="Phát"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="u459-fl" d="M8 5.6v12.8c0 .6.6.9 1.1.6l9.9-6.4c.5-.3.5-.9 0-1.2L9.1 5c-.5-.3-1.1 0-1.1.6Z"/></svg></button><button type="button" data-a="next" aria-label="Bài tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="u459-fl" d="M3.5 6.6v10.8c0 .6.6.9 1.1.6l7.4-5.2v4.6c0 .6.6.9 1.1.6l7.6-5.4c.4-.3.4-.9 0-1.2L13.1 6c-.5-.3-1.1 0-1.1.6v4.6L4.6 6c-.5-.3-1.1 0-1.1.6Z"/></svg></button></div></div>
+  <div class="u459-v u459-cp u459-ncp" data-v="nc"><span class="u459-nic" aria-hidden="true">✓</span><span class="u459-nt"></span></div>
+</div></div><p class="u459-live" role="status"></p>`;
+  document.body.appendChild(r);diWire(r);document.body.classList.add('has-di');diSync()}
+function diKey(){if(DI.note)return 'nc';return DI.act==='music'?(DI.ex?'me':'mc'):(DI.ex?'se':'sc')}
+function diLabel(){if(DI.note)return DI.note;if(DI.act==='music'&&MP.cur)return (MP.playing?'Đang phát ':'Tạm dừng ')+MP.cur.title+(DI.ex?', đang mở rộng':'');return 'Đồng bộ: '+stLabel()+(DI.ex?', đang mở rộng':'')}
+function diRender(announce){const r=$('#di');if(!r)return;const k=diKey(),isl=r.querySelector('.u459-i'),tap=r.querySelector('.u459-tap');
+  let sz=DI.ex?DIS[k]:k==='mc'?DIS.c:DIS.sc;
+  if(k==='nc'){const t=r.querySelector('.u459-nt');t.textContent=DI.note;sz=[Math.min(Math.max(150,t.scrollWidth+58),Math.min(340,innerWidth-24)),36,18]}
+  r.querySelectorAll('.u459-v').forEach(l=>l.classList.toggle('is-on',l.dataset.v===k));
+  if(DI.ex)sz=[Math.min(sz[0],innerWidth-20),sz[1],sz[2]];
+  isl.style.width=sz[0]+'px';isl.style.height=sz[1]+'px';isl.style.borderRadius=sz[2]+'px';
+  tap.setAttribute('aria-expanded',DI.ex?'true':'false');tap.setAttribute('aria-label',diLabel());if(announce)r.querySelector('.u459-live').textContent=diLabel()}
+function diPaintMusic(){const r=$('#di');if(!r||!MP.cur)return;const t=MP.cur;
+  r.querySelectorAll('.u459-art').forEach(a=>{a.innerHTML=muArt(t);a.classList.toggle('has-img',true)});
+  r.querySelector('.u459-song').textContent=t.title;r.querySelector('.u459-artist').textContent=t.artist||(t.src==='yt'?'YouTube':'');
+  r.querySelector('.u459-i').classList.toggle('is-paused',!MP.playing);const mp=r.querySelector('[data-a="play"]');mp.setAttribute('aria-label',MP.playing?'Tạm dừng':'Phát');
+  mp.querySelector('path').setAttribute('d',MP.playing?'M7 5h3.2v14H7zM13.8 5H17v14h-3.2z':'M8 5.6v12.8c0 .6.6.9 1.1.6l9.9-6.4c.5-.3.5-.9 0-1.2L9.1 5c-.5-.3-1.1 0-1.1.6Z');diTime()}
+function diTime(){const r=$('#di');if(!r||!MP.cur)return;r.querySelector('.u459-p0').textContent=mfmt(MP.t);r.querySelector('.u459-p1').textContent='-'+mfmt(MP.dur-MP.t);r.querySelector('.u459-bar i').style.setProperty('--u459-p',(MP.dur?Math.min(100,MP.t/MP.dur*100):0).toFixed(2)+'%')}
+function diPaintSync(){const r=$('#di');if(!r)return;const b=r.querySelector('#diSb'),s=r.querySelector('#diSs');if(b)b.textContent=stLabel();if(s)s.textContent=typeof syncAgo==='function'&&cloud()?('Lần gần nhất: '+syncAgo()):'Dữ liệu trên máy'}
+/* gọi khi nhạc/đồng bộ đổi trạng thái. force: vừa bấm phát bài mới thì chuyển sang hoạt động nhạc */
+function diSync(force){if(!$('#di'))return;if(force&&MP.cur)DI.act='music';if(!diActs().includes(DI.act)){DI.act='sync';DI.ex=false}diPaintMusic();diPaintSync();diRender(false)}
+function diNote(m){if(!$('#di')||document.body.classList.contains('gated'))return false;DI.note=String(m).replace(/\s*✓\s*$/,'');clearTimeout(DI.noteT);diRender(true);DI.noteT=setTimeout(()=>{DI.note=null;diRender(false)},2600);return true}
+function diGo(dir){const a=diActs();if(a.length<2)return;DI.act=a[(a.indexOf(DI.act)+dir+a.length)%a.length];DI.ex=false;diRender(true);
+  const at=$('#di .u459-at');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&at.animate)at.animate([{transform:'translateX('+(dir*14)+'px)'},{transform:'translateX('+(-dir*4)+'px)',offset:.55},{transform:'none'}],{duration:520,easing:'ease-out'})}
+function diWire(root){const at=root.querySelector('.u459-at'),isl=root.querySelector('.u459-i'),tap=root.querySelector('.u459-tap');
+  const ACT={prev:()=>muPrev(),next:()=>muNext(),play:()=>muToggle(),open:()=>{DI.ex=false;diRender(false);musicSheet()},syncNow:()=>A.syncNow(),stat:()=>{DI.ex=false;diRender(false);A.stat()}};
+  root.addEventListener('click',e=>{const bt=e.target.closest('.u459-v button');if(!bt||!ACT[bt.dataset.a])return;e.stopPropagation();ACT[bt.dataset.a]()});
+  isl.addEventListener('click',e=>{if(e.target.closest('.u459-v button'))return;if(DI.swiped){DI.swiped=false;return}if(DI.note){DI.note=null;clearTimeout(DI.noteT)}DI.ex=!DI.ex;if(DI.ex)snd('tap');diRender(true)});
+  tap.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();diGo(e.key==='ArrowRight'?1:-1)}else if(e.key==='Escape'&&DI.ex){e.preventDefault();e.stopPropagation();DI.ex=false;diRender(true)}});
+  isl.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('.u459-v button'))return;DI.down={x:e.clientX,dx:0,id:e.pointerId,cap:false};isl.classList.add('is-press');at.classList.add('is-drag')});
+  isl.addEventListener('pointermove',e=>{const d=DI.down;if(!d)return;d.dx=e.clientX-d.x;const r=Math.sign(d.dx)*Math.min(48,Math.abs(d.dx)*.4);at.style.transform='translateX('+r.toFixed(1)+'px)';if(Math.abs(d.dx)>8){isl.classList.remove('is-press');if(!d.cap){d.cap=true;try{isl.setPointerCapture(d.id)}catch(er){}}}});
+  const up=()=>{const d=DI.down;if(!d)return;DI.down=null;isl.classList.remove('is-press');at.classList.remove('is-drag');at.style.transform='';if(Math.abs(d.dx)>36){DI.swiped=true;setTimeout(()=>{DI.swiped=false},0);diGo(d.dx<0?1:-1)}};
+  isl.addEventListener('pointerup',up);isl.addEventListener('pointercancel',up);isl.addEventListener('lostpointercapture',up);isl.addEventListener('pointerleave',()=>{if(DI.down&&!DI.down.cap)up()});
+  document.addEventListener('pointerdown',e=>{if(DI.ex&&!e.target.closest('#di')){DI.ex=false;diRender(false)}},true);
+  isl.style.transition='none';diRender(false);void isl.offsetWidth;isl.style.transition=''}
+/* thông báo nhỏ của app giờ hiện trong Dynamic Island */
+{const _t=toast;toast=function(m){if(!diNote(m))_t(m)}}
+{const _s=setStatus;setStatus=function(){const r=_s.apply(this,arguments);try{diPaintSync();diRender(false)}catch(e){}return r}}
+/* gắn đảo khi đã vào app (không hiện ở màn chào/PIN) */
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(cfg){diMount();const d=$('#sdot'),t=$('#stxt');if(d){d.className='dot '+status;t.textContent=stLabel()}diSync()}}catch(e){}return x}}
 
 /* ===== 99-start.js ===== */
 /* ---------- khởi động ---------- */
