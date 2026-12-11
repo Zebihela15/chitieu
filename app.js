@@ -9,7 +9,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 /* ---------- phiên bản ---------- */
 const APPV={v:'4.1',name:'Giai Điệu',date:'12/12/2026'};
 const CHANGES=[
- ['4.1','Giai Điệu','12/12/2026',['Thêm Trung tâm nhạc (tab Tiện ích hoặc chạm Dynamic Island): thêm file nhạc trên máy hoặc tìm bài trên YouTube, kết quả hiện ngay khi đang gõ','Nghe nhanh: nhạc theo mùa, bài nghe gần đây, bài yêu thích, chạm một lần là phát','Album cho từng mùa do cậu tự chọn bài, đến mùa là có nút Phát nhạc mùa','Phát/tạm dừng, chuyển bài, ngẫu nhiên, lặp, yêu thích, hàng đợi, âm lượng, điều khiển từ màn hình khoá với file nhạc','Dynamic Island ở đầu màn hình: bài đang phát, tình trạng đồng bộ, thông báo của app. Chạm để mở rộng, vuốt ngang để đổi','Cài đặt › Âm thanh & nhạc nền: 4 kiểu hiệu ứng âm thanh, nhạc nền tự phát khi mở app, tự tạm dừng khi ẩn app, nghe được khi không có mạng','Bông trả lời thông minh không cần Apps Script khi app có sẵn khoá Gemini','Gỡ khung trang trí theo mùa của bản 4.0']],
+ ['4.1','Giai Điệu','12/12/2026',['Thêm Trung tâm nhạc (tab Tiện ích hoặc chạm Dynamic Island): thêm file nhạc trên máy hoặc tìm bài trên YouTube, kết quả hiện ngay khi đang gõ','Nghe nhanh: nhạc theo mùa, bài nghe gần đây, bài yêu thích, chạm một lần là phát','Album cho từng mùa do cậu tự chọn bài, đến mùa là có nút Phát nhạc mùa','Phát/tạm dừng, chuyển bài, ngẫu nhiên, lặp, yêu thích, hàng đợi, âm lượng, điều khiển từ màn hình khoá với file nhạc','Dynamic Island ở đầu màn hình: bài đang phát, tình trạng đồng bộ, thông báo của app. Chạm để mở rộng, vuốt ngang để đổi','Cài đặt › Âm thanh & nhạc nền: 4 kiểu hiệu ứng âm thanh, nhạc nền tự phát khi mở app, tự tạm dừng khi ẩn app, nghe được khi không có mạng','Bông trả lời thông minh cho mọi người qua trạm Bông, khoá Gemini không nằm trong app','Gỡ khung trang trí theo mùa của bản 4.0']],
  ['3.5','Hai Ví','06/12/2026',['Nạp, rút, chuyển ví và chỉnh số dư giờ là từng dòng riêng trong Lịch sử ví, xoá được để hoàn tác. Biểu đồ tài sản các tháng trước không còn bị nhảy số, hai máy cùng chuyển tiền không ghi đè nhau','Sao lưu & phục hồi toàn bộ dữ liệu bằng một file (Cài đặt › Sao lưu & phục hồi)','Đăng nhập Google: mở app là hiện ngay dữ liệu trên máy, chạm Đồng bộ khi cần. Có thay đổi chưa gửi thì app tự gửi lên','Gõ nhanh hiểu đúng “trà sữa 45k 10/11” và “45k 2 ly”; bỏ qua ngày không có thật như 29/02','Ô nhập tiền hiểu “1.500k” là 1,5 triệu','Bỏ vào hũ bằng nút nhanh giờ trừ tiền ở ví, tổng tài sản không còn tăng ảo','Chia bill: đánh dấu đã trả theo từng người nhận, không còn đánh dấu nhầm phần nợ người khác','Đang khoá PIN vẫn đồng bộ ngầm; đồng bộ Google đọc bảng tính ít hơn một lần','Sửa lỗi mở trang Chính sách rồi mất mạng thì lần sau app hiện nhầm trang đó','Đọc được ngày trong thông báo ngân hàng không ghi năm','Bổ sung tiếng Anh cho nhiều màn, có hướng dẫn tiếng Anh riêng','Cho phép phóng to màn hình, icon Android không bị cắt góc']],
  ['3.3','Khoá Bạc','06/12/2026',['Thêm nút Xoá dữ liệu trên Google (Cài đặt › Tài khoản Google): xoá vĩnh viễn bảng tính trong Drive và gỡ quyền của app, có thể xoá luôn dữ liệu trên máy','Đăng xuất giờ gỡ luôn quyền Google của app','Mã đăng nhập Google chỉ giữ trong phiên, đóng app là mất','Chặn mã chạy từ nguồn lạ trên trang app','Thêm trang hướng dẫn xoá dữ liệu và mục Xoá dữ liệu trong Trợ giúp']],
  ['3.2','Kẹo Ngọt','06/12/2026',['Thêm âm thanh “Kẹo ngọt”: ting khi lưu, cha-ching khi có tiền vào, tiếng xoá, lỗi, đồng bộ xong, ăn mừng; Bông có giọng píp píp riêng. Chỉnh trong Cài đặt › Âm thanh','Icon trong Cài đặt đổi sang kiểu nét đen trắng, đồng bộ với thanh menu','Wrapped tháng trước xem xong sẽ ẩn khỏi trang chủ (vẫn xem lại được trong Thống kê)']],
@@ -1251,13 +1251,13 @@ function localBrain(text){const low=text.toLowerCase(),q=parseQuick(text);
   if(q.amount)return{reply:'Em soạn sẵn rồi nè, cậu bấm Lưu nha 🐰',actions:[{kind:'add_tx',type:q.type,amount:q.amount,category:cat(q.categoryId).name,date:q.date,note:q.note}]};
   if(/nợ/.test(low)){const o=S.debts.filter(d=>!d.closed&&d.dir==='in');return{reply:o.length?'Đang nợ cậu nè:\n'+o.map(d=>`• ${d.person}: ${fmt(remainOf(d))}`).join('\n'):'Hiện chưa ai nợ cậu hết 🎈'}}
   const m=ymOf(today()),bc={};txIn(m).filter(t=>t.type==='expense').forEach(t=>{const n=cat(t.categoryId).name;bc[n]=(bc[n]||0)+t.amount});const top=Object.entries(bc).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  return{reply:(top.length?`Tháng này cậu chi nhiều nhất cho **${top[0][0]}** (${fmt(top[0][1])})${top[1]?`, sau đó là ${top[1][0]} (${fmtS(top[1][1])})`:''}. Dự báo cuối tháng khoảng ${fmtS(forecast().proj)} nha.`:'Tháng này chưa có khoản chi nào nè.')+'\n\n(Em đang ở chế độ đơn giản. Thêm khoá Gemini (geminiKey trong config.js) để em hiểu cậu hơn nha 💗)'}}
+  return{reply:(top.length?`Tháng này cậu chi nhiều nhất cho **${top[0][0]}** (${fmt(top[0][1])})${top[1]?`, sau đó là ${top[1][0]} (${fmtS(top[1][1])})`:''}. Dự báo cuối tháng khoảng ${fmtS(forecast().proj)} nha.`:'Tháng này chưa có khoản chi nào nè.')+'\n\n(Em đang ở chế độ đơn giản. Khi app có trạm Bông, em sẽ hiểu cậu hơn nha 💗)'}}
 async function sendChat(text){text=String(text||'').trim();if(!text||aiBusy)return;
   chat.push({role:'me',text});aiBusy=true;saveChat();drawChat();const my=++chatTok;pbGen(true);const sr=$('#sugRow');if(sr&&!pbSugOn)sr.hidden=true;
   let res;
   try{const msgs=chat.slice(-12).map(m=>({role:m.role,text:m.text}));
-    if(cfg.mode==='sheet'){let r=await api({action:'ai',model:pbModel,messages:msgs,context:aiContext()});if(!r.ok&&r.error==='nokey'&&cfgGemKey())r=await gemChat(msgs,aiContext(),pbModel);if(!r.ok)throw new Error(r.error);res=r}
-    else if(cfgGemKey()){res=await gemChat(msgs,aiContext(),pbModel)}else{await new Promise(r=>setTimeout(r,500));res=localBrain(text)}}
+    if(cfg.mode==='sheet'){let r=await api({action:'ai',model:pbModel,messages:msgs,context:aiContext()});if(!r.ok&&r.error==='nokey'&&cfgBongUrl())r=await bongChat(msgs,aiContext(),pbModel);if(!r.ok)throw new Error(r.error);res=r}
+    else if(cfgBongUrl()){res=await bongChat(msgs,aiContext(),pbModel)}else{await new Promise(r=>setTimeout(r,500));res=localBrain(text)}}
   catch(e){const msg=String(e.message||e);res={reply:msg==='nokey'?'Em chưa có khoá Gemini nên chưa trả lời thông minh được 🥺 Cậu dán khoá vào dòng GEMINI_API_KEY trong Code.gs rồi triển khai lại nha. Trong lúc chờ, em vẫn ghi giúp được nè:\n\n'+localBrain(text).reply:msg==='offline'?'Mất mạng rồi cậu ơi 📡 Có mạng lại em trả lời liền nha.':'Em chưa trả lời được 🥺\n'+errText(msg),actions:msg==='nokey'?localBrain(text).actions:[]}}
   if(my!==chatTok)return;aiBusy=false;pbGen(false);snd('bongReply');chat.push({role:'bot',text:String(res.reply||'…'),actions:(res.actions||[]).filter(a=>a&&a.kind).map(a=>({...a,st:''}))});saveChat();drawChat()}
 function runAction(a){
@@ -3013,58 +3013,15 @@ Object.assign(A,{soundOpen:soundSheet2,
   bgmAll(){BG.all=!BG.all;bgmSave();if(MP.cur&&MP.cur.src==='bgm')MA.loop=!BG.all;refreshSheet()}});
 
 /* ===== 31-gemini.js ===== */
-/* ===== v4.1: Bông gọi Gemini trực tiếp bằng key trong config.js (geminiKey) =====
-   Dùng khi không có Apps Script (đăng nhập Google / chỉ trên máy), hoặc Apps Script chưa có khoá.
-   Lời dặn của Bông được lấy nguyên từ Code.gs lúc build. */
-const BONG_PROMPT = [
-  'Bạn là "Bông", một chú thỏ bông trắng má hồng, trợ lý chi tiêu trong app "Sổ chi tiêu" của một người dùng duy nhất.',
-  'Luôn xưng "em", gọi người dùng là "cậu". Giọng dễ thương, ấm áp, ngắn gọn (thường 1-4 câu), dùng emoji vừa phải như 🐰💗✨.',
-  'Trả lời bằng tiếng Việt, viết số tiền kiểu 45.000đ, 1,2tr. NGOẠI LỆ: nếu DỮ LIỆU có ngonNgu = "en" thì trả lời bằng tiếng Anh (xưng I, gọi you, vẫn dễ thương). Nếu có tenNguoiDung thì thỉnh thoảng gọi tên cho thân mật. Có thể dùng **in đậm** cho ý chính.',
-  'Chỉ dựa vào DỮ LIỆU được cung cấp, không bịa số liệu. Thiếu dữ liệu thì nói thật.',
-  'Khi cậu nhắc chi tiêu vượt ngân sách thì nhắc nhẹ nhàng, không phán xét. Không đưa lời khuyên đầu tư cụ thể (cổ phiếu, crypto…).',
-  '',
-  'GHI DỮ LIỆU: khi người dùng muốn ghi khoản chi/thu, ghi nợ, ghi trả nợ, hoặc chia hoá đơn nhóm, hãy thêm phần tử vào "actions". App sẽ hiện thẻ để người dùng bấm Lưu, em KHÔNG tự lưu, nên trong reply hãy mời cậu kiểm tra và bấm Lưu.',
-  '- add_tx: type ("expense" hoặc "income"), amount (số nguyên VND), category (đúng 1 tên trong danhMucChi/danhMucThu), wallet (tên ví, có thể bỏ trống), date (YYYY-MM-DD, mặc định hôm nay; "hôm qua" = trừ 1 ngày), note (mô tả ngắn).',
-  '- add_debt: person, dir ("in" nếu người đó nợ cậu, tức cậu cho vay/cho mượn/ứng trước cho họ; "out" nếu cậu nợ họ), debtKind ("vay" | "muon" | "ung"), amount (tiền gốc), interest (tiền lãi bằng VND nếu có; nếu người dùng nói theo % thì tự đổi ra tiền), due (YYYY-MM-DD nếu có hạn, tính từ hôm nay), note.',
-  '- add_payment: person, amount (trả một phần hoặc toàn bộ khoản nợ đang mở).',
-  '- add_bill: title, amount (tổng hoá đơn), group (tên nhóm có sẵn nếu khớp, hoặc tên mới), members (danh sách tên, dùng "Tôi" cho người dùng), payer (người trả tiền, "Tôi" nếu cậu trả), shares (chỉ khi chia không đều: [{name, amount}]).',
-  '- add_saving: goal (tên hũ trong huTietKiem), amount (số dương = bỏ vào hũ, số âm = rút ra), note.',
-  'Một tin nhắn có thể có nhiều actions. Nếu chỉ hỏi đáp thì actions là mảng rỗng. Thiếu thông tin quan trọng (ví dụ số tiền) thì hỏi lại, đừng đoán.'
-].join('\n');
-
-const BONG_SCHEMA = {
-  type: 'OBJECT',
-  properties: {
-    reply: { type: 'STRING' },
-    actions: {
-      type: 'ARRAY',
-      items: {
-        type: 'OBJECT',
-        properties: {
-          kind: { type: 'STRING', enum: ['add_tx', 'add_debt', 'add_payment', 'add_bill', 'add_saving'] },
-          type: { type: 'STRING' }, amount: { type: 'NUMBER' }, category: { type: 'STRING' }, wallet: { type: 'STRING' },
-          date: { type: 'STRING' }, note: { type: 'STRING' }, person: { type: 'STRING' }, dir: { type: 'STRING' },
-          debtKind: { type: 'STRING' }, due: { type: 'STRING' }, group: { type: 'STRING' }, title: { type: 'STRING' },
-          payer: { type: 'STRING' }, goal: { type: 'STRING' }, interest: { type: 'NUMBER' }, members: { type: 'ARRAY', items: { type: 'STRING' } },
-          shares: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, amount: { type: 'NUMBER' } } } }
-        },
-        required: ['kind']
-      }
-    }
-  },
-  required: ['reply', 'actions']
-};
-const cfgGemKey=()=>String((window.SO_CONFIG&&window.SO_CONFIG.geminiKey)||'').trim();
-async function gemChat(messages,context,pref){const key=cfgGemKey();if(!key)throw new Error('nokey');if(!navigator.onLine)throw new Error('offline');
-  const contents=messages.slice(-12).map(m=>({role:m.role==='bot'?'model':'user',parts:[{text:String(m.text||'').slice(0,2000)}]}));
-  const body={systemInstruction:{parts:[{text:BONG_PROMPT+'\n\nDỮ LIỆU HIỆN TẠI (JSON):\n'+JSON.stringify(context||{})}]},contents,generationConfig:{responseMimeType:'application/json',responseSchema:BONG_SCHEMA}};
-  const models=pref==='lite'?['gemini-flash-lite-latest','gemini-flash-latest']:['gemini-flash-latest','gemini-flash-lite-latest'];let res,txt='';
-  for(let i=0;i<models.length;i++){res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body),referrerPolicy:'no-referrer-when-downgrade'});
-    txt=await res.text();if(res.status===400&&body.generationConfig.responseSchema){delete body.generationConfig.responseSchema;i--;continue}if(![429,500,503,504,404].includes(res.status))break}
-  if(res.status===429||res.status===503)throw new Error('Gemini đang quá tải, cậu thử lại sau ít phút nha');
-  if(!res.ok){let m='Gemini lỗi '+res.status;try{const e=JSON.parse(txt).error;m=/referer|REFERRER/i.test(JSON.stringify(e))?'Khoá Gemini đang chặn trang này. Trong Google Cloud › Credentials › khoá Gemini › Website restrictions, thêm '+location.origin+location.pathname.replace(/[^/]*$/,'')+'*':m+': '+e.message}catch(er){}throw new Error(m)}
-  let text='';try{text=JSON.parse(txt).candidates[0].content.parts.filter(p=>p.text&&!p.thought).map(p=>p.text).join('')}catch(e){throw new Error('Gemini không trả lời')}
-  try{const o=JSON.parse(text.replace(/^\s*```(?:json)?/i,'').replace(/```\s*$/,''));return{ok:true,reply:String(o.reply||''),actions:Array.isArray(o.actions)?o.actions:[]}}catch(e){return{ok:true,reply:text,actions:[]}}}
+/* ===== v4.1: Bông hỏi Gemini qua "trạm Bông" (Apps Script riêng giữ khoá) =====
+   config.js › bongUrl = địa chỉ /exec của trạm. Khoá Gemini không bao giờ nằm trong app.
+   App gửi kèm một mã thiết bị ngẫu nhiên (không gắn với danh tính) để trạm giới hạn số câu hỏi. */
+const cfgBongUrl=()=>{const u=String((window.SO_CONFIG&&window.SO_CONFIG.bongUrl)||'').trim();return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)?u:''};
+function devId(){let d=LS.get('ct_devid','');if(!/^[\w-]{8,40}$/.test(d)){d=(crypto.randomUUID?crypto.randomUUID():uid()+uid()).replace(/[^\w-]/g,'');LS.set('ct_devid',d)}return d}
+async function bongChat(messages,context,pref){const url=cfgBongUrl();if(!url)throw new Error('nokey');if(!navigator.onLine)throw new Error('offline');
+  let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'ai',dev:devId(),model:pref,messages,context}),redirect:'follow'})}catch(e){throw new Error('noreach')}
+  const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw new Error('Trạm Bông chưa mở cho mọi người. Kiểm tra phần Triển khai: Người có quyền truy cập = Bất kỳ ai')}
+  if(!j.ok)throw new Error(j.error==='nokey'?'Trạm Bông chưa có khoá Gemini':j.error||'Bông chưa trả lời được');return j}
 
 /* ===== 99-start.js ===== */
 /* ---------- khởi động ---------- */
