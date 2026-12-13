@@ -1,4 +1,4 @@
-/* Sổ chi tiêu v5.0. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
+/* Sổ chi tiêu v5.0.1. Mã nguồn gốc nằm trong src/ (mỗi phần một file), file này được build.py ghép lại. */
 {
 /* ===== 00-core.js ===== */
 /* ---------- tiện ích ---------- */
@@ -7,8 +7,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 /* ---------- phiên bản ---------- */
-const APPV={v:'5.0',name:'Sao Chổi',date:'13/12/2026'};
+const APPV={v:'5.0.1',name:'Sao Chổi',date:'13/12/2026'};
 const CHANGES=[
+ ['5.0.1','Sao Chổi','13/12/2026',['Sửa lỗi “IndexSizeError … ellipse” hiện lên khi mở app trên một số máy Android','Hiệu ứng mở đầu hay hạt bay mà gặp lỗi thì tự tắt êm, không hiện bảng lỗi nữa']],
  ['5.0','Sao Chổi','13/12/2026',['Mở app bằng hiệu ứng sao chổi: 7 viên mochi bay vào ghép thành câu “Hôm nay cậu đã chi tiêu gì?”, chạm để bỏ qua. Chỉnh trong Cài đặt › Giao diện: mỗi lần mở, mỗi ngày 1 lần hoặc tắt','Giao diện mới: nền cực quang, khung kính viền sáng, số tiền đếm chạy, thanh điều hướng có vạch trượt, chạm có gợn sóng','Cả 10 mùa làm lại: dải trang trí riêng (lá thông, lồng đèn, cờ, hoa…), hạt rơi đọng lại trên mép khung, thẻ tổng chi có góc và viền hoa văn theo mùa, nút + đổi dáng, đếm ngược ngày lễ','Thỉnh thoảng có “khách” bay ngang: xe tuần lộc, pháo hoa Tết, đèn trời Trung thu, bóng bay tim, bướm, máy bay kéo băng rôn, phù thuỷ… Chạm màn hình là tung tuyết/hoa/tim','Cài đặt gọn lại còn 3 nhóm: Tiền của cậu, Trải nghiệm, Dữ liệu & bảo mật. Giao diện và Bông gom vào từng ô riêng','Mã PIN giờ không bắt buộc: bật/tắt bằng công tắc “Khoá bằng mã PIN”, lúc tạo có nút “Không dùng mã PIN”','Bỏ icon trước “Dự báo cuối tháng”. Máy bật giảm chuyển động thì hiệu ứng tự tắt']],
  ['4.1','Giai Điệu','12/12/2026',['Thêm Trung tâm nhạc (tab Tiện ích hoặc chạm Dynamic Island): thêm file nhạc trên máy hoặc tìm bài trên YouTube, kết quả hiện ngay khi đang gõ','Nghe nhanh: nhạc theo mùa, bài nghe gần đây, bài yêu thích, chạm một lần là phát','Album cho từng mùa do cậu tự chọn bài, đến mùa là có nút Phát nhạc mùa','Phát/tạm dừng, chuyển bài, ngẫu nhiên, lặp, yêu thích, hàng đợi, âm lượng, điều khiển từ màn hình khoá với file nhạc','Dynamic Island ở đầu màn hình: bài đang phát, tình trạng đồng bộ, thông báo của app. Chạm để mở rộng, vuốt ngang để đổi','Cài đặt › Âm thanh & nhạc nền: 4 kiểu hiệu ứng âm thanh, nhạc nền tự phát khi mở app, tự tạm dừng khi ẩn app, nghe được khi không có mạng','Bông trả lời thông minh cho mọi người qua trạm Bông, khoá Gemini không nằm trong app','Gỡ khung trang trí theo mùa của bản 4.0']],
  ['3.5','Hai Ví','06/12/2026',['Nạp, rút, chuyển ví và chỉnh số dư giờ là từng dòng riêng trong Lịch sử ví, xoá được để hoàn tác. Biểu đồ tài sản các tháng trước không còn bị nhảy số, hai máy cùng chuyển tiền không ghi đè nhau','Sao lưu & phục hồi toàn bộ dữ liệu bằng một file (Cài đặt › Sao lưu & phục hồi)','Đăng nhập Google: mở app là hiện ngay dữ liệu trên máy, chạm Đồng bộ khi cần. Có thay đổi chưa gửi thì app tự gửi lên','Gõ nhanh hiểu đúng “trà sữa 45k 10/11” và “45k 2 ly”; bỏ qua ngày không có thật như 29/02','Ô nhập tiền hiểu “1.500k” là 1,5 triệu','Bỏ vào hũ bằng nút nhanh giờ trừ tiền ở ví, tổng tài sản không còn tăng ảo','Chia bill: đánh dấu đã trả theo từng người nhận, không còn đánh dấu nhầm phần nợ người khác','Đang khoá PIN vẫn đồng bộ ngầm; đồng bộ Google đọc bảng tính ít hơn một lần','Sửa lỗi mở trang Chính sách rồi mất mạng thì lần sau app hiện nhầm trang đó','Đọc được ngày trong thông báo ngân hàng không ghi năm','Bổ sung tiếng Anh cho nhiều màn, có hướng dẫn tiếng Anh riêng','Cho phép phóng to màn hình, icon Android không bị cắt góc']],
@@ -3191,7 +3192,8 @@ function x5Targets(){const b=document.body;if(b.classList.contains('sh')||b.clas
   return[...document.querySelectorAll('main .hero,main .card,main .x5cd,main .wrapcta,main .banner,nav,nav .fab')].filter(e=>e.offsetParent!==null||e.tagName==='NAV')}
 function x5Pile(el,w){let p=X5.piles.get(el);const n=Math.max(2,Math.ceil(w/4));if(!p||p.a.length!==n){const s=Math.random()*9;p={a:new Float32Array(n),b:Float32Array.from({length:n},(_,i)=>{const t=Math.min(1,i/5,(n-1-i)/5);return Math.sqrt(t)*(3.6+Math.sin(i*.55+s)*.9+Math.sin(i*.19+s*2)*1.2)})};X5.piles.set(el,p)}return p}
 function x5DrawSp(cx,sp,x,y,r,rot,sx){cx.save();cx.translate(x,y);cx.rotate(rot);if(sx!==1)cx.scale(sx,1);cx.drawImage(sp,-r,-r,r*2,r*2);cx.restore()}
-function x5Frame(now){const X=X5,C=X.C,cx=X.cx,dt=Math.min(3,(now-X.last)/16.7);X.last=now;const t=now-X.t0;cx.clearRect(0,0,X.W,X.H);
+function x5Frame(now){try{x5Frame0(now)}catch(e){console.warn('x5',e);x5Stop()}}
+function x5Frame0(now){const X=X5,C=X.C,cx=X.cx,dt=Math.min(3,(now-X.last)/16.7);X.last=now;const t=now-X.t0;cx.clearRect(0,0,X.W,X.H);
   if(X.fr++%20===0)X.tg=x5Targets();
   const rs=X.tg.map(el=>{const r=el.getBoundingClientRect(),isNav=el.tagName==='NAV',fab=isNav?el.querySelector('.fab'):null;return{el,r,rad:el.classList.contains('fab')?24:isNav?26:22,gap:fab?fab.getBoundingClientRect():null}}).filter(o=>o.r.width>30&&o.r.bottom>0&&o.r.top<X.H);
   const wind=Math.sin(t/5200)*.45+Math.sin(t/1900)*.15;
@@ -3417,7 +3419,8 @@ function introPlay(){const IE=typeof lang!=='undefined'&&lang==='en',IW=IE?['Wha
   ov.addEventListener('pointerdown',skip);addEventListener('resize',size);
   // ---- vòng vẽ canvas: sao, sao chổi có đuôi, tia lửa, sóng xung kích
   let t0=performance.now(),raf=0;
-  function frame(now){const t=now-t0;cx.clearRect(0,0,W,H);
+  function frame(now){try{frame0(now)}catch(e){console.warn('intro',e);finish()}}
+  function frame0(now){const t=now-t0;cx.clearRect(0,0,W,H);
     const fi=t<300?t/300:1;
     for(const b of bok){const y=b.y-t*.012*b.s*10%H,x=b.x+Math.sin(b.p+t/1400*b.s)*14;cx.globalAlpha=.32*fi;cx.fillStyle=b.c;cx.beginPath();cx.arc(x,(y+H)%H,b.r,0,6.283);cx.fill()}
     for(const s of stars){const a=Math.abs(Math.sin(s.p+t/1000*s.s));cx.globalAlpha=a*.9*fi;spk(s.x,s.y,s.r*(.6+.4*a),'#fff')}
@@ -3429,7 +3432,7 @@ function introPlay(){const IE=typeof lang!=='undefined'&&lang==='en',IW=IE?['Wha
       mochi(h.x,h.y,Math.atan2(h.y-h2.y,h.x-h2.x),Math.min(1,Math.hypot(h.y-h2.y,h.x-h2.x)/14),c.c,now/1000+i)}
     for(let i=trail.length-1;i>=0;i--){const d=trail[i];d.l-=.03;d.y-=.35;if(d.l<=0){trail.splice(i,1);continue}cx.globalAlpha=d.l;d.h?heart(d.x,d.y,d.s*d.l+2,d.c):spk(d.x,d.y,d.s*d.l+1.5,d.c)}
     for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vy+=.12;s.l-=.035;if(s.l<=0){sparks.splice(i,1);continue}cx.globalAlpha=s.l;s.h?heart(s.x,s.y,7*s.l+2,s.c):(cx.fillStyle=s.c,cx.beginPath(),cx.arc(s.x,s.y,2.4*s.l+.6,0,6.283),cx.fill())}
-    for(let i=waves.length-1;i>=0;i--){const w=waves[i],k=(now-w.t)/520;if(k>=1){waves.splice(i,1);continue}cx.globalAlpha=(1-k)*.7;cx.strokeStyle=w.c;cx.lineWidth=3*(1-k)+.5;cx.beginPath();cx.ellipse(w.x,w.y,10+ezOut(k)*95,5+ezOut(k)*34,0,0,6.283);cx.stroke()}
+    for(let i=waves.length-1;i>=0;i--){const w=waves[i],k=Math.max(0,(now-w.t)/520);if(k>=1){waves.splice(i,1);continue}cx.globalAlpha=(1-k)*.7;cx.strokeStyle=w.c;cx.lineWidth=3*(1-k)+.5;cx.beginPath();cx.ellipse(w.x,w.y,10+ezOut(k)*95,5+ezOut(k)*34,0,0,6.283);cx.stroke()}
     cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
     if(t>=T_OUT)morphOut();if(t>T_END+400)return finish();raf=requestAnimationFrame(frame)}
   raf=requestAnimationFrame(frame)}
