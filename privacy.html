@@ -15,7 +15,7 @@ ul{padding-left:22px;margin:6px 0}li{margin:4px 0}a{color:var(--a)}
 footer{color:var(--mute);font-size:14px;text-align:center;margin-top:24px}
 code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
 </style></head><body><div class="wrap">
-<header><img src="icon-192.png" alt=""><div><h1>Chính sách quyền riêng tư</h1><p>Sổ chi tiêu · Cập nhật ngày 25/12/2026</p></div></header>
+<header><img src="icon-192.png" alt=""><div><h1>Chính sách quyền riêng tư</h1><p>Sổ chi tiêu · Cập nhật ngày 26/12/2026</p></div></header>
 <nav class="lang"><a href="#vi">Tiếng Việt</a><a href="#en">English</a><a href="./">Mở app</a></nav>
 
 <section id="vi">
@@ -27,7 +27,9 @@ code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
 <h2>2. Những dữ liệu app xử lý</h2>
 <p>App xử lý thông tin cần thiết để cung cấp các chức năng mà bạn sử dụng. Cụ thể gồm:</p>
 <ul>
-<li><b>Thông tin bạn nhập:</b> các giao dịch (số tiền, ngày, danh mục, ví và ghi chú), danh mục, ví, ngân sách, khoản định kỳ, sổ nợ, hoá đơn chia tiền, hũ tiết kiệm, thử thách và tên hiển thị trong hồ sơ.</li>
+<li><b>Thông tin bạn nhập:</b> các giao dịch (số tiền, ngày, danh mục, ví và ghi chú), danh mục, ví, ngân sách, khoản định kỳ, sổ nợ, hoá đơn chia tiền, chuyến đi, sổ mừng (tên người, dịp, số tiền hoặc món quà), hũ tiết kiệm, thử thách, tên hiển thị và ảnh đại diện trong hồ sơ, cùng số tài khoản ngân hàng bạn điền để tạo mã QR nhận tiền.</li>
+<li><b>Ảnh đại diện:</b> nếu bạn chọn ảnh từ máy, app cắt nhỏ ảnh ngay trên thiết bị và chỉ giữ bản đã cắt. App không đọc các ảnh khác.</li>
+<li><b>Micro:</b> chỉ mở khi bạn bấm nút micro hoặc giữ nút +, và tắt ngay khi nghe xong. Âm thanh được xử lý như mô tả ở mục 5, app không lưu lại bản ghi âm.</li>
 <li><b>Cài đặt trên thiết bị:</b> mã PIN, bảng màu, ngôn ngữ, âm thanh và bố cục. Mã PIN được lưu dưới dạng mã băm; app không lưu số PIN gốc dưới dạng văn bản.</li>
 <li><b>Khi bạn đăng nhập Google:</b> tên và địa chỉ email của tài khoản Google để hiển thị tài khoản đang kết nối, cùng mã truy cập tạm thời (access token) do Google cấp. Mã truy cập này hết hạn sau khoảng 1 giờ.</li>
 </ul>
@@ -49,9 +51,11 @@ code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
 <p><b>Việc Sổ chi tiêu sử dụng và chuyển giao thông tin nhận được từ Google API tuân thủ <a href="https://developers.google.com/terms/api-services-user-data-policy">Chính sách dữ liệu người dùng của dịch vụ API Google</a>, bao gồm các yêu cầu về Sử dụng có giới hạn (Limited Use).</b> Dữ liệu nhận từ Google chỉ được dùng để cung cấp các tính năng ghi chép chi tiêu mà bạn chủ động sử dụng; không được bán, không dùng cho quảng cáo, không chuyển cho bên thứ ba, không dùng để huấn luyện mô hình trí tuệ nhân tạo, và nhà phát triển không đọc dữ liệu này.</p>
 
 <h2>5. Một số tính năng tùy chọn có gửi dữ liệu đi</h2>
-<p>Các tính năng dưới đây không phải là phần bắt buộc để sử dụng app. Chúng chỉ hoạt động khi bạn tự thiết lập Google Apps Script của mình. Dữ liệu được chuyển qua tài khoản và các dịch vụ Google mà bạn cấu hình:</p>
+<p>Các tính năng dưới đây không phải là phần bắt buộc để sử dụng app. Chúng chỉ gửi dữ liệu khi bạn chủ động dùng tính năng đó. Ảnh hóa đơn, nhắc qua email và tự ghi từ ngân hàng cần Google Apps Script do bạn tự thiết lập:</p>
 <ul>
-<li><b>Trợ lý Bông sử dụng Gemini:</b> câu hỏi bạn gửi và bản tóm tắt chi tiêu cần thiết để tạo câu trả lời sẽ được gửi đến Google Gemini API, qua Apps Script của chính bạn (nếu bạn tự cài) hoặc qua “trạm Bông”, một Apps Script do nhà phát triển vận hành để giữ khóa API. Trạm Bông chỉ chuyển tiếp nội dung tới Gemini và trả câu trả lời về, không lưu nội dung trò chuyện. Để chống lạm dụng, app gửi kèm một mã thiết bị ngẫu nhiên, không gắn với tên hay tài khoản của bạn, và trạm chỉ lưu số lượt hỏi theo mã này trong tối đa một ngày. Nếu khóa dùng gói miễn phí của Gemini API, Google có thể dùng nội dung gửi lên để cải thiện sản phẩm, vì vậy đừng gửi cho Bông thông tin bạn không muốn chia sẻ. Việc sử dụng Gemini API còn chịu sự điều chỉnh của <a href="https://ai.google.dev/gemini-api/terms">điều khoản Gemini API</a>. Nếu không thiết lập tính năng này, Bông xử lý câu trả lời ngay trên thiết bị và không gửi nội dung đó tới Gemini.</li>
+<li><b>Trợ lý Bông sử dụng Gemini:</b> câu hỏi bạn gửi và bản tóm tắt chi tiêu cần thiết để tạo câu trả lời (gồm cả sổ nợ, chia bill, chuyến đi và sổ mừng) sẽ được gửi đến Google Gemini API, qua Apps Script của chính bạn (nếu bạn tự cài) hoặc qua “trạm Bông”, một Apps Script do nhà phát triển vận hành để giữ khóa API. Trạm Bông chỉ chuyển tiếp nội dung tới Gemini và trả câu trả lời về, không lưu nội dung trò chuyện. Để chống lạm dụng, app gửi kèm một mã thiết bị ngẫu nhiên, không gắn với tên hay tài khoản của bạn, và trạm chỉ lưu số lượt hỏi theo mã này trong tối đa một ngày. Nếu khóa dùng gói miễn phí của Gemini API, Google có thể dùng nội dung gửi lên để cải thiện sản phẩm, vì vậy đừng gửi cho Bông thông tin bạn không muốn chia sẻ. Việc sử dụng Gemini API còn chịu sự điều chỉnh của <a href="https://ai.google.dev/gemini-api/terms">điều khoản Gemini API</a>. Nếu không thiết lập tính năng này, Bông xử lý câu trả lời ngay trên thiết bị và không gửi nội dung đó tới Gemini.</li>
+<li><b>Nói để ghi:</b> trên Android và máy tính, app dùng bộ nhận dạng giọng nói có sẵn của trình duyệt. Trình duyệt có thể gửi âm thanh tới dịch vụ của hãng làm ra nó (với Chrome là Google), app chỉ nhận lại phần chữ. Trên iPhone, hoặc khi trình duyệt không có bộ nhận dạng, app thu một đoạn dài tối đa 20 giây và gửi tới Google Gemini API qua trạm Bông (hoặc Apps Script của chính bạn) để chép thành chữ. Trạm Bông chỉ chuyển tiếp, không lưu đoạn âm thanh. Điều đã nêu ở trên về gói miễn phí của Gemini API cũng áp dụng cho đoạn âm thanh này.</li>
+<li><b>QR nhận tiền:</b> mã được tạo ngay trên thiết bị, không gửi số tài khoản tới đâu. Nếu bạn gửi ảnh mã cho người khác, họ sẽ thấy tên, ngân hàng và số tài khoản của bạn.</li>
 <li><b>Ảnh hóa đơn:</b> ảnh được lưu vào thư mục trong Google Drive của bạn.</li>
 <li><b>Nhắc ghi chép qua email:</b> email nhắc nhở được gửi từ tài khoản Gmail của bạn tới chính địa chỉ email của bạn.</li>
 <li><b>Tự ghi giao dịch từ thông báo ngân hàng:</b> điện thoại gửi nội dung thông báo biến động số dư tới Google Apps Script do bạn thiết lập; nội dung này được ghi vào bảng tính của bạn.</li>
@@ -91,7 +95,7 @@ code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
 
 <section id="en">
 <h2>Privacy Policy (English)</h2>
-<p><i>Last updated: December 25, 2026</i></p>
+<p><i>Last updated: December 26, 2026</i></p>
 <div class="note"><b>In brief:</b> Sổ chi tiêu does not operate its own server to store user data. Your information is stored on your device and, if you connect Google, in your own Google Drive. The developer does not receive a copy of the expense data stored there.</div>
 
 <h2>1. About the app</h2>
@@ -100,7 +104,9 @@ code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
 <h2>2. Information the app handles</h2>
 <p>The app handles the information needed to provide the features you use. This includes:</p>
 <ul>
-<li><b>Information you enter:</b> transactions (amounts, dates, categories, wallets and notes), categories, wallets, budgets, recurring items, debt records, split bills, savings jars, challenges and the display name in your profile.</li>
+<li><b>Information you enter:</b> transactions (amounts, dates, categories, wallets and notes), categories, wallets, budgets, recurring items, debt records, split bills, trips, gift records (names, occasions, amounts or presents), savings jars, challenges, the display name and photo in your profile, and the bank account number you enter to create a payment QR code.</li>
+<li><b>Profile photo:</b> if you choose a photo from your device, the app crops and shrinks it on the device and keeps only the cropped copy. It does not read your other photos.</li>
+<li><b>Microphone:</b> opened only when you tap the mic button or hold the + button, and turned off as soon as listening ends. Audio is handled as described in Section 5; the app does not keep recordings.</li>
 <li><b>Settings on your device:</b> your PIN, color theme, language, sound and layout. The PIN is stored as a hash; the original PIN is not stored as plain text.</li>
 <li><b>When you sign in with Google:</b> your Google account name and email address, so the app can show which account is connected, along with a temporary access token issued by Google. This token expires after approximately one hour.</li>
 </ul>
@@ -122,9 +128,11 @@ code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
 <p><b>Sổ chi tiêu’s use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</b> Information received from Google is used only to provide the expense-tracking features you choose to use. It is not sold, not used for advertising, not transferred to third parties, not used to train AI models, and not read by the developer.</p>
 
 <h2>5. Optional features that send information</h2>
-<p>The following features are optional. They work only if you set up your own Google Apps Script. Information is sent through the Google account and services that you configure:</p>
+<p>The following features are optional and send information only when you use them. Receipt photos, email reminders and bank notifications also need a Google Apps Script that you set up yourself:</p>
 <ul>
-<li><b>Bông assistant with Gemini:</b> your question and the spending summary needed to answer it are sent to the Google Gemini API, either through your own Apps Script (if you set one up) or through the “Bông relay”, an Apps Script run by the developer to keep the API key private. The relay only forwards the content to Gemini and returns the answer; it does not store conversations. To prevent abuse, the app sends a random device ID that is not linked to your name or account, and the relay keeps only a count of requests per ID for up to one day. If the key uses the Gemini API free tier, Google may use submitted content to improve its products, so avoid sending Bông information you would not want to share. Use of the Gemini API is also subject to the <a href="https://ai.google.dev/gemini-api/terms">Gemini API Terms</a>. If you do not set up this feature, Bông responds on your device and does not send the conversation to Gemini.</li>
+<li><b>Bông assistant with Gemini:</b> your question and the spending summary needed to answer it (including debts, split bills, trips and gift records) are sent to the Google Gemini API, either through your own Apps Script (if you set one up) or through the “Bông relay”, an Apps Script run by the developer to keep the API key private. The relay only forwards the content to Gemini and returns the answer; it does not store conversations. To prevent abuse, the app sends a random device ID that is not linked to your name or account, and the relay keeps only a count of requests per ID for up to one day. If the key uses the Gemini API free tier, Google may use submitted content to improve its products, so avoid sending Bông information you would not want to share. Use of the Gemini API is also subject to the <a href="https://ai.google.dev/gemini-api/terms">Gemini API Terms</a>. If you do not set up this feature, Bông responds on your device and does not send the conversation to Gemini.</li>
+<li><b>Speak to add:</b> on Android and computers the app uses the browser’s built-in speech recognition. The browser may send audio to its maker’s service (Google, in the case of Chrome); the app only receives the text. On iPhone, or when the browser has no speech recognition, the app records a clip of up to 20 seconds and sends it to the Google Gemini API through the Bông relay (or your own Apps Script) to be written down. The relay only forwards it and does not store the audio. The note above about the Gemini API free tier also applies to this clip.</li>
+<li><b>Payment QR:</b> the code is created on your device and your account number is not sent anywhere. If you share the QR image, the people you send it to can see your name, bank and account number.</li>
 <li><b>Receipt photos:</b> photos are saved to a folder in your Google Drive.</li>
 <li><b>Email reminders:</b> reminders are sent from your Gmail account to your own email address.</li>
 <li><b>Recording bank notifications:</b> your phone sends the text of a bank balance notification to the Google Apps Script you configured, which records it in your spreadsheet.</li>
