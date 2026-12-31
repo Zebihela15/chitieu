@@ -1,5 +1,5 @@
 // Lưu sẵn giao diện để mở được khi mất mạng hoặc mạng yếu. Không đụng tới request gửi lên Google Sheets.
-const VER = '7.0', CACHE = 'chitieu-v' + VER;
+const VER = '7.1', CACHE = 'chitieu-v' + VER;
 const CORE = ['./index.html', './app.css?v=' + VER, './app.js?v=' + VER, './boot.js?v=' + VER];
 // Có thì lưu, thiếu file nào cũng không làm hỏng việc cập nhật
 const EXTRA = ['./config.js', './vi.js?v=' + VER, './manifest.webmanifest', './fonts/nunito-latin.woff2', './fonts/nunito-viet.woff2', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
